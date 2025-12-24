@@ -5,6 +5,16 @@ import { DashbordService } from '../shared/service/dashbord.service';
 import { Table } from 'primeng/table';
 import { IStatistiqueDTO, StatistiqueDTO } from '../shared/model/statistique-dto';
 import { StatistiqueDTOService } from '../shared/service/statistique.service';
+import { Dashboard, IDashboard } from '../shared/model/dashboard';
+import { environment } from 'src/environments/environment';
+import { CURRENT_PAGE, MAX_SIZE_PAGE } from '../shared/constants/pagination.constants';
+import { DashboardService } from '../shared/service/dashboard.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { ConfirmationService, Message } from 'primeng/api';
+import { CreerModifierDashboardAdministrationComponent } from './parametre/creer-modifier-dashboard-administration/creer-modifier-dashboard-administration.component';
+import { DetailsDashboardAdministrationComponent } from './parametre/details-dashboard-administration/details-dashboard-administration.component';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-dashboard-administration',
@@ -12,319 +22,236 @@ import { StatistiqueDTOService } from '../shared/service/statistique.service';
   styleUrls: ['./dashboard-administration.component.scss']
 })
 export class DashboardAdministrationComponent implements OnInit, OnDestroy {
+ routeData: Subscription | undefined;
+  FonctionListSubscription: Subscription | undefined;
+  dashboards: IDashboard[] = [];
+  //objectifs: IObjectif[]=[];
+  dashboard: IDashboard = new Dashboard();
+  timeoutHandle: any;
+  totalRecords: number = 0;
+  recordsPerPage = environment.recordsPerPage;
+  enableBtnInfo = true;
+  enableBtnEdit = true;
+  enableBtnDelete=true;
+  enableCreate = true;
+  isLoading!: boolean;
+  isOpInProgress!: boolean;
+  isDialogOpInProgress!: boolean;
+  showDialog = false;
+  regionDetail: boolean=false;
+  message: any;
+  dialogErrorMessage: any;
+  page = CURRENT_PAGE;
+  previousPage?: number;
+  maxSize = MAX_SIZE_PAGE;
+  //itemsPerPage = ITEMS_PER_PAGE2;
+  predicate!: string;
+  ascending!: boolean;
+  reverse: any;
+  filtreLibelle: string | undefined;
 
-  knobValue: number = 90;
-
-  selectedWeek: any;
-
-  weeks: any[] = [];
-
-  barData: any;
-
-  cards: any;
-
-  barOptions: any;
-
-  pieData: any;
-
-  pieOptions: any;
-
-  products: any[]=[];
-
-  listTypeAssure: any[]=[];
-
-  listSectAssure: any[]=[]
-
-  labelsBar: any[]=[];
-
-  numbersBar: any[]=[];
-
-  anneeAss:any[]=[]
-  valeurAnAss: any[]=[]
-
-  //subscription: Subscription;
-
-  dataNoteByFonctionnaire:any;
-  noteFonctionnaireOptions: any;
-  dataLabelFonc: any[]=[];
-  statParFonnaires : IStatistiqueDTO[]=[];
-  dataStatFonnaire:any[]=[];
-  dataRecours: any;
-  dataMoyStruct: any;
-  dataStruct: any;
-  dataMoyEval: any;
-  dataEval:any;
-    dataOptions: any;
-    dataOffice: any;
-    OfficeOptions: any;
-    RecoursOptions: any;
-    //config!: AppConfig;
-    date10: Date = new Date();
-    annee!: any;
-    structure: string="";
-    evaluateur: any;
-    dataF: any;
-    chartFOptions: any;
-    message: any ;
-    an:any;
-    today!: Date;
-    year:any;
-    statComptes : IStatistiqueDTO[]=[];
-    recours : IStatistiqueDTO = new StatistiqueDTO();
-    noteOffice :IStatistiqueDTO = new StatistiqueDTO();
-    compteActif: IStatistiqueDTO = new StatistiqueDTO();
-    compteNonActif: IStatistiqueDTO = new StatistiqueDTO();
-  
-
-  cols: any[] = [];
-
-  constructor( 
-    private layoutService: LayoutService, 
-    private dashbordService : DashbordService,
-    private statService: StatistiqueDTOService) {
-      
-  }
-  
-  ngOnInit(): void {
-    this.annee = new Date();
-    this.year = this.annee.getFullYear();
-    this.structure="CS";
-    this.evaluateur="admin";
-    this.getAnnee(this.year);
-    this.loadMoyenneStructureInit()
-    this.loadMoyenneEvaluateurInit()
-    
-     
-  }
-
-  
- 
-  onWeekChange() {
-      let newBarData = {...this.barData};
-      newBarData.datasets[0].data = this.selectedWeek.data[0];
-      newBarData.datasets[1].data = this.selectedWeek.data[1];
-      this.barData = newBarData;
-  }
-  
-  onGlobalFilter(table: Table, event: Event) {
-      table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
-  }
-
-  ngOnDestroy(): void {
-      // if (this.subscription) {
-      //     this.subscription.unsubscribe();
-      // }
-  }
-
-  
-getAnnee(an:number){
-  this.year = an;
-  this.loadOffice(this.year);
-  this.loadRecours(this.year);
-  this.loadNbParnote(this.year);
- 
-}
-
-loadNbParnote(year: any) {
-      
-  this.statService.getAllParFonctionnaire(year).subscribe(response => {
-      if(response){
-          this.statParFonnaires = response.body!;  
-      for(let i=0; i<this.statParFonnaires.length; i++){
-          this.dataStatFonnaire.push(this.statParFonnaires[i].label);
-          this.dataLabelFonc.push(this.statParFonnaires[i].value)
-      } 
-  
-    this.dataStatFonnaire = this.dataStatFonnaire;
-      this.dataNoteByFonctionnaire = {
-          labels: this.dataStatFonnaire,
-          datasets: [
-              {
-                  label: 'Nombre de fonctionnaire par note par an',
-                  backgroundColor: ['#EC407A','#AB47BC', '#42A5F5','#7E57C2','#66BB6A',
-                  '#FFCA28',
-                  '#26A69A','#26A69E','#26A69X','#26A69Z'],
-                  data: this.dataLabelFonc
-              }
-          ]
-      }
-      };
-  }, error => {
-    this.message = { severity: 'error', summary: error.error };
-    console.error(JSON.stringify(error));
-  });
-}
-getStatComptes(){
-  this.dataF = {
-      labels: ['Fonctionnaires actifs','Fonctionnaires non actifs'],
-      datasets: [
-          {
-              data: [this.compteActif.value, this.compteNonActif.value],
-              backgroundColor: [
-                  "#42A5F5",
-                  "#66BB6A",
-                  "#FFA726"
-              ],
-              hoverBackgroundColor: [
-                  "#64B5F6",
-                  "#81C784",
-                  "#FFB74D"
-              ]
+   ngOnInit(): void { 
+        this.activatedRoute.data.subscribe(
+          () => {
+            this.loadAll();
           }
-      ]
-  };
-}
+        );
+      }
 
-//  les moyennes @Brigitte
+       constructor(
+          private dashboardService: DashboardService,
+       //    private objectifService: ObjectifService,
+          private activatedRoute: ActivatedRoute,
+          private dialogService: DialogService,
+          private dialogRef: DynamicDialogRef,
+          private router: Router,
+          private confirmationService: ConfirmationService
+          ){}
 
 
-loadMoyenneStructureInit() {
-  this.dataStruct=0;
-  this.dataMoyStruct = {
-    labels: ['Janvier-Decembre'],
-    datasets: [
-        {
-            label: 'Moyenne notes par structure',
-            backgroundColor: '#FFA726',
-            data: [this.dataStruct]
+
+
+          ngOnDestroy(): void {
+        if (this.routeData) {
+          this.routeData.unsubscribe();
+          if (this.FonctionListSubscription) {
+            this.FonctionListSubscription.unsubscribe();
+          }
         }
-    ]
-};
-}
+      }
+      
 
-loadMoyenneEvaluateurInit(){
-  this.dataEval=0;
-  this.dataMoyEval = {
-    labels: ['Janvier-Decembre'],
-    datasets: [
-        {
-            label: 'Moyenne notes par evaluateur',
-            backgroundColor: '#FFA726',
-            data: [this.dataEval]
-        }
-    ]
-};
-}
-
-loadMoyenneStructure(an: any, struct:any) {
-  this.year=an;
-  this.structure= struct;
-  this.statService.getMoyenneNoteEvaluateur(an, struct).subscribe(response => {
-    this.dataStruct = response.body;
-    
-    console.error("mmmmmmmmmmmmm", this.dataStruct)
-      this.dataMoyStruct = {
-        labels: ['Janvier-Decembre'],
-        datasets: [
-            {
-                label: 'Moyenne notes par structure',
-                backgroundColor: '#42A5F5',
-                data: [this.dataStruct]
+       filtrer(): void {
+              this.loadAll();
             }
-        ]
-    };
-  }
-  , error => {
-  this.message = { severity: 'error', summary: error.error };
-  console.error(JSON.stringify(error));
-  });
-  }
-
-loadMoyenneEvaluateur(an: any, evaluateur:any) {
-  this.year=an;
-  this.evaluateur=evaluateur;
-  this.statService.getMoyenneNoteEvaluateur(an, evaluateur).subscribe(response => {
-      this.dataEval = response.body!;
-      this.dataMoyEval = {
-          labels: ['Janvier-Decembre'],
-          datasets: [
-              {
-                  label: 'Moyenne notes par evaluateur',
-                  backgroundColor: '#42A5F5',
-                  data: [this.dataEval]
+          
+            resetFilter(): void {
+              this.filtreLibelle = undefined;
+              this.filtrer();
+            }
+      
+            loadPage(event:any): void {
+              if(event){
+                this.page = event.first/event.rows + 1; 
+                this.recordsPerPage = event.rows;
               }
-          ]
-      };
-  }
-  , error => {
-    this.message = { severity: 'error', summary: error.error };
-    console.error(JSON.stringify(error));
-  });
-}
-
-loadRecours(year: any) {
-  this.statService.getAllRecours(year).subscribe(response => {
-      this.recours = response.body!;
-      this.dataRecours = {
-          labels: ['Janvier-Decembre'],
-          datasets: [
-              {
-                  label: 'Effectif par an',
-                  backgroundColor: '#FFA726',
-                  data: [this.recours.value]
+              this.transition();
+            }
+          
+            transition(): void {
+              this.router.navigate(['./'], {
+                relativeTo: this.activatedRoute.parent,
+                queryParams: {
+                  page: this.page,
+                  sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc'),
+                },
+              });
+              this.loadAll();
+            }
+      
+            loadAll(): void {
+              const req = this.buildReq();
+              this.dashboardService.query(req).subscribe(result => {
+                if (result && result.body) {
+                  this.totalRecords = Number(result.headers.get('X-Total-Count'));
+                  this.dashboards = result.body || [];
+                }
+              });
+            }
+            
+            /*  loadObjectif(): void {
+              const req = this.buildReq();
+              this.indicateurService.findAll().subscribe(result => {
+                if (result && result.body) {
+                  this.totalRecords = Number(result.headers.get('X-Total-Count'));
+                  this.objectifs= result.body || [];
+                }
+              });
+            } */
+              
+            sortMethod(): string[] {
+              this.predicate = 'id';
+              this.reverse = true;
+              const result = [this.predicate + ',' + (this.reverse ? 'asc' : 'desc')];
+              return result;
+            }
+      
+            buildReq(): any {
+              let req = {
+                page: this.page -1,
+                size: this.recordsPerPage,
+                sort: this.sortMethod(),
+              };
+              let obj : any;
+              if (this.filtreLibelle) {
+                obj = {};
+                obj['libelle.contains'] = this.filtreLibelle;
+                req = Object.assign({}, req, obj);
               }
-          ]
-      };
-  }
-  , error => {
-    this.message = { severity: 'error', summary: error.error };
-    console.error(JSON.stringify(error));
-  });
-}
-
-loadOffice(year: any) {
-  
-  this.statService.getAllOffices(year).subscribe(response => {
-      this.noteOffice = response.body!;   
-      this.dataOffice = {
-          labels: ['Janvier-Decembre'],
-          datasets: [
-              {
-                  label: 'Effectif par an',
-                  backgroundColor: '#42A5F5',
-                  data: [this.noteOffice.value]
-              }
-          ]
-      };
-  }, error => {
-    this.message = { severity: 'error', summary: error.error };
-    console.error(JSON.stringify(error));
-  });
-}
-
-loadComptesActifs() {
-  this.statService.getAllCompteActif().subscribe(response => {
-      this.statComptes = response.body!;
-      for (var i = 0; i < this.statComptes.length; i++) {
-          if(this.statComptes[i].label){
-              this.compteActif = this.statComptes[i];
-          } 
-          if(!this.statComptes[i].label) {
-              this.compteNonActif = this.statComptes[i];
-          }
-      }
-      this.dataF = {
-          labels: ['Fonctionnaires actifs','Fonctionnaires non actifs'],
-          datasets: [
-              {
-                  data: [this.compteActif.value, this.compteNonActif.value],
-                  backgroundColor: [
-                      "#42A5F5",
-                      "#66BB6A",
-                      "#FFA726"
-                  ],
-                  hoverBackgroundColor: [
-                      "#64B5F6",
-                      "#81C784",
-                      "#FFB74D"
-                  ]
-              }
-          ]
-      };
-  }, error => {
-    this.message = { severity: 'error', summary: error.error };
-    console.error(JSON.stringify(error));
-  });
-}
+              return req;
+            }
+      
+      
+            /** Permet d'afficher un modal pour l'ajout */
+            openModalCreate(): void {
+              this.dialogService.open(CreerModifierDashboardAdministrationComponent,
+                {
+                  header: 'Ajouter un dashboard',
+                  width: '60%',
+                  contentStyle: { overflow: 'auto', },
+                  baseZIndex: 10000,
+                  maximizable: true,
+                  closable: true,
+                }
+              ).onClose.subscribe(result => {
+                if(result) {
+                this.dashboards.push(result.body);
+                this.isDialogOpInProgress = false;
+                this.showMessage({ severity: 'success', summary: 'Fonction creer avec succès' });
+                }
+              });
+            }
+      
+            /** Permet d'afficher un modal pour la modification */
+            openModalEdit(dashboard: IDashboard): void {
+              this.dialogService.open(CreerModifierDashboardAdministrationComponent,
+                {
+                  header: 'Modifier un dashboard',
+                  width: '60%',
+                  contentStyle: { overflow: 'auto' },
+                  baseZIndex: 10000,
+                  maximizable: true,
+                  closable: true,
+                  data: dashboard
+                }).onClose.subscribe(result => {
+                  if(result){
+                    this.isDialogOpInProgress = false;
+                    this.loadAll();
+                    this.showMessage({ severity: 'success', summary: 'Fonction modifié avec succès' });
+                  }
+                 
+                });
+      
+            }
+      
+            /** Permet d'afficher un modal pour voir les détails */
+            openModalDetail(dashboard:IDashboard): void {
+              this.dialogService.open(DetailsDashboardAdministrationComponent,
+                {
+                  header: 'Details  dashboard',
+                  width: '60%',
+                  contentStyle: { overflow: 'auto' },
+                  baseZIndex: 10000,
+                  maximizable: true,
+                  data: dashboard
+                });
+            }
+      
+      
+            // Suppression
+            onDelete(dashboard: IDashboard) {
+              this.confirmationService.confirm({
+                message: 'Etes-vous sur de vouloir supprimer cet dashboard?',
+                accept: () => {
+                  this.delete(dashboard);
+                }
+              });
+            }
+      
+            delete(selection: any) {
+              this.isOpInProgress = true;
+              this.dashboardService.delete(selection.id).subscribe(() => {
+                this.dashboards = this.dashboards.filter(dashboard => dashboard.id !== selection.id);
+                selection = null;
+                this.isOpInProgress = false;
+                this.totalRecords--;
+                this.showMessage({
+                  severity: 'success',
+                  summary: 'Indicateur supprimé avec succès',
+                });
+              }, (error) => {
+                console.error("commune " + JSON.stringify(error));
+                this.isOpInProgress = false;
+                this.showMessage({ severity: 'error', summary: error.error.message });
+              });
+            }
+            // Errors
+            handleError(error: HttpErrorResponse) {
+              console.error(`Processing Error: ${JSON.stringify(error)}`);
+              this.isDialogOpInProgress = false;
+              this.dialogErrorMessage = error.error.title;
+            }
+            // Messages
+      
+            clearDialogMessages() {
+              this.dialogErrorMessage = null;
+            }
+      
+            showMessage(message: Message) {
+              this.message = message;
+              this.timeoutHandle = setTimeout(() => {
+                this.message = null;
+              }, 5000);
+            }
 
 }

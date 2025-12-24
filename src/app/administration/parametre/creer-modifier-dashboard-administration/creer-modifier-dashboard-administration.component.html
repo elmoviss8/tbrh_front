@@ -1,0 +1,120 @@
+<!-- Confirmation -->
+<app-confirmation></app-confirmation>
+
+<ng-template pTemplate="header" style="background-color:#1e88e0; padding: 10px;">
+  <i class="{{ isEditing() ? 'pi-pencil' : 'pi-plus' }} pi mr-2"></i>
+  <h3 class="mr-auto">
+    {{ dashboard.id ? 'Formulaire de modification du' : 'Formulaire d\'ajout du' }} dashboard
+  </h3>
+</ng-template>
+
+<p-progressBar
+  *ngIf="isDialogOpInProgress"
+  mode="indeterminate"
+  color="#1e88e0">
+</p-progressBar>
+
+<p-message
+  *ngIf="message"
+  [severity]="message.severity"
+  [text]="message.summary">
+</p-message>
+
+<!-- Formulaire -->
+<form (ngSubmit)="saveEntity()" #dtf="ngForm" style="margin-top:20px;">
+  <div class="formgrid grid">
+
+    <!-- Domaine -->
+    <div class="field col-12 md:col-6">
+      <label for="domaine">Domaine :</label>
+      <p-dropdown
+        id="domaine"
+        name="domaineId"
+        [options]="domaines"
+        [(ngModel)]="dashboard.domaineId"
+        optionLabel="libelle"
+        optionValue="id"
+        placeholder="Sélectionner un domaine"
+        [required]="true"
+        [showClear]="true"
+        class="w-full">
+      </p-dropdown>
+    </div>
+
+    <!-- Objectif -->
+    <div class="field col-12 md:col-6">
+      <label for="objectif">Objectif :</label>
+      <p-dropdown
+        id="objectif"
+        name="objectifId"
+        [options]="objectifs"
+        [(ngModel)]="dashboard.objectifId"
+        optionLabel="libelle"
+        optionValue="id"
+        placeholder="Sélectionner un objectif"
+        [required]="true"
+        [showClear]="true"
+        class="w-full">
+      </p-dropdown>
+    </div>
+
+    <!-- Indicateur -->
+    <div class="field col-12 md:col-6">
+      <label for="indicateur">Indicateur :</label>
+      <p-dropdown
+        id="indicateur"
+        name="indicateurId"
+        [options]="indicateurs"
+        [(ngModel)]="dashboard.indicateurId"
+        optionLabel="libelle"
+        optionValue="id"
+        placeholder="Sélectionner un indicateur"
+        [required]="true"
+        [showClear]="true"
+        class="w-full">
+      </p-dropdown>
+    </div>
+
+    <!-- Référence -->
+    <div class="field col-12 md:col-6">
+      <label for="reference">Référence :</label>
+      <input
+        type="text"
+        id="reference"
+        name="reference"
+        [(ngModel)]="dashboard.reference"
+        required
+        class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
+    </div>
+
+  </div>
+
+  <!-- Boutons -->
+  <div class="text-right mt-4">
+    <button
+      type="reset"
+      pButton
+      class="p-button-secondary mr-2"
+      icon="pi pi-trash"
+      label="Effacer">
+    </button>
+
+    <button
+      type="button"
+      (click)="clear()"
+      pButton
+      class="p-button-danger mr-2"
+      icon="pi pi-times"
+      label="Annuler">
+    </button>
+
+    <button
+      type="submit"
+      [disabled]="!dtf.form.valid"
+      pButton
+      class="{{ isEditing() ? 'p-button-primary' : 'p-button-success' }}"
+      [icon]="'pi ' + (isEditing() ? 'pi-save' : 'pi-plus')"
+      [label]="isEditing() ? 'Enregistrer' : 'Ajouter'">
+    </button>
+  </div>
+</form>
