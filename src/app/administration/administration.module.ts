@@ -35,6 +35,9 @@ import { ObjectifComponent } from './parametre/objectif/objectif.component';
 import { CreerModifierDashboardAdministrationComponent } from './parametre/creer-modifier-dashboard-administration/creer-modifier-dashboard-administration.component';
 import { DetailsDashboardAdministrationComponent } from './parametre/details-dashboard-administration/details-dashboard-administration.component';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { ListDomaineDashboardComponent } from './parametre/list-domaine-dashboard/list-domaine-dashboard.component';
+import { ListObjectifDashboardComponent } from './parametre/list-objectif-dashboard/list-objectif-dashboard.component';
+import { ListIndicateurDashboardComponent } from './parametre/list-indicateur-dashboard/list-indicateur-dashboard.component';
 
 
 
@@ -51,7 +54,10 @@ import { ProgressBarModule } from 'primeng/progressbar';
         StructureComponent,
         EmploiComponent,
         CreerModifierDashboardAdministrationComponent,
-        DetailsDashboardAdministrationComponent
+        DetailsDashboardAdministrationComponent,
+        ListDomaineDashboardComponent,
+        ListObjectifDashboardComponent,
+        ListIndicateurDashboardComponent
     
     ],
     exports: [
