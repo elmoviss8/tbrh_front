@@ -41,7 +41,7 @@ export class EmploiService {
 
   /** GET /api/emplois/list (no pagination) */
   findAll(): Observable<EntityArrayResponseType> {
-    return this.http.get<IEmploi[]>(`${baseUrl}/list`, { observe: 'response' });
+    return this.http.get<IEmploi[]>(`${baseUrl}/view/liste`, { observe: 'response' });
   }
 
   /** DELETE /api/emplois/{id} */

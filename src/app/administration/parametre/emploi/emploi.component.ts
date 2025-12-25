@@ -102,6 +102,7 @@ export class EmploiComponent {
         this.loadAll();
       }
 
+      /*
       loadAll(): void {
         const req = this.buildReq();
         this.emploiService.query(req).subscribe(result => {
@@ -111,7 +112,19 @@ export class EmploiComponent {
           }
         });
       }
-      
+      */
+
+      loadAll(): void {
+        this.emploiService.findAll().subscribe({
+          next: res => {
+            this.emplois = res.body ?? [];
+            this.totalRecords = this.emplois.length;
+          },
+          error: err => {
+            console.error('Erreur chargement emplois', err);
+          }
+        });
+      }
         
       sortMethod(): string[] {
         this.predicate = 'id';
