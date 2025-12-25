@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { ProfilAgentComponent } from './user-account.component';
-import { User } from 'src/app/shared/model/user';
-import { UserAccountComponent } from './user-account.component copy';
+import { UserAccountComponent } from './user-account.component';
 
 const routes: Routes = [
   {

@@ -6,23 +6,23 @@ import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
 import { CURRENT_PAGE, MAX_SIZE_PAGE } from 'src/app/shared/constants/pagination.constants';
 import { IProfilAgent, ProfilAgent } from 'src/app/shared/model/profil-agent';
-import { ProfilAgentService } from 'src/app/shared/service/profil-agent.service';
 import { environment } from 'src/environments/environment';
 import { CreerModifierUserAccountComponent } from './creer-modifier-user-account/creer-modifier-user-account.component';
-import { IUserAccount } from 'src/app/shared/model/user-account';
+import { IUserAccount, UserAccount } from 'src/app/shared/model/user-account';
 import { DetailUserAccountComponent } from './detail-user-account/detail-user-account.component';
+import { UserAccountService } from 'src/app/shared/service/user-account';
 
 
 @Component({
-  selector: 'app-profil-agent',
+  selector: 'app-user-account',
   templateUrl: './user-account.component.html',
   styleUrls: ['./user-account.component.scss']
 })
-export class ProfilAgentComponent implements OnInit, OnDestroy {
+export class UserAccountComponent implements OnInit, OnDestroy {
   routeData: Subscription | undefined;
   profilAgentListSubscription: Subscription | undefined;
-  profilAgents: IProfilAgent[] = [];
-  profilAgent: IProfilAgent = new ProfilAgent();
+  profilAgents: IUserAccount[] = [];
+  profilAgent: IUserAccount = new UserAccount();
   timeoutHandle: any;
   totalRecords: number = 0;
   recordsPerPage = environment.recordsPerPage;
@@ -47,7 +47,7 @@ export class ProfilAgentComponent implements OnInit, OnDestroy {
   filtreLibelle: string ="";
 
   constructor(
-    private profilAgentService: ProfilAgentService,
+    private profilAgentService: UserAccountService,
     private activatedRoute: ActivatedRoute,
     private dialogService: DialogService,
     private dialogRef: DynamicDialogRef,

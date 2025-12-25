@@ -20,7 +20,7 @@ import { AppCommonModule } from 'src/app/shared/common/app-common.module';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { CreerModifierUserAccountComponent } from './creer-modifier-user-account/creer-modifier-user-account.component';
 import { DetailUserAccountComponent } from './detail-user-account/detail-user-account.component';
-import { UserAccountComponent } from './user-account.component copy';
+import { UserAccountComponent } from './user-account.component';
 import { UserAccountRoutingModule } from './user-account-routing.module';
 
 
