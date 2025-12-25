@@ -32,6 +32,12 @@ import { DomaineComponent } from './parametre/domaine/domaine.component';
 import { CreerModifierDomaineComponent } from './parametre/domaine/creer-modifier-domaine/creer-modifier-domaine.component';
 import { DetailsDomaineComponent } from './parametre/domaine/details-domaine/details-domaine.component';
 import { ObjectifComponent } from './parametre/objectif/objectif.component';
+import { CreerModifierDashboardAdministrationComponent } from './parametre/creer-modifier-dashboard-administration/creer-modifier-dashboard-administration.component';
+import { DetailsDashboardAdministrationComponent } from './parametre/details-dashboard-administration/details-dashboard-administration.component';
+import { ProgressBarModule } from 'primeng/progressbar';
+import { ListDomaineDashboardComponent } from './parametre/list-domaine-dashboard/list-domaine-dashboard.component';
+import { ListObjectifDashboardComponent } from './parametre/list-objectif-dashboard/list-objectif-dashboard.component';
+import { ListIndicateurDashboardComponent } from './parametre/list-indicateur-dashboard/list-indicateur-dashboard.component';
 
 
 
@@ -46,7 +52,12 @@ import { ObjectifComponent } from './parametre/objectif/objectif.component';
         DashbordComponent,
         NotesAgentsComponent,
         StructureComponent,
-        EmploiComponent
+        EmploiComponent,
+        CreerModifierDashboardAdministrationComponent,
+        DetailsDashboardAdministrationComponent,
+        ListDomaineDashboardComponent,
+        ListObjectifDashboardComponent,
+        ListIndicateurDashboardComponent
     
     ],
     exports: [
@@ -73,7 +84,8 @@ import { ObjectifComponent } from './parametre/objectif/objectif.component';
         DropdownModule,
         InputMaskModule,
         DialogModule,
-        ComonModule
+        ComonModule,
+        ProgressBarModule
     ]
 })
 export class AdministrationModule { }

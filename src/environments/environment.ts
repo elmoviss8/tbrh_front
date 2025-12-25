@@ -96,6 +96,7 @@ export const environment = {
 
     indicateurResource: `${baseUrl}/indicateurs`,
     domaineResource: `${baseUrl}/domaines`,
-    objectifResource: `${baseUrl}/objectifs`
+    objectifResource: `${baseUrl}/objectifs`,
+    dashbordResource: `${baseUrl}/dashboard`
     //recordsPerPage: 10,
 };

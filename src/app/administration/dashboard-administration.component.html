@@ -1,198 +1,132 @@
-<div class="grid">
-    <!-- 
-    <div class="col-12 md:col-6 xl:col-3">
-        <div class="card h-full shadow">
-            <span class="font-semibold text-lg">Fonctionnaires</span>
-            <div class="flex justify-content-between align-items-start mt-3">
-                <div class="">
-                    <span style="font-weight: bold;font-size: 22px;">{{cards?.nombreTotalAffilie}}</span>
-                    <div class="text-green-500">
-                        <span class="font-medium">+12%</span>
-                        <i class="pi pi-arrow-up text-xs ml-2"></i>
-                    </div>
-                </div>
-                <div class="w-6">
-                    <svg width="100%" viewBox="0 0 258 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M1 93.9506L4.5641 94.3162C8.12821 94.6817 15.2564 95.4128 22.3846 89.6451C29.5128 83.8774 36.641 71.6109 43.7692 64.4063C50.8974 57.2018 58.0256 55.0592 65.1538 58.9268C72.2821 62.7945 79.4103 72.6725 86.5385 73.5441C93.6667 74.4157 100.795 66.2809 107.923 65.9287C115.051 65.5765 122.179 73.0068 129.308 66.8232C136.436 60.6396 143.564 40.8422 150.692 27.9257C157.821 15.0093 164.949 8.97393 172.077 6.43766C179.205 3.9014 186.333 4.86425 193.462 12.0629C200.59 19.2616 207.718 32.696 214.846 31.0487C221.974 29.4014 229.103 12.6723 236.231 5.64525C243.359 -1.38178 250.487 1.29325 254.051 2.63076L257.615 3.96827"
-                            style="stroke-width:2px;stroke:var(--primary-color)" stroke="10" />
-                    </svg>
-                </div>
-            </div>
-        </div>
+<p-card>
+
+  <h6 class="text-bold">Filtre</h6>
+  <hr />
+
+  <form name="editFormF" role="form" novalidate #editFormF="ngForm">
+    <div class="row justify-content-center">
+      <div class="form-group col-md-4"></div>
+
+      <div class="form-group col-md-4">
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="filtreLibelle"
+          class="form-control form-control-sm"
+          name="filterText"
+          id="filterText"
+          placeholder="Filtrer par nom"
+          required />
+      </div>
+
+      <div class="form-group col-md-2">
+        <button
+          pButton
+          label="Filtrer"
+          icon="pi pi-search"
+          class="btn btn-sm btn-info p-button-info"
+          style="width: 100%"
+          [disabled]="editFormF.form.invalid"
+          (click)="filtrer()"
+          ngbTooltip="Appliquer le filtre">
+        </button>
+      </div>
+
+      <div class="form-group col-md-2">
+        <button
+          type="button"
+          class="btn btn-sm btn-warning"
+          style="width: 100%"
+          [disabled]="!filtreLibelle"
+          (click)="resetFilter()"
+          ngbTooltip="Annuler le filtre">
+          Réinitialiser
+        </button>
+      </div>
     </div>
-    <div class="col-12 md:col-6 xl:col-3">
-        <div class="card h-full shadow">
-            <span class="font-semibold text-lg">Assurés</span>
-            <div class="flex justify-content-between align-items-start mt-3">
-                <div class="">
-                    <span style="font-weight: bold;font-size: 22px;">{{cards?.nombreTotalAssure}}</span>
-                    <div class="text-green-500">
-                        <span class="font-medium">+0%</span>
-                        <i class="pi pi-arrow-up text-xs ml-2"></i>
-                    </div>
-                </div>
-                <div class="w-6">
-                    <svg width="100%" viewBox="0 0 258 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M1 93.9506L4.5641 94.3162C8.12821 94.6817 15.2564 95.4128 22.3846 89.6451C29.5128 83.8774 36.641 71.6109 43.7692 64.4063C50.8974 57.2018 58.0256 55.0592 65.1538 58.9268C72.2821 62.7945 79.4103 72.6725 86.5385 73.5441C93.6667 74.4157 100.795 66.2809 107.923 65.9287C115.051 65.5765 122.179 73.0068 129.308 66.8232C136.436 60.6396 143.564 40.8422 150.692 27.9257C157.821 15.0093 164.949 8.97393 172.077 6.43766C179.205 3.9014 186.333 4.86425 193.462 12.0629C200.59 19.2616 207.718 32.696 214.846 31.0487C221.974 29.4014 229.103 12.6723 236.231 5.64525C243.359 -1.38178 250.487 1.29325 254.051 2.63076L257.615 3.96827"
-                            style="stroke-width:2px;stroke:var(--primary-color)" stroke="10" />
-                    </svg>
-                </div>
-            </div>
-        </div>
+  </form>
+
+  <!-- Résultats + Bouton Nouveau -->
+  <div class="flex align-items-center mb-3">
+    <h6 class="mb-0">
+      Résultats trouvés :
+      <span class="text-danger">{{ totalRecords }}</span>
+    </h6>
+
+    <!-- Bouton Nouveau aligné à droite -->
+    <div class="ml-auto">
+      <app-crud-toolbar
+        [enableCreate]="enableCreate"
+        (create)="openModalCreate()"
+        [enableEdit]="enableBtnEdit"
+        (edit)="openModalEdit(dashboard)">
+      </app-crud-toolbar>
     </div>
-    <div class="col-12 md:col-6 xl:col-3">
-        <div class="card h-full shadow">
-            <span class="font-semibold text-lg">Test1</span>
-            <div class="flex justify-content-between align-items-start mt-3">
-                <div class="">
-                    <span style="font-weight: bold;font-size: 22px;">{{cards?.nombreTotalCarte}}</span>
-                    <div class="text-green-500">
-                        <span class="font-medium">+0%</span>
-                        <i class="pi pi-arrow-up text-xs ml-2"></i>
-                    </div>
-                </div>
-                <div class="w-6">
-                    <svg width="100%" viewBox="0 0 258 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M1 93.9506L4.5641 94.3162C8.12821 94.6817 15.2564 95.4128 22.3846 89.6451C29.5128 83.8774 36.641 71.6109 43.7692 64.4063C50.8974 57.2018 58.0256 55.0592 65.1538 58.9268C72.2821 62.7945 79.4103 72.6725 86.5385 73.5441C93.6667 74.4157 100.795 66.2809 107.923 65.9287C115.051 65.5765 122.179 73.0068 129.308 66.8232C136.436 60.6396 143.564 40.8422 150.692 27.9257C157.821 15.0093 164.949 8.97393 172.077 6.43766C179.205 3.9014 186.333 4.86425 193.462 12.0629C200.59 19.2616 207.718 32.696 214.846 31.0487C221.974 29.4014 229.103 12.6723 236.231 5.64525C243.359 -1.38178 250.487 1.29325 254.051 2.63076L257.615 3.96827"
-                            style="stroke-width:2px;stroke:var(--primary-color)" stroke="10" />
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 md:col-6 xl:col-3">
-        <div class="card h-full bg-blue shadow">
-            <span class="font-semibold text-lg text-white">Test1</span>
-            <div class="flex justify-content-between align-items-start mt-3">
-                <div class="">
-                    <span class="text-white"
-                        style="font-weight: bold;font-size: 22px;">{{cards?.montantTotalCotisation}}</span>
-                    <div class="text-green-500">
-                        <span class="font-medium text-white">+0%</span>
-                        <i class="pi pi-arrow-up text-xs ml-2"></i>
-                    </div>
-                </div>
-                <div class="w-6">
-                    <svg width="100%" viewBox="0 0 258 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M1 93.9506L4.5641 94.3162C8.12821 94.6817 15.2564 95.4128 22.3846 89.6451C29.5128 83.8774 36.641 71.6109 43.7692 64.4063C50.8974 57.2018 58.0256 55.0592 65.1538 58.9268C72.2821 62.7945 79.4103 72.6725 86.5385 73.5441C93.6667 74.4157 100.795 66.2809 107.923 65.9287C115.051 65.5765 122.179 73.0068 129.308 66.8232C136.436 60.6396 143.564 40.8422 150.692 27.9257C157.821 15.0093 164.949 8.97393 172.077 6.43766C179.205 3.9014 186.333 4.86425 193.462 12.0629C200.59 19.2616 207.718 32.696 214.846 31.0487C221.974 29.4014 229.103 12.6723 236.231 5.64525C243.359 -1.38178 250.487 1.29325 254.051 2.63076L257.615 3.96827"
-                            style="stroke-width:2px;stroke:var(--primary-color)" stroke="10" />
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </div> -->
+  </div>
 
+  <!-- Messages & loader -->
+  <div class="flex justify-content-end mb-2">
+    <p-message *ngIf="dialogErrorMessage" severity="error" [text]="dialogErrorMessage"></p-message>
+    <p-message *ngIf="message" [severity]="message.severity" [text]="message.summary"></p-message>
+    <p-progressSpinner
+      *ngIf="isOpInProgress"
+      strokeWidth="4"
+      [style]="{ width: '50px', height: '50px' }">
+    </p-progressSpinner>
+  </div>
 
-    <div class="col-12 md:col-12">
-        <p-card class="card h-full">
-            <div class="formgrid grid">
-                <div class="col-12 md:col-3">
-                </div>
-                <div class="col-12 md:col-3">
-                    <label for="annee">Année</label>
-                    <p-inputNumber [(ngModel)]="an" mode="decimal" [minlength]="4" [maxlength]="4" inputId="an"
-                        dateFormat="yy" [useGrouping]="false">
-                    </p-inputNumber>
-                </div>
-                <div class="col-12 md:col-3">
-                    <label for="searchBtn" style="margin-top: 2px;">Rechercher</label>
-                    <p-button inputId="searchBtn" label="Rechercher" icon="pi pi-search" iconPos="right"
-                        (click)="getAnnee(an)">
-                    </p-button>
-                </div>
-            </div>
-            <div class="formgrid grid">
-                <div class="field col-12 md:col-6">
-                    <p-chart type="bar" [data]="dataRecours" [options]="RecoursOptions"></p-chart>
-                </div>
+  <!-- Tableau -->
+  <p-table
+    #dtf
+    [value]="dashboards"
+    [paginator]="true"
+    [rows]="recordsPerPage"
+    (onPage)="loadPage($event)"
+    [totalRecords]="totalRecords"
+    (onLazyLoad)="loadAll()"
+    [lazy]="true"
+    [globalFilterFields]="['reference','dateElaboration','statut']"
+    currentPageReportTemplate="Affichage {first} à {last} de {totalRecords} éléments"
+    [showCurrentPageReport]="true"
+    [rowsPerPageOptions]="[20, 50, 100, 500]"
+    styleClass="p-datatable-gridlines">
 
-                <div class="field col-12 md:col-6">
-                    <p-chart type="bar" [data]="dataOffice" [options]="OfficeOptions"></p-chart>
-                </div>
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="reference">
+          Référence <p-sortIcon field="reference"></p-sortIcon>
+        </th>
+        <th pSortableColumn="dateElaboration">
+          Date élaboration <p-sortIcon field="dateElaboration"></p-sortIcon>
+        </th>
+        <th pSortableColumn="statut">
+          Statut <p-sortIcon field="statut"></p-sortIcon>
+        </th>
+        <th class="actionsStyle">Action</th>
+      </tr>
+    </ng-template>
 
-            </div>
-            <p-divider></p-divider>
-            <div class="formgrid grid">
-                <div class="field col-12 md:col-12">
-                    <p-chart type="bar" [data]="dataNoteByFonctionnaire" [options]="noteFonctionnaireOptions"></p-chart>
-                </div>
+    <ng-template pTemplate="body" let-dashboard>
+      <tr>
+        <td>{{ dashboard.reference }}</td>
+        <td>{{ dashboard.dateElaboration }}</td>
+        <td>{{ dashboard.statut }}</td>
 
-            </div>
-            <!-- <p-divider></p-divider>
-            <p-chart type="pie" [data]="dataF" [options]="chartFOptions" [responsive]="true" width="50%" height="50%"></p-chart> -->
+        <td class="actionsStyle">
+          <app-actions-toolbar-iud
+            [enableBtnInfo]="enableBtnInfo"
+            (info)="openModalDetail(dashboard)"
+            [enableBtnEdit]="enableBtnEdit"
+            (edit)="openModalEdit(dashboard)"
+            [enableBtnDelete]="enableBtnDelete"
+            (delete)="onDelete(dashboard)">
+          </app-actions-toolbar-iud>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
 
+  <!-- Confirmation -->
+  <app-confirmation></app-confirmation>
 
-                        <!-- les moyennes par structure  -->
-
-
-
-                        <div class="formgrid grid">
-                
-                            <div class="col-12 md:col-3">
-                                <label for="annee">Année</label>
-                                <p-inputNumber [(ngModel)]="an" mode="decimal" [minlength]="4" [maxlength]="4" inputId="an"
-                                    dateFormat="yy" [useGrouping]="false">
-                                </p-inputNumber>
-                            </div>
-                            <div class="col-12 md:col-3">
-                                <label for="annee">Structure</label>
-                                
-                                <input type="text" name="structure" [(ngModel)]="structure"
-                            class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full">
-                            </div>
-                            <div class="col-12 md:col-3">
-                                <label for="searchBtn" style="margin-top: 2px;">Rechercher</label>
-                                <p-button inputId="searchBtn" label="Rechercher" icon="pi pi-search" iconPos="right"
-                                    (click)="loadMoyenneStructure(an, structure)">
-                                </p-button>
-                            </div>
-                        </div>
-                        <div class="formgrid grid">
-                            
-                            <div class="field col-12 md:col-6">
-                                <p-chart type="bar" [data]="dataMoyStruct" [options]="OfficeOptions"></p-chart>
-                            </div>
-            
-                        </div>
-                        <p-divider></p-divider>
-            
-                         <!-- les moyennes  par évaluateur -->
-            
-            
-            
-                         <div class="formgrid grid">
-                            
-                            <div class="col-12 md:col-3">
-                                <label for="annee">Année</label>
-                                <p-inputNumber [(ngModel)]="an" mode="decimal" [minlength]="4" [maxlength]="4" inputId="an"
-                                    dateFormat="yy" [useGrouping]="false">
-                                </p-inputNumber>
-                            </div>
-                        
-                            <div class="col-12 md:col-3">
-                                <label for="annee">Evaluateur</label>
-                               <input type="text" name="evaluateur" [(ngModel)]="evaluateur"
-                            class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full">
-                            </div>
-                            <div class="col-12 md:col-3">
-                                <label for="searchBtn" style="margin-top: 2px;">Rechercher</label>
-                                <p-button inputId="searchBtn" label="Rechercher" icon="pi pi-search" iconPos="right"
-                                    (click)="loadMoyenneEvaluateur(an, evaluateur)">
-                                </p-button>
-                            </div>
-                        </div>
-                        <div class="formgrid grid">
-                            <div class="field col-12 md:col-6">
-                                <p-chart type="bar" [data]="dataMoyEval" [options]="RecoursOptions"></p-chart>
-                            </div>
-            
-                        </div>
-                        <p-divider></p-divider>
-        </p-card>
-    </div>
-
-</div>
+</p-card>
