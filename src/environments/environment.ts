@@ -24,6 +24,7 @@ export const environment = {
     dashbordUrl: commonAppURI + 'reports',
     profilResource: `${baseUrl}/auth/profils/list`,
     profilResource2: `${baseUrl}/auth/profils`,
+    userAccountResource: `${baseUrl}/user-account`,//user-account à modifier
     agentRessource:commonAuth + 'agents',
     profilAgentResource: `${baseUrl}/type-agents`,
     authResource: `${baseUrl}/auth`,
