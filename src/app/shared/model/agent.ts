@@ -30,6 +30,7 @@ export interface IAgent {
     matricule?: string;
     email?: string;
     actif?: boolean;
+    deleteFlag?: boolean;
     isPointed?: Boolean;
     profil_agent?: IProfilAgent;
     structure?: IStructure;
@@ -62,6 +63,7 @@ export class Agent implements IAgent {
         public matricule?: string,
         public email?: string,
         public actif?: boolean,
+        public deleteFlag?: boolean,
         public isPointed?: Boolean,
         public emploi?: IEmploi,
         public structure?: IStructure,

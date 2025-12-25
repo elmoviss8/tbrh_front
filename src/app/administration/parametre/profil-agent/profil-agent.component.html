@@ -102,6 +102,11 @@
         <ng-template pTemplate="body" let-profilAgent>
             <tr>
                 <td>{{ profilAgent.name }}</td>
+                <td>{{ profilAgent.libelle }}</td>
+                <td>{{ profilAgent.deleteFlag }}</td>
+                <td>{{ profilAgent.actif }}</td>
+
+
                 <td class="actionsStyle">
                     <app-actions-toolbar-iud
                         [enableBtnInfo]="enableBtnInfo"

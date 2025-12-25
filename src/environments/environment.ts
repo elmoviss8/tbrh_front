@@ -9,6 +9,8 @@ export const domaineUrl = 'http://localhost:4200';
 // export const domaineUrl="http://localhost:4200";
 //export const baseUrl = 'http://10.65.12.78:8080/api';
 export const baseUrl = 'http://localhost:8080/api/dashboard';
+//export const baseUrl = 'http://localhost:8080/api/emplois/view/liste';
+
 // export const baseUrl="http://localhost:8080/evaluation/api";
 // export const baseUrl="http://192.168.0.102:8080/evaluation/api";
 export const environment = {
