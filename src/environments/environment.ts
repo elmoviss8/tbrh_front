@@ -25,6 +25,7 @@ export const environment = {
     profilResource: `${baseUrl}/auth/profils/list`,
     profilResourcel: `${baseUrl}/profils`,
     profilResource2: `${baseUrl}/auth/profils`,
+    userAccountResource: `${baseUrl}/user-account`,//user-account à modifier
     agentRessource:commonAuth + 'agents',
     profilAgentResource: `${baseUrl}/type-agents`,
     authResource: `${baseUrl}/auth`,

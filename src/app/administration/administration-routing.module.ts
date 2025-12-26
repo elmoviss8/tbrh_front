@@ -30,6 +30,8 @@ const routes: Routes = [
 
   { path: 'objectif', data: {breadcrumb: 'Gestion des objectifs'}, loadChildren: () => import('./parametre/objectif/objectif.module').then(m => m.ObjectifModule) },
 
+  { path: 'user-account', data: {breadcrumb: 'Gestion des comptes'}, loadChildren: () => import('./parametre/user-account/user-account.module').then(m => m.UserAccountModule) },
+
   { path: '**', redirectTo: '/notfound' }
 ];
 
