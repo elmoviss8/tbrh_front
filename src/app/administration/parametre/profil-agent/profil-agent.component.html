@@ -78,50 +78,53 @@
         </div>
     </div>
     <p-table
-        #dtf
-        [value]="profilAgents"
-        [paginator]="true"
-        [rows]="recordsPerPage"
-        (onPage)="loadPage($event)"
-        [totalRecords]="totalRecords"
-        (onLazyLoad)="loadAll()"
-        [lazy]="true"
-        currentPageReportTemplate="Affichage {first} à {last} de {totalRecords} élements"
-        [showCurrentPageReport]="true"
-        [rowsPerPageOptions]="[20, 50, 100, 500]"
-        styleClass="p-datatable-gridlines"
-    >
-        <ng-template pTemplate="header" let-columns>
-            <tr>
-                <th pSortableColumn="libelle">
-                    Libéllé<p-sortIcon field="libelle"></p-sortIcon>
-                </th>
-                <th class="actionsStyle">Action</th>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-profilAgent>
-            <tr>
-                <td>{{ profilAgent.name }}</td>
-                <td>{{ profilAgent.libelle }}</td>
-                <td>{{ profilAgent.deleteFlag }}</td>
-                <td>{{ profilAgent.actif }}</td>
+    [value]="profilAgents"
+    [paginator]="true"
+    [rows]="recordsPerPage"
+    [totalRecords]="totalRecords"
+    [rowsPerPageOptions]="[20, 50, 100, 500]"
+    styleClass="p-datatable-gridlines"
+    currentPageReportTemplate="Affichage {first} à {last} de {totalRecords} éléments"
+    [showCurrentPageReport]="true"
+>
+    <!-- HEADER -->
+    <ng-template pTemplate="header">
+        <tr>
+            <th pSortableColumn="libelle">
+                Libellé <p-sortIcon field="libelle"></p-sortIcon>
+            </th>
+        <!--th pSortableColumn="name">
+                Nom <p-sortIcon field="name"></p-sortIcon>
+            </th-->
+            <th pSortableColumn="actif">
+                Actif <p-sortIcon field="actif"></p-sortIcon>
+            </th>
+            <th class="actionsStyle">Actions</th>
+        </tr>
+    </ng-template>
 
+    <!-- BODY -->
+    <ng-template pTemplate="body" let-profilAgent>
+        <tr>
+            <td>{{ profilAgent.name }}</td>
+            <td>
+                {{ profilAgent.actif ? 'Oui' : 'Non' }}
+            </td>
+            <td class="actionsStyle">
+                <app-actions-toolbar-iud
+                    [enableBtnInfo]="enableBtnInfo"
+                    (info)="openModalDetail(profilAgent)"
+                    [enableBtnEdit]="enableBtnEdit"
+                    (edit)="openModalEdit(profilAgent)"
+                    [enableBtnDelete]="enableBtnDelete"
+                    (delete)="onDelete(profilAgent)"
+                >
+                </app-actions-toolbar-iud>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
 
-                <td class="actionsStyle">
-                    <app-actions-toolbar-iud
-                        [enableBtnInfo]="enableBtnInfo"
-                        (info)="openModalDetail(profilAgent)"
-                        [enableBtnInfo]="enableBtnInfo"
-                        (edit)="openModalEdit(profilAgent)"
-                        [enableBtnEdit]="enableBtnEdit"
-                        (delete)="onDelete(profilAgent)"
-                        [enableBtnDelete]="enableBtnDelete"
-                    >
-                    </app-actions-toolbar-iud>
-                </td>
-            </tr>
-        </ng-template>
-    </p-table>
 
     <!-- Confirmation -->
     <app-confirmation></app-confirmation>

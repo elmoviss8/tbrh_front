@@ -20,12 +20,12 @@ export class EmploiService {
 
   /** POST /api/emplois/new */
   create(emploi: IEmploi): Observable<EntityResponseType> {
-    return this.http.post<IEmploi>(`${baseUrl}/new`, emploi, { observe: 'response' });
+    return this.http.post<IEmploi>(`${baseUrl}/add`, emploi, { observe: 'response' });
   }
 
   /** PUT /api/emplois/update */
   update(emploi: IEmploi): Observable<EntityResponseType> {
-    return this.http.put<IEmploi>(`${baseUrl}/update`, emploi, { observe: 'response' });
+    return this.http.put<IEmploi>(`${baseUrl}/edit`, emploi, { observe: 'response' });
   }
 
   /** GET /api/emplois/{id} */
@@ -36,7 +36,7 @@ export class EmploiService {
   /** GET /api/emplois/list-page (with pagination) */
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
-    return this.http.get<IEmploi[]>(`${baseUrl}/list-page`, { params: options, observe: 'response' });
+    return this.http.get<IEmploi[]>(`${baseUrl}/view/liste-page`, { params: options, observe: 'response' });
   }
 
   /** GET /api/emplois/list (no pagination) */
@@ -46,6 +46,6 @@ export class EmploiService {
 
   /** DELETE /api/emplois/{id} */
   delete(id: number): Observable<HttpResponse<void>> {
-    return this.http.delete<void>(`${baseUrl}/${id}`, { observe: 'response' });
+    return this.http.delete<void>(`${baseUrl}/$delete/{id}`, { observe: 'response' });
   }
 }

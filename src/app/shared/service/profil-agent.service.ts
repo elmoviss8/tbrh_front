@@ -8,7 +8,7 @@ import { createRequestOption } from '../util/request-util';
 
 type EntityResponseType = HttpResponse<IProfilAgent>;
 type EntityArrayResponseType = HttpResponse<IProfilAgent[]>;
-const profilAgentUrl = environment.profilResource;
+const profilAgentUrl = environment.profilResourcel;
 const profilAgentUrl2 = environment.profilResource2;
 
 @Injectable({
@@ -19,15 +19,16 @@ export class ProfilAgentService {
 
 
   constructor(private http:HttpClient) { }
- create(categorie: IProfilAgent): Observable<EntityResponseType> {
-  return this.http.post<IProfilAgent>(`${profilAgentUrl2}/new`, categorie, { observe: 'response' });
-}
+  
+  create(categorie: IProfilAgent): Observable<EntityResponseType> {
+    return this.http.post<IProfilAgent>(`${profilAgentUrl}/add`, categorie, { observe: 'response' });
+  }
 
-update(categorie: IProfilAgent): Observable<EntityResponseType> {
-  return this.http.put<IProfilAgent>(`${profilAgentUrl2}/update`, categorie, { observe: 'response' });
-}
+  update(categorie: IProfilAgent): Observable<EntityResponseType> {
+    return this.http.put<IProfilAgent>(`${profilAgentUrl}/edit`, categorie, { observe: 'response' });
+  }
   find(id: number): Observable<EntityResponseType> {
-    return this.http.get<IProfilAgent>(`${profilAgentUrl}/${id}`, { observe: 'response' });
+    return this.http.get<IProfilAgent>(`${profilAgentUrl}/view/${id}`, { observe: 'response' });
   }
 
   query(req?: any): Observable<EntityArrayResponseType> {
@@ -36,10 +37,10 @@ update(categorie: IProfilAgent): Observable<EntityResponseType> {
   }
 
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-    return this.http.get<IProfilAgent[]>(profilAgentUrl, { observe: 'response' });
+    return this.http.get<IProfilAgent[]>(`${profilAgentUrl}/view/liste`, { observe: 'response' });
   }
 
   delete(id: number): Observable<HttpResponse<{}>> {
-    return this.http.delete(`${profilAgentUrl}/${id}`, { observe: 'response' });
+    return this.http.delete(`${profilAgentUrl}/delete/${id}`, { observe: 'response' });
   }
 }

@@ -111,16 +111,30 @@ export class ProfilAgentComponent implements OnInit, OnDestroy {
         this.loadAll();
       }
 
+      // loadAll(): void {
+      //   const req = this.buildReq();
+      //   this.profilAgentService.query(req).subscribe(result => {
+      //     if (result && result.body) {
+      //       this.totalRecords = Number(result.headers.get('X-Total-Count'));
+      //       this.profilAgents = result.body || [];
+      //     }
+      //   });
+      // }
+      
+
+      //Recuperre les parametres de fonction deja existant dans la base de donnees
+      
       loadAll(): void {
-        const req = this.buildReq();
-        this.profilAgentService.query(req).subscribe(result => {
-          if (result && result.body) {
-            this.totalRecords = Number(result.headers.get('X-Total-Count'));
-            this.profilAgents = result.body || [];
+        this.profilAgentService.findAll().subscribe({
+          next: res => {
+            this.profilAgents = res.body ?? [];
+            this.totalRecords = this.profilAgents.length;
+          },
+          error: err => {
+            console.error('Erreur chargement profilAgent', err);
           }
         });
       }
-      
         
       sortMethod(): string[] {
         this.predicate = 'id';

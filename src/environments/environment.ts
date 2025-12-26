@@ -19,12 +19,11 @@ export const environment = {
 
     userUrl: commonAuth + 'utilisateurs',
     profilUrl: commonAuth + 'profiles',
-    privilegeUrl: commonAuth + 'privileges',
-
+    privilegeUrl: `${baseUrl}/privileges`,
     accountResource: commonAuth + 'utilisateurs/validate',
-
     dashbordUrl: commonAppURI + 'reports',
     profilResource: `${baseUrl}/auth/profils/list`,
+    profilResourcel: `${baseUrl}/profils`,
     profilResource2: `${baseUrl}/auth/profils`,
     agentRessource:commonAuth + 'agents',
     profilAgentResource: `${baseUrl}/type-agents`,

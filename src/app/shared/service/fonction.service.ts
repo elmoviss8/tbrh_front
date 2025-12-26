@@ -18,14 +18,14 @@ export class FonctionService {
 
   constructor(private http: HttpClient) {}
 
-  /** POST /api/fonctions/new */
+  /** POST /api/fonctions/add */
   create(fonction: IFonction): Observable<EntityResponseType> {
-    return this.http.post<IFonction>(`${baseUrl}/new`, fonction, { observe: 'response' });
+    return this.http.post<IFonction>(`${baseUrl}/add`, fonction, { observe: 'response' });
   }
 
-  /** PUT /api/fonctions/update */
+  /** PUT /api/fonctions/edit */
   update(fonction: IFonction): Observable<EntityResponseType> {
-    return this.http.put<IFonction>(`${baseUrl}/update`, fonction, { observe: 'response' });
+    return this.http.put<IFonction>(`${baseUrl}/edit`, fonction, { observe: 'response' });
   }
 
   /** GET /api/fonctions/{id} */
@@ -41,12 +41,12 @@ export class FonctionService {
 
   /** GET /api/fonctions/list (no pagination) */
   findAll(): Observable<EntityArrayResponseType> {
-    return this.http.get<IFonction[]>(`${baseUrl}/list`, { observe: 'response' });
+    return this.http.get<IFonction[]>(`${baseUrl}/view/liste`, { observe: 'response' });
   }
 
   /** DELETE /api/fonctions/{id} */
   delete(id: number): Observable<HttpResponse<void>> {
-    return this.http.delete<void>(`${baseUrl}/${id}`, { observe: 'response' });
+    return this.http.delete<void>(`${baseUrl}/delete/${id}`, { observe: 'response' });
   }
 
   

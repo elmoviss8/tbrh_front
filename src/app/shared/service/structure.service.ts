@@ -21,28 +21,28 @@ export class StructureService {
 
 
   create(structure: IStructure): Observable<EntityResponseType> {
-    return this.http.post<IStructure>(`${baseUrl}/new`, structure, { observe: 'response' });
+    return this.http.post<IStructure>(`${baseUrl}/add`, structure, { observe: 'response' });
   }
 
   update(structure: IStructure): Observable<EntityResponseType> {
-    return this.http.put<IStructure>(`${baseUrl}/update`, structure, { observe: 'response' });
+    return this.http.put<IStructure>(`${baseUrl}/edit`, structure, { observe: 'response' });
   }
 
   find(id: number): Observable<EntityResponseType> {
-    return this.http.get<IStructure>(`${baseUrl}/${id}`, { observe: 'response' });
+    return this.http.get<IStructure>(`${baseUrl}/view/${id}`, { observe: 'response' });
   }
 
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
-    return this.http.get<IStructure[]>(`${baseUrl}/list-page`, { params: options, observe: 'response' });
+    return this.http.get<IStructure[]>(`${baseUrl}/view/liste-page`, { params: options, observe: 'response' });
   }
 
   findAll(): Observable<EntityArrayResponseType> {
-    return this.http.get<IStructure[]>(`${baseUrl}/list`, { observe: 'response' });
+    return this.http.get<IStructure[]>(`${baseUrl}/view/liste`, { observe: 'response' });
   }
 
   delete(id: number): Observable<HttpResponse<{}>> {
-    return this.http.delete(`${baseUrl}/${id}`, { observe: 'response' });
+    return this.http.delete(`${baseUrl}/delete/${id}`, { observe: 'response' });
   }
 
   getStructuresByMinistereId(ministereId: number): Observable<IStructure[]> {

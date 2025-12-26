@@ -103,7 +103,7 @@ export class StructureComponent implements OnInit, OnDestroy {
           this.loadAll();
         }
   
-        loadAll(): void {
+        loadAll1(): void {
           const req = this.buildReq();
           this.structureService.query(req).subscribe(result => {
             if (result && result.body) {
@@ -114,6 +114,18 @@ export class StructureComponent implements OnInit, OnDestroy {
           });
         }
         
+         
+      loadAll(): void {
+        this.structureService.findAll().subscribe({
+          next: res => {
+            this.structures = res.body ?? [];
+            this.totalRecords = this.structures.length;
+          },
+          error: err => {
+            console.error('Erreur chargement structures', err);
+          }
+        });
+      }
           
         sortMethod(): string[] {
           this.predicate = 'id';
