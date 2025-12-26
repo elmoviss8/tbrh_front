@@ -8,7 +8,7 @@ export interface IStructure{
     sigle?: string;
     matriculeResponsable?:string ;
     niveauStructure?: any;
-  parent?: IStructure | null; // <- bien mettre `| null`
+    parent?: IStructure | null; // <- bien mettre `| null`
     ministere?:IMinistere | null; // <- bien mettre `| null`
     nomResponsable?: string;
     prenomResponsable?: string,

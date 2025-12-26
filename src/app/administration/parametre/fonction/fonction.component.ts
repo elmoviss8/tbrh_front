@@ -103,17 +103,32 @@ export class FonctionComponent implements OnInit, OnDestroy {
         this.loadAll();
       }
 
+      // loadAll1(): void {
+      //   const req = this.buildReq();
+      //   this.FonctionService.query(req).subscribe(result => {
+      //     if (result && result.body) {
+      //       this.totalRecords = Number(result.headers.get('X-Total-Count'));
+      //       this.fonctions = result.body || [];
+      //     }
+      //   });
+      // }
+      
+
+      // recuperre les parametres de fonction deja existant dans la base de donnees
+      
       loadAll(): void {
-        const req = this.buildReq();
-        this.FonctionService.query(req).subscribe(result => {
-          if (result && result.body) {
-            this.totalRecords = Number(result.headers.get('X-Total-Count'));
-            this.fonctions = result.body || [];
+        this.FonctionService.findAll().subscribe({
+          next: res => {
+            this.fonctions = res.body ?? [];
+            this.totalRecords = this.fonctions.length;
+          },
+          error: err => {
+            console.error('Erreur chargement fonctions', err);
           }
         });
       }
-      
-        
+
+
       sortMethod(): string[] {
         this.predicate = 'id';
         this.reverse = true;

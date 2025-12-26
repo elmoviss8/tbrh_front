@@ -19,19 +19,19 @@ export class PrivilegeService {
   constructor(protected http: HttpClient) {}
 
   create(privilege: IPrivilege): Observable<EntityResponseType> {
-    return this.http.post<IPrivilege>(resourceUrl, privilege, { observe: 'response' });
+    return this.http.post<IPrivilege>(`${resourceUrl}/add`, privilege, { observe: 'response' });
   }
 
   update(privilege: IPrivilege): Observable<EntityResponseType> {
-    return this.http.put<IPrivilege>(resourceUrl+'/'+privilege.id, privilege, { observe: 'response' });
+    return this.http.put<IPrivilege>(`${resourceUrl}/edit`, privilege, { observe: 'response' });
   }
 
   find(id: number): Observable<EntityResponseType> {
-    return this.http.get<IPrivilege>(`${resourceUrl}/${id}`, { observe: 'response' });
+    return this.http.get<IPrivilege>(`${resourceUrl}/view/${id}`, { observe: 'response' });
   }
 
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-    return this.http.get<IPrivilege[]>(resourceUrl, { observe: 'response' });
+    return this.http.get<IPrivilege[]>(`${resourceUrl}/view/liste`, { observe: 'response' });
   }
 
 
@@ -41,10 +41,10 @@ export class PrivilegeService {
   }
 
   delete(id: number): Observable<HttpResponse<{}>> {
-    return this.http.delete(`${resourceUrl}/${id}`, { observe: 'response' });
+    return this.http.delete(`${resourceUrl}/delete/${id}`, { observe: 'response' });
   }
 
   findListe(): Observable<EntityArrayResponseType> {
-    return this.http.get<IPrivilege[]>(resourceUrl, { observe: 'response' });
+    return this.http.get<IPrivilege[]>(`${resourceUrl}/view/liste-page`, { observe: 'response' });
   }
 }

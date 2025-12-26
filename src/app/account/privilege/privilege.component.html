@@ -64,14 +64,14 @@
         </ng-template> -->
         <ng-template pTemplate="header">
             <tr>
-                <th pSortableColumn="code">Code<p-sortIcon field="code"></p-sortIcon></th>
+                <!--th pSortableColumn="code">Code<p-sortIcon field="code"></p-sortIcon></th-->
                 <th pSortableColumn="libelle">Libelle<p-sortIcon field="libelle"></p-sortIcon></th>
                 <!-- <th>Actions</th> -->
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex" let-privilege>
             <tr [pSelectableRow]="rowData" [pSelectableRowIndex]="rowIndex" [pContextMenuRow]="privilege">
-                <td>{{ privilege.code }}</td>
+                <!--td>{{ privilege.code }}</td-->
                 <td>{{ privilege.libelle }}</td> 
                 <!-- <td class="actionsStyle">
                     <app-actions-toolbar-iud  [enableBtnInfo]="enableBtnInfo"
