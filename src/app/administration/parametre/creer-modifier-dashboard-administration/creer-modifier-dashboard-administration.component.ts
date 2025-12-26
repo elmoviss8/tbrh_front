@@ -39,6 +39,7 @@ export class CreerModifierDashboardAdministrationComponent {
     dialogErrorMessage: any;
     timeoutHandle: any;
     isOpInProgress!: boolean;
+
   
     constructor(
       private dashboardService: DashboardService,
@@ -48,6 +49,7 @@ export class CreerModifierDashboardAdministrationComponent {
       private structureService: StructureService,
       private dialogRef: DynamicDialogRef,
       private dynamicDialog: DynamicDialogConfig,
+      private ref: DynamicDialogRef,
       private confirmationService: ConfirmationService
     ) { }
   
@@ -177,6 +179,33 @@ loadIndicateursByObjectif(objectifId: number): void {
 }
 
 
+              buildDashboardPayload(): any {
+
+  return {
+    id: this.dashboard.id ?? null,
+    reference: this.dashboard.reference,
+    dateElaboration: this.dashboard.dateElaboration,
+    statut: this.dashboard.statut,
+
+    structure: this.dashboard.structureId
+      ? { id: this.dashboard.structureId }
+      : null,
+
+    domaines: this.dashboard.domaineId
+      ? [{ id: this.dashboard.domaineId }]
+      : [],
+
+    objectifs: this.dashboard.objectifId
+      ? [{ id: this.dashboard.objectifId }]
+      : [],
+
+    indicateurs: this.dashboard.indicateurId
+      ? [{ id: this.dashboard.indicateurId }]
+      : []
+  };
+}
+
+
     clear(): void {
       this.form.resetForm();
       this.dialogRef.close();
@@ -202,46 +231,48 @@ loadIndicateursByObjectif(objectifId: number): void {
         this.message = null;
       }, 5000);
     }
-   saveEntity(): void {
-    
-  this.clearDialogMessages();
-  this.isDialogOpInProgress = true;
+  saveEntity(): void {
 
-  if (this.dashboard) {
-    // Reconstruire l'objet objectif à partir de objectifId
-    if (this.dashboard.id) {
-     // this.dashboard.objectif = this.objectifs.find(o => o.id === this.dashboard.objectifId);
-    }
+  if (!this.dashboard.reference ||
+      !this.dashboard.structureId ||
+      !this.dashboard.domaineId ||
+      !this.dashboard.objectifId ||
+      !this.dashboard.indicateurId) {
 
-    if (this.dashboard.id) {
-      // Modification
-      this.dashboardService.update(this.dashboard).subscribe({
-        next: (response) => {
-          this.dialogRef.close(response);
-          this.dialogRef.destroy();
-          this.showMessage({ severity: 'success', summary: 'Dashboard modifié avec succès' });
-        },
-        error: (error) => {
-          console.error("error" + JSON.stringify(error));
-          this.isOpInProgress = false;
-          this.showMessage({ severity: 'error', summary: error.error.message });
-        }
-      });
-    } else {
-      // Création
-      this.dashboardService.create(this.dashboard).subscribe({
-        next: (response) => {
-          this.dialogRef.close(response);
-          this.dialogRef.destroy();
-          this.showMessage({ severity: 'success', summary: 'Dashboard créé avec succès' });
-        },
-        error: (error) => {
-          console.error("error" + JSON.stringify(error));
-          this.isOpInProgress = false;
-          this.showMessage({ severity: 'error', summary: error.error.message });
-        }
-      });
-    }
+    this.showMessage({
+      severity: 'warn',
+      summary: 'Veuillez renseigner tous les champs obligatoires'
+    });
+    return;
   }
+
+  const payload = this.buildDashboardPayload();
+
+  console.log('===== DASHBOARD PAYLOAD =====', payload);
+
+  const request$ = payload.id
+    ? this.dashboardService.update(payload)
+    : this.dashboardService.create(payload);
+
+  request$.subscribe({
+    next: () => {
+      this.showMessage({
+        severity: 'success',
+        summary: payload.id
+          ? 'Dashboard modifié avec succès'
+          : 'Dashboard créé avec succès'
+      });
+      this.ref.close(true);
+    },
+    error: (error: HttpErrorResponse) => {
+      console.error('Erreur save dashboard:', error);
+      this.showMessage({
+        severity: 'error',
+        summary: 'Erreur lors de l’enregistrement'
+      });
+    }
+  });
 }
+
+
 }

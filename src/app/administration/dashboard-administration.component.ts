@@ -110,6 +110,10 @@ export class DashboardAdministrationComponent implements OnInit, OnDestroy {
             }
       
             loadAll(): void {
+
+
+
+              console.log ("=============LOAD DES DASHBOARD=======================")
               const req = this.buildReq();
               this.dashboardService.query(req).subscribe(result => {
                 if (result && result.body) {
@@ -129,6 +133,8 @@ export class DashboardAdministrationComponent implements OnInit, OnDestroy {
               });
             } */
               
+
+
             sortMethod(): string[] {
               this.predicate = 'id';
               this.reverse = true;

@@ -7,7 +7,7 @@ import { createRequestOption } from '../util/request-util';
 import { LazyLoadEvent } from 'primeng/api';
 type EntityResponseType = HttpResponse<IDashboard>;
 type EntityArrayResponseType = HttpResponse<IDashboard[]>;
-const dashboardUrl = environment.dashbordUrl;
+const dashboardUrl = environment.dashbordResource;
 
 
 @Injectable({
