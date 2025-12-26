@@ -11,7 +11,8 @@ export interface IStructure{
   parent?: IStructure | null; // <- bien mettre `| null`
     ministere?:IMinistere | null; // <- bien mettre `| null`
     nomResponsable?: string;
-    prenomResponsable?: string
+    prenomResponsable?: string,
+    structureID?: number
 
 
 }
@@ -28,7 +29,8 @@ export class Structure implements IStructure{
     public     parent?: IStructure | null ,
     public      ministere?:IMinistere | null,// <- bien mettre `| null`
     public   nomResponsable?: string,
-    public     prenomResponsable?: string
+    public     prenomResponsable?: string,
+    public     structureID?: number
 
     ){}
 }

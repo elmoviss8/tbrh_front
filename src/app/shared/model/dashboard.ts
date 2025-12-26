@@ -12,7 +12,8 @@ export interface IDashboard {
     objectif?: Objectif,
     objectifId?: number,
     indicateur?: Indicateur,
-    indicateurId?: number
+    indicateurId?: number,
+    structureId?: number
 }
 
 export class Dashboard implements IDashboard {
@@ -25,6 +26,7 @@ export class Dashboard implements IDashboard {
         public objectif?: Objectif,
         public    objectifId?: number,
         public indicateur?: Indicateur,
-        public indicateurId?: number
+        public indicateurId?: number,
+        public structureId?: number
     ){}
 }

@@ -50,7 +50,13 @@ export class IndicateurService {
     delete(id: number): Observable<HttpResponse<void>> {
       return this.http.delete<void>(`${baseUrl}/${id}`, { observe: 'response' });
     }
-  
+  findAllByObjectif(objectifId: number): Observable<EntityArrayResponseType> {
+  return this.http.get<IIndicateur[]>(
+    `${baseUrl}/list/by-objectif/${objectifId}`,
+    { observe: 'response' }
+  );
+}
+
 
 
 }

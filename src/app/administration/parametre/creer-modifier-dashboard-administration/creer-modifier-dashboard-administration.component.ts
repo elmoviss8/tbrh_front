@@ -8,8 +8,12 @@ import { Dashboard, IDashboard } from 'src/app/shared/model/dashboard';
 import { IDomaine } from 'src/app/shared/model/domaine';
 import { IIndicateur } from 'src/app/shared/model/indicateur';
 import { IObjectif } from 'src/app/shared/model/objectif';
+import { IStructure } from 'src/app/shared/model/structure';
 import { DashboardService } from 'src/app/shared/service/dashboard.service';
+import { DomaineService } from 'src/app/shared/service/domaine.service';
+import { IndicateurService } from 'src/app/shared/service/indicateur.service';
 import { ObjectifService } from 'src/app/shared/service/objectif.service';
+import { StructureService } from 'src/app/shared/service/structure.service';
 
 @Component({
   selector: 'app-creer-modifier-dashboard-administration',
@@ -25,6 +29,7 @@ export class CreerModifierDashboardAdministrationComponent {
     dashboards: IDashboard[]=[];
     objectifs: IObjectif []=[];
     domaines: IDomaine [] = [];
+    structures: IStructure [] = [];
     indicateurs: IIndicateur [] = [];
    // parents: ICategorie[]=[];
     error: string | undefined;
@@ -38,21 +43,32 @@ export class CreerModifierDashboardAdministrationComponent {
     constructor(
       private dashboardService: DashboardService,
       private objectifService: ObjectifService,
+      private domaineService: DomaineService,
+      private indicateurService: IndicateurService,
+      private structureService: StructureService,
       private dialogRef: DynamicDialogRef,
       private dynamicDialog: DynamicDialogConfig,
       private confirmationService: ConfirmationService
     ) { }
   
-    ngOnInit(): void {
-  
-      if (this.dynamicDialog.data) {
-        this.dashboard = cloneDeep(this.dynamicDialog.data);
-       //  this.dashboard.objectifId = this.dashboard.objectif?.id;
-      }
-    //  this.loadObjectifs();
-  
+  ngOnInit(): void {
+
+  if (this.dynamicDialog.data) {
+    this.dashboard = cloneDeep(this.dynamicDialog.data);
+
+    if (this.dashboard.domaineId) {
+      this.loadObjectifsByDomaine(this.dashboard.domaineId);
     }
-  
+
+    if (this.dashboard.objectifId) {
+      this.loadIndicateursByObjectif(this.dashboard.objectifId);
+    }
+  }
+
+  this.loadDomaine();
+  this.loadStructures();
+}
+
   /*  loadMinistere(event?: LazyLoadEvent) {
       this.ministereService.findAll().subscribe(response => {
         this.parents = response.body!;
@@ -62,12 +78,38 @@ export class CreerModifierDashboardAdministrationComponent {
       });
     }*/
 
-      
-      loadObjectifs(): void {
-        console.log("===========================LOADOBJECT==================")
-    this.objectifService.findAll().subscribe({
+loadStructures(): void {
+  console.log('================ LOAD STRUCTURES ================');
+
+  this.structureService.findAll().subscribe({
+    next: (response) => {
+      this.structures = response.body || [];
+      console.log('==== STRUCTURES CHARGÉES ======', this.structures);
+    },
+    error: (error: HttpErrorResponse) => {
+      console.error('Erreur chargement structures:', error);
+      this.showMessage({
+        severity: 'error',
+        summary: 'Impossible de charger les structures'
+      });
+    }
+  });
+}
+
+onStructureChange(structureId: number): void {
+  this.dashboard.structureId = structureId;
+}
+
+
+
+        loadDomaine(): void {
+        console.log("===========================LOADDOMAINE==================")
+    this.domaineService.findAll().subscribe({
       next: (response) => {
-        this.objectifs = response.body || [];
+        this.domaines = response.body || [];
+
+    console.log("====DOMAINES CHARGEES======",this.domaines)
+
       },
       error: (error: HttpErrorResponse) => {
         console.error('Erreur chargement domaines:', error);
@@ -75,6 +117,66 @@ export class CreerModifierDashboardAdministrationComponent {
       }
     });
   }
+
+      
+   loadObjectifsByDomaine(domaineId: number): void {
+  if (!domaineId) {
+    this.objectifs = [];
+    return;
+  }
+
+  console.log('================ LOAD OBJECTIFS BY DOMAINE ================');
+
+  this.objectifService.findAllByDomaine(domaineId).subscribe({
+    next: (response) => {
+      this.objectifs = response.body || [];
+      console.log('==== OBJECTIFS CHARGÉS ======', this.objectifs);
+    },
+    error: (error: HttpErrorResponse) => {
+      console.error('Erreur chargement objectifs:', error);
+      this.showMessage({
+        severity: 'error',
+        summary: 'Impossible de charger les objectifs du domaine'
+      });
+    }
+  });
+}
+
+
+
+
+
+
+onObjectifChange(objectifId: number): void {
+  this.dashboard.indicateurId = undefined;
+  this.loadIndicateursByObjectif(objectifId);
+}
+
+
+loadIndicateursByObjectif(objectifId: number): void {
+  if (!objectifId) {
+    this.indicateurs = [];
+    return;
+  }
+
+  console.log('================ LOAD INDICATEURS BY OBJECTIF ================');
+
+  this.indicateurService.findAllByObjectif(objectifId).subscribe({
+    next: (response) => {
+      this.indicateurs = response.body || [];
+      console.log('==== INDICATEURS CHARGÉS ======', this.indicateurs);
+    },
+    error: (error: HttpErrorResponse) => {
+      console.error('Erreur chargement indicateurs:', error);
+      this.showMessage({
+        severity: 'error',
+        summary: 'Impossible de charger les indicateurs de l’objectif'
+      });
+    }
+  });
+}
+
+
     clear(): void {
       this.form.resetForm();
       this.dialogRef.close();

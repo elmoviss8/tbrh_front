@@ -24,6 +24,23 @@
 <form (ngSubmit)="saveEntity()" #dtf="ngForm" style="margin-top:20px;">
   <div class="formgrid grid">
 
+    <!-- Structure -->
+<div class="field col-12 md:col-6">
+  <label for="structure">Structure :</label>
+  <p-dropdown
+    id="structure"
+    name="structureId"
+    [options]="structures"
+    [(ngModel)]="dashboard.structureId"
+    optionLabel="libelle"
+    optionValue="id"
+    placeholder="Sélectionner une structure"
+    [required]="true"
+    [showClear]="true"
+    class="w-full"
+    (onChange)="onStructureChange($event.value)">
+  </p-dropdown>
+</div>
     <!-- Domaine -->
     <div class="field col-12 md:col-6">
       <label for="domaine">Domaine :</label>
@@ -37,6 +54,7 @@
         placeholder="Sélectionner un domaine"
         [required]="true"
         [showClear]="true"
+        (onChange)="loadObjectifsByDomaine($event.value)"
         class="w-full">
       </p-dropdown>
     </div>
@@ -54,7 +72,8 @@
         placeholder="Sélectionner un objectif"
         [required]="true"
         [showClear]="true"
-        class="w-full">
+        class="w-full"
+        (onChange)="onObjectifChange($event.value)">
       </p-dropdown>
     </div>
 

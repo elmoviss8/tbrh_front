@@ -46,4 +46,12 @@ export class ObjectifService {
   delete(id: number): Observable<HttpResponse<{}>> {
     return this.http.delete(`${objectifUrl}/${id}`, { observe: 'response' });
   }
+
+  findAllByDomaine(domaineId: number): Observable<EntityArrayResponseType> {
+  return this.http.get<IObjectif[]>(
+    `${objectifUrl}/list/by-domaine/${domaineId}`,
+    { observe: 'response' }
+  );
+}
+
 }
