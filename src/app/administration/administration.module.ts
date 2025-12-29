@@ -38,6 +38,11 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { ListDomaineDashboardComponent } from './parametre/list-domaine-dashboard/list-domaine-dashboard.component';
 import { ListObjectifDashboardComponent } from './parametre/list-objectif-dashboard/list-objectif-dashboard.component';
 import { ListIndicateurDashboardComponent } from './parametre/list-indicateur-dashboard/list-indicateur-dashboard.component';
+import { TagModule } from 'primeng/tag'; // ← Import nécessaire
+import { CreerModifierObjectifDomaineDashboardComponent } from '../creer-modifier-objectif-domaine-dashboard/creer-modifier-objectif-domaine-dashboard.component';
+import { PanelModule } from 'primeng/panel';
+import { CreerModifierIndicateurObjectifDashboardComponent } from '../creer-modifier-indicateur-objectif-dashboard/creer-modifier-indicateur-objectif-dashboard.component';
+import { CreerModifierDomaineDashboardComponent } from '../creer-modifier-domaine-dashboard/creer-modifier-domaine-dashboard.component';
 
 
 
@@ -57,7 +62,12 @@ import { ListIndicateurDashboardComponent } from './parametre/list-indicateur-da
         DetailsDashboardAdministrationComponent,
         ListDomaineDashboardComponent,
         ListObjectifDashboardComponent,
-        ListIndicateurDashboardComponent
+        ListIndicateurDashboardComponent,
+        CreerModifierObjectifDomaineDashboardComponent,
+        CreerModifierIndicateurObjectifDashboardComponent,
+        CreerModifierDomaineDashboardComponent
+
+
     
     ],
     exports: [
@@ -85,7 +95,11 @@ import { ListIndicateurDashboardComponent } from './parametre/list-indicateur-da
         InputMaskModule,
         DialogModule,
         ComonModule,
-        ProgressBarModule
+        ProgressBarModule,
+        TagModule ,// ← Ajouter ici
+        PanelModule
+
+        
     ]
 })
 export class AdministrationModule { }

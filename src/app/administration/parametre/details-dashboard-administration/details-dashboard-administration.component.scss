@@ -1,0 +1,7 @@
+/* Tables avec lignes alternées */
+.p-datatable-striped tbody tr:nth-child(odd) {
+  background-color: #f9f9f9; /* couleur claire pour les lignes impaires */
+}
+.p-datatable-hoverable tbody tr:hover {
+  background-color: #e3f2fd; /* hover bleu clair */
+}

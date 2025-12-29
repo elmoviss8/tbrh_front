@@ -1,0 +1,42 @@
+<app-confirmation></app-confirmation>
+
+<ng-template pTemplate="header" style="background-color:#1e88e0; padding: 10px;">
+  <i class="{{ indicateur.id ? 'pi-pencil' : 'pi-plus' }} pi mr-2"></i>
+  <h3 class="mr-auto">
+    {{ indicateur.id ? 'Modifier un indicateur' : 'Ajouter un indicateur' }}
+  </h3>
+</ng-template>
+
+<p-progressBar *ngIf="isDialogOpInProgress" mode="indeterminate" color="#1e88e0"></p-progressBar>
+
+<p-message *ngIf="message" [severity]="message.severity" [text]="message.summary"></p-message>
+
+<form (ngSubmit)="save()" #dtf="ngForm" style="margin-top:20px;">
+  <div class="formgrid grid">
+    <div class="field col-12 md:col-6">
+      <label for="code">Code :</label>
+      <input
+        type="text"
+        id="code"
+        name="code"
+        [(ngModel)]="indicateur.code"
+        required
+        class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
+    </div>
+    <div class="field col-12 md:col-6">
+      <label for="libelle">Libellé :</label>
+      <input
+        type="text"
+        id="libelle"
+        name="libelle"
+        [(ngModel)]="indicateur.libelle"
+        required
+        class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
+    </div>
+  </div>
+
+  <div class="text-right mt-4">
+    <button type="button" pButton label="Annuler" class="p-button-secondary mr-2" (click)="cancel()"></button>
+    <button type="submit" pButton label="Enregistrer" class="p-button-success"></button>
+  </div>
+</form>

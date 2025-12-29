@@ -45,4 +45,12 @@ export class DomaineService {
   delete(id: number): Observable<HttpResponse<{}>> {
     return this.http.delete(`${domaineUrl}/${id}`, { observe: 'response' });
   }
+
+  findAllByDashboard(dashboardId: number): Observable<EntityArrayResponseType> {
+  return this.http.get<IDomaine[]>(
+    `${domaineUrl}/list/by-dashboard/${dashboardId}`,
+    { observe: 'response' }
+  );
+}
+
 }

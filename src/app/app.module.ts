@@ -50,6 +50,9 @@ import { JwtInterceptor } from './shared/interceptors/jwt.interceptor';
 import { FileUploadModule } from 'primeng/fileupload';
 import { AvatarModule } from 'primeng/avatar';
 import { CalendarModule } from 'primeng/calendar';
+import { CreerModifierObjectifDomaineDashboardComponent } from './creer-modifier-objectif-domaine-dashboard/creer-modifier-objectif-domaine-dashboard.component';
+import { CreerModifierIndicateurObjectifDashboardComponent } from './creer-modifier-indicateur-objectif-dashboard/creer-modifier-indicateur-objectif-dashboard.component';
+import { CreerModifierDomaineDashboardComponent } from './creer-modifier-domaine-dashboard/creer-modifier-domaine-dashboard.component';
 registerLocaleData(localeFr, 'fr');
 
 
@@ -58,7 +61,8 @@ registerLocaleData(localeFr, 'fr');
         AppComponent,
         SuperieurHierarchiqueComponent,
         MesAgentsComponent,
-        PasswordResetFinishComponent,
+        PasswordResetFinishComponent
+        
     
         //  CreerModifierEmploiComponent,
         // ActionToolBarIudComponent

@@ -54,4 +54,13 @@ export class ObjectifService {
   );
 }
 
+
+findAllByDashboard(dashboardId: number): Observable<EntityArrayResponseType> {
+  return this.http.get<IObjectif[]>(
+    `${objectifUrl}/list/by-dashboard/${dashboardId}`,
+    { observe: 'response' }
+  );
+}
+
+
 }

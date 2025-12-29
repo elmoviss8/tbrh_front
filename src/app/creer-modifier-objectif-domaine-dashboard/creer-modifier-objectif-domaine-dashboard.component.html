@@ -1,0 +1,82 @@
+<!-- Confirmation -->
+<app-confirmation></app-confirmation>
+
+<ng-template pTemplate="header" style="background-color:#1e88e0; padding: 10px;">
+  <i class="{{ objectif.id ? 'pi-pencil' : 'pi-plus' }} pi mr-2"></i>
+  <h3 class="mr-auto">
+    {{ objectif.id ? 'Formulaire de modification de l\'objectif' : 'Formulaire d\'ajout d\'objectif' }}
+  </h3>
+</ng-template>
+
+<p-progressBar
+  *ngIf="isDialogOpInProgress"
+  mode="indeterminate"
+  color="#1e88e0">
+</p-progressBar>
+
+<p-message
+  *ngIf="message"
+  [severity]="message.severity"
+  [text]="message.summary">
+</p-message>
+
+
+<!-- Formulaire -->
+<form (ngSubmit)="save()" #dtf="ngForm" style="margin-top:20px;">
+  <div class="formgrid grid">
+
+    <!-- Code -->
+    <div class="field col-12 md:col-6">
+      <label for="code">Code :</label>
+      <input
+        type="text"
+        id="code"
+        name="code"
+        [(ngModel)]="objectif.code"
+        required
+        placeholder="Entrez le code"
+        class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
+    </div>
+
+    <!-- Libellé -->
+    <div class="field col-12 md:col-6">
+      <label for="libelle">Libellé :</label>
+      <input
+        type="text"
+        id="libelle"
+        name="libelle"
+        [(ngModel)]="objectif.libelle"
+        required
+        placeholder="Entrez le libellé"
+        class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
+    </div>
+
+    <!-- Domaine (optionnel, si on veut lier) -->
+    <div class="field col-12 md:col-6" *ngIf="domaine">
+      <label>Domaine :</label>
+      <input type="text" [value]="domaine.libelle" disabled class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
+    </div>
+
+  </div>
+
+  <!-- Boutons -->
+  <div class="text-right mt-4">
+    <button
+      type="button"
+      (click)="cancel()"
+      pButton
+      class="p-button-secondary mr-2"
+      icon="pi pi-times"
+      label="Annuler">
+    </button>
+
+    <button
+      type="submit"
+      [disabled]="!dtf.form.valid"
+      pButton
+      class="{{ objectif.id ? 'p-button-primary' : 'p-button-success' }}"
+      [icon]="'pi ' + (objectif.id ? 'pi-save' : 'pi-plus')"
+      [label]="objectif.id ? 'Enregistrer' : 'Ajouter'">
+    </button>
+  </div>
+</form>
