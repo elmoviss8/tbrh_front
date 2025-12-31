@@ -1,82 +1,95 @@
-<!-- Confirmation -->
-<app-confirmation></app-confirmation>
-
-<ng-template pTemplate="header" style="background-color:#1e88e0; padding: 10px;">
-  <i class="{{ objectif.id ? 'pi-pencil' : 'pi-plus' }} pi mr-2"></i>
-  <h3 class="mr-auto">
-    {{ objectif.id ? 'Formulaire de modification de l\'objectif' : 'Formulaire d\'ajout d\'objectif' }}
-  </h3>
+<!-- HEADER DU DIALOG -->
+<ng-template pTemplate="header">
+  <i class="pi pi-plus mr-2"></i>
+  <span>Ajouter un objectif</span>
 </ng-template>
 
+<!-- LOADING -->
 <p-progressBar
   *ngIf="isDialogOpInProgress"
   mode="indeterminate"
-  color="#1e88e0">
+  styleClass="mb-3">
 </p-progressBar>
 
+<!-- MESSAGE (ERREUR / WARNING / SUCCESS) -->
 <p-message
   *ngIf="message"
-  [severity]="message.severity"
-  [text]="message.summary">
+  [severity]="message!.severity!"
+  [text]="message!.summary!">
 </p-message>
 
 
-<!-- Formulaire -->
-<form (ngSubmit)="save()" #dtf="ngForm" style="margin-top:20px;">
-  <div class="formgrid grid">
+<!-- FORMULAIRE -->
+<form class="formgrid grid">
 
-    <!-- Code -->
-    <div class="field col-12 md:col-6">
-      <label for="code">Code :</label>
-      <input
-        type="text"
-        id="code"
-        name="code"
-        [(ngModel)]="objectif.code"
-        required
-        placeholder="Entrez le code"
-        class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
-    </div>
-
-    <!-- Libellé -->
-    <div class="field col-12 md:col-6">
-      <label for="libelle">Libellé :</label>
-      <input
-        type="text"
-        id="libelle"
-        name="libelle"
-        [(ngModel)]="objectif.libelle"
-        required
-        placeholder="Entrez le libellé"
-        class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
-    </div>
-
-    <!-- Domaine (optionnel, si on veut lier) -->
-    <div class="field col-12 md:col-6" *ngIf="domaine">
-      <label>Domaine :</label>
-      <input type="text" [value]="domaine.libelle" disabled class="text-base text-color surface-overlay p-2 border-1 surface-border border-round w-full"/>
-    </div>
-
+  <!-- Domaine -->
+  <div class="field col-12 md:col-6">
+    <label>Domaine</label>
+    <input
+      type="text"
+      [value]="domaine?.libelle"
+      disabled
+      class="w-full"/>
   </div>
 
-  <!-- Boutons -->
-  <div class="text-right mt-4">
-    <button
-      type="button"
-      (click)="cancel()"
-      pButton
-      class="p-button-secondary mr-2"
-      icon="pi pi-times"
-      label="Annuler">
-    </button>
-
-    <button
-      type="submit"
-      [disabled]="!dtf.form.valid"
-      pButton
-      class="{{ objectif.id ? 'p-button-primary' : 'p-button-success' }}"
-      [icon]="'pi ' + (objectif.id ? 'pi-save' : 'pi-plus')"
-      [label]="objectif.id ? 'Enregistrer' : 'Ajouter'">
-    </button>
+  <!-- Objectif -->
+  <div class="field col-12 md:col-6">
+    <label>Objectif</label>
+    <select
+      [(ngModel)]="selectedObjectifId"
+      name="objectif"
+      required
+      (ngModelChange)="onObjectifChange($event)"
+      class="w-full">
+      <option [ngValue]="null" disabled>
+        -- Sélectionnez un objectif --
+      </option>
+      <option
+        *ngFor="let o of objectifs"
+        [ngValue]="o.id">
+        {{ o.libelle }}
+      </option>
+    </select>
   </div>
+
+  <!-- Indicateur -->
+  <div class="field col-12 md:col-6">
+    <label>Indicateur</label>
+    <select
+      [(ngModel)]="selectedIndicateurId"
+      name="indicateur"
+      required
+      class="w-full">
+      <option [ngValue]="null" disabled>
+        -- Sélectionnez un indicateur --
+      </option>
+      <option
+        *ngFor="let i of indicateurs"
+        [ngValue]="i.id">
+        {{ i.libelle }}
+      </option>
+    </select>
+  </div>
+
 </form>
+
+<!-- BOUTONS -->
+<div class="flex justify-content-end mt-4">
+  <button
+    pButton
+    type="button"
+    class="p-button-secondary mr-2"
+    icon="pi pi-times"
+    label="Annuler"
+    (click)="cancel()">
+  </button>
+
+  <button
+    pButton
+    type="button"
+    class="p-button-success"
+    icon="pi pi-check"
+    label="Ajouter"
+    (click)="save()">
+  </button>
+</div>

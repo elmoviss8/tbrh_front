@@ -5,7 +5,8 @@ export interface IObjectif {
     code?: string;
     libelle?:string;
     domaine?: Domaine
-    domaineId?: number; // Ajouter ce champ
+    domaineId?: number;
+    indicateurId?: number // Ajouter ce champ
     
 }
 
@@ -15,7 +16,8 @@ export class Objectif implements IObjectif{
         public code?: string,
         public libelle?: string,
         public domaine?: Domaine,
-        public  domaineId?: number // Ajouter ce champ
+        public  domaineId?: number, // Ajouter ce champ
+        public indicateurId?: number
 
     ){}
 }

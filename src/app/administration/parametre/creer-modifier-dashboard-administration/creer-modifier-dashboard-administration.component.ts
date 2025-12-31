@@ -231,14 +231,13 @@ loadIndicateursByObjectif(objectifId: number): void {
         this.message = null;
       }, 5000);
     }
-  saveEntity(): void {
 
+saveEntity(): void {
   if (!this.dashboard.reference ||
       !this.dashboard.structureId ||
       !this.dashboard.domaineId ||
       !this.dashboard.objectifId ||
       !this.dashboard.indicateurId) {
-
     this.showMessage({
       severity: 'warn',
       summary: 'Veuillez renseigner tous les champs obligatoires'
@@ -248,21 +247,22 @@ loadIndicateursByObjectif(objectifId: number): void {
 
   const payload = this.buildDashboardPayload();
 
-  console.log('===== DASHBOARD PAYLOAD =====', payload);
+  console.log("==================PAYLOAD ENVOYEE==============",payload)
 
   const request$ = payload.id
     ? this.dashboardService.update(payload)
     : this.dashboardService.create(payload);
 
   request$.subscribe({
-    next: () => {
+    next: (res) => {
       this.showMessage({
         severity: 'success',
         summary: payload.id
           ? 'Dashboard modifié avec succès'
           : 'Dashboard créé avec succès'
       });
-      this.ref.close(true);
+      // Retourner le dashboard créé/modifié au parent
+      this.ref.close(res.body); 
     },
     error: (error: HttpErrorResponse) => {
       console.error('Erreur save dashboard:', error);
@@ -273,6 +273,7 @@ loadIndicateursByObjectif(objectifId: number): void {
     }
   });
 }
+
 
 
 }

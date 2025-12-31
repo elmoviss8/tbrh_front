@@ -5,6 +5,7 @@ import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
 import { createRequestOption } from '../util/request-util';
 import { LazyLoadEvent } from 'primeng/api';
+import { IDashboardElementRequest } from '../model/dashboard-element-request';
 type EntityResponseType = HttpResponse<IDashboard>;
 type EntityArrayResponseType = HttpResponse<IDashboard[]>;
 const dashboardUrl = environment.dashbordResource;
@@ -47,4 +48,23 @@ export class DashboardService {
    delete(id: number): Observable<HttpResponse<{}>> {
      return this.http.delete(`${dashboardUrl}/${id}`, { observe: 'response' });
    }
+
+
+   ajoutDomaine(
+  request: IDashboardElementRequest
+): Observable<EntityResponseType> {
+  return this.http.post<IDashboard>(
+    `${dashboardUrl}/new-domaine`,
+    request,
+    { observe: 'response' }
+  );
+}
+ajoutObjectif(request: IDashboardElementRequest) {
+  return this.http.post<IDashboard>(`${dashboardUrl}/new-objectif`, request, { observe: 'response' });
+}
+
+ajoutIndicateur(request: IDashboardElementRequest) {
+  return this.http.post<IDashboard>(`${dashboardUrl}/new-indicateur`, request, { observe: 'response' });
+}
+
 }

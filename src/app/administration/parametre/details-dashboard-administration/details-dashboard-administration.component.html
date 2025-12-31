@@ -63,9 +63,9 @@
           <td>{{ domaine.libelle }}</td>
           <td class="p-text-center">
             <button pButton icon="pi pi-plus" class="p-button-success p-button-sm p-shadow-1" (click)="addObjectif(domaine)" title="Ajouter objectif"></button>
-            <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewDomaine(domaine)"></button>
+<!--             <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewDomaine(domaine)"></button>
             <button pButton icon="pi pi-pencil" class="p-button-text p-mr-1" (click)="editDomaine(domaine)"></button>
-            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteDomaine(domaine)"></button>
+            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteDomaine(domaine)"></button> -->
           </td>
         </tr>
       </ng-template>
@@ -104,9 +104,9 @@
           <td>{{ objectif.libelle }}</td>
           <td class="p-text-center">
             <button pButton icon="pi pi-plus" class="p-button-success p-button-sm p-shadow-1" (click)="addIndicateur(objectif)" title="Ajouter indicateur"></button>
-            <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewObjectif(objectif)"></button>
+<!--             <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewObjectif(objectif)"></button>
             <button pButton icon="pi pi-pencil" class="p-button-text p-mr-1" (click)="editObjectif(objectif)"></button>
-            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteObjectif(objectif)"></button>
+            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteObjectif(objectif)"></button> -->
           </td>
         </tr>
       </ng-template>
@@ -142,12 +142,12 @@
       </ng-template>
       <ng-template pTemplate="body" let-indicateur>
         <tr>
-          <td>{{ indicateur.code }}</td>
-          <td>{{ indicateur.libelle }}</td>
+          <td>{{ indicateur.indicateur.code }}</td>
+          <td>{{ indicateur.indicateur.libelle }}</td>
           <td class="p-text-center">
             <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewIndicateur(indicateur)"></button>
-            <button pButton icon="pi pi-pencil" class="p-button-text p-mr-1" (click)="editIndicateur(indicateur)"></button>
-            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteIndicateur(indicateur)"></button>
+<!--             <button pButton icon="pi pi-pencil" class="p-button-text p-mr-1" (click)="editIndicateur(indicateur)"></button>
+            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteIndicateur(indicateur)"></button> -->
           </td>
         </tr>
       </ng-template>
