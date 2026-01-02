@@ -1,1 +1,76 @@
-<p>creer-modifier-domaine-dashboard works!</p>
+<div class="p-fluid">
+
+  <!-- MESSAGE -->
+  <p-message
+    *ngIf="message"
+    [severity]="message.severity"
+    [text]="message.summary"
+    class="mb-3"
+  ></p-message>
+
+  <!-- DOMAINE -->
+  <div class="p-field mb-3">
+    <label>Domaine</label>
+    <p-dropdown
+      [options]="domaines"
+      optionLabel="libelle"
+      optionValue="id"
+      [(ngModel)]="selectedDomaineId"
+      placeholder="Sélectionner un domaine"
+      class="w-full"
+      (onChange)="onDomaineChange()"
+    ></p-dropdown>
+  </div>
+
+  <!-- OBJECTIF -->
+  <div class="p-field mb-3">
+    <label>Objectif</label>
+    <p-dropdown
+      [options]="objectifs"
+      optionLabel="libelle"
+      optionValue="id"
+      [(ngModel)]="selectedObjectifId"
+      placeholder="Sélectionner un objectif"
+      class="w-full"
+      [disabled]="!selectedDomaineId"
+      (onChange)="onObjectifChange()"
+    ></p-dropdown>
+  </div>
+
+  <!-- INDICATEUR -->
+  <div class="p-field mb-4">
+    <label>Indicateur</label>
+    <p-dropdown
+      [options]="indicateurs"
+      optionLabel="libelle"
+      optionValue="id"
+      [(ngModel)]="selectedIndicateurId"
+      placeholder="Sélectionner un indicateur"
+      class="w-full"
+      [disabled]="!selectedObjectifId"
+    ></p-dropdown>
+  </div>
+</div>
+  <!-- ACTIONS -->
+  <div class="p-d-flex p-jc-between mt-3">
+    <button
+      pButton
+      label="Annuler"
+      icon="pi pi-times"
+      class="p-button-text"
+      (click)="cancel()"
+    ></button>
+
+    <!-- Bouton Ajouter à droite -->
+  <button
+    pButton
+    label="Ajouter"
+    icon="pi pi-check"
+    class="p-button-success"
+    [disabled]="!isFormValid() || isDialogOpInProgress"
+    (click)="addElement()"
+    style="margin-left: auto;"
+  ></button>
+  </div>
+
+

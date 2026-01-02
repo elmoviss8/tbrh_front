@@ -4,12 +4,14 @@ import { environment } from 'src/environments/environment';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { createRequestOption } from '../util/request-util';
+import { IPlanification } from '../model/planification';
 
 
 type EntityResponseType = HttpResponse<IIndicateur>;
 type EntityArrayResponseType = HttpResponse<IIndicateur[]>;
 
 const baseUrl = environment.indicateurResource; 
+const planificationUrl = environment.planificationResource; 
 
 
 @Injectable({
@@ -49,10 +51,23 @@ export class IndicateurService {
     /** DELETE /api/fonctions/{id} */
     delete(id: number): Observable<HttpResponse<void>> {
       return this.http.delete<void>(`${baseUrl}/${id}`, { observe: 'response' });
+
+
     }
-  findAllByObjectif(objectifId: number): Observable<EntityArrayResponseType> {
+
+      findAllByObjectif(objectifId: number): Observable<EntityArrayResponseType> {
   return this.http.get<IIndicateur[]>(
     `${baseUrl}/list/by-objectif/${objectifId}`,
+  
+    { observe: 'response' }
+  );
+}
+    
+  findAllByDashboard(objectifId: number): Observable<EntityArrayResponseType> {
+      console.log("l'url appelé*****************", `${planificationUrl}/list/by-objectif/${objectifId}`)
+  return this.http.get<IPlanification[]>(
+    `${planificationUrl}/list/by-dashboard/${objectifId}`,
+  
     { observe: 'response' }
   );
 }

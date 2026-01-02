@@ -45,6 +45,9 @@ import { CreerModifierIndicateurObjectifDashboardComponent } from '../creer-modi
 import { CreerModifierDomaineDashboardComponent } from '../creer-modifier-domaine-dashboard/creer-modifier-domaine-dashboard.component';
 import { FormationComponent } from './parametre/formation/formation.component';
 
+import { AccordionModule } from 'primeng/accordion';
+import { BadgeModule } from 'primeng/badge'; 
+
 
 
 @NgModule({
@@ -98,7 +101,9 @@ import { FormationComponent } from './parametre/formation/formation.component';
         ComonModule,
         ProgressBarModule,
         TagModule ,// ← Ajouter ici
-        PanelModule
+        PanelModule,
+        AccordionModule,
+         BadgeModule
 
         
     ]

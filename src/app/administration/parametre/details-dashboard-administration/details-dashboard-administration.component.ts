@@ -120,10 +120,13 @@ loadObjectifsByDashboard(dashboardId: number): void {
 
 ///////////////////////////////////////////////////////////////////////////
 loadIndicateursByObjectif(objectifId: number): void {
-  console.log('=== LOAD INDICATEURS BY OBJECTIF ===');
+  console.log('=== LOAD INDICATEURS BY OBJECTIF ===',objectifId);
 
-  this.indicateurService.findAllByObjectif(objectifId).subscribe({
+  this.indicateurService.findAllByDashboard(objectifId).subscribe({
     next: (response) => {
+
+      console.log('responses chargés :', response.body);
+
       this.dashboard.indicateurs = response.body || [];
       console.log('Indicateurs chargés :', this.dashboard.indicateurs);
     },
@@ -135,23 +138,28 @@ loadIndicateursByObjectif(objectifId: number): void {
 
 /////////////////////////////////////////////////////////////////
 
-  addObjectif(domaine: IDomaine) {
-    this.ref = this.dialogService.open(CreerModifierObjectifDomaineDashboardComponent, {
+ addObjectif(domaine: IDomaine) {
+  const ref = this.dialogService.open(
+    CreerModifierObjectifDomaineDashboardComponent,
+    {
       header: 'Ajouter Objectif',
       width: '500px',
-      data: { domaine }
-    });
-
-    this.ref.onClose.subscribe((newObjectif: IObjectif) => {
-      if (newObjectif) {
-        // Ajouter l'objectif à la liste du domaine correspondant
-        if (!domaine.objectifs) {
-          domaine.objectifs = [];
-        }
-        domaine.objectifs.push(newObjectif);
+      data: {
+        domaine: domaine,
+        dashboard: this.dashboard   // 🔥 OBLIGATOIRE
       }
-    });
-  }
+    }
+  );
+
+  ref.onClose.subscribe((updatedDashboard) => {
+    if (updatedDashboard) {
+      this.dashboard = updatedDashboard;
+      this.loadDomainesByDashboard(this.dashboard.id!);
+      this.loadObjectifsByDashboard(this.dashboard.id!);
+    }
+  });
+}
+
 
 /////////////////////////////////////////////////////////////////////////
 
@@ -159,7 +167,10 @@ addIndicateur(objectif: IObjectif) {
   const ref: DynamicDialogRef = this.dialogService.open(CreerModifierIndicateurObjectifDashboardComponent, {
     header: 'Ajouter un indicateur',
     width: '400px',
-    data: { objectif }
+    data: {
+      dashboardId: this.dashboard.id,
+      objectif: objectif
+    }
   });
 
   ref.onClose.subscribe((result: IIndicateur) => {
@@ -176,15 +187,21 @@ addDomaine() {
   const ref: DynamicDialogRef = this.dialogService.open(CreerModifierDomaineDashboardComponent, {
     header: 'Ajouter un domaine',
     width: '400px',
-    data: { dashboard: this.dashboard } // passer le dashboard courant
+    data: { dashboard: this.dashboard }
   });
 
-  ref.onClose.subscribe((result: IDomaine) => {
-    if (result) {
-      this.dashboard.domaines = this.dashboard.domaines || [];
-      this.dashboard.domaines.push(result); // mettre à jour la liste
+  ref.onClose.subscribe((updatedDashboard: IDashboard) => {
+    if (updatedDashboard) {
+      // 🔹 On met à jour les listes du composant parent
+      this.dashboard.domaines = updatedDashboard.domaines || [];
+      this.dashboard.objectifs = updatedDashboard.objectifs || [];
+      this.dashboard.indicateurs = updatedDashboard.indicateurs || [];
+      console.log('Domaines mis à jour :', this.dashboard.domaines);
     }
   });
 }
+
+
+
 
 }

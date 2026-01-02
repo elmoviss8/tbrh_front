@@ -159,24 +159,24 @@ export class DashboardAdministrationComponent implements OnInit, OnDestroy {
       
       
             /** Permet d'afficher un modal pour l'ajout */
-            openModalCreate(): void {
-              this.dialogService.open(CreerModifierDashboardAdministrationComponent,
-                {
-                  header: 'Ajouter un dashboard',
-                  width: '60%',
-                  contentStyle: { overflow: 'auto', },
-                  baseZIndex: 10000,
-                  maximizable: true,
-                  closable: true,
-                }
-              ).onClose.subscribe(result => {
-                if(result) {
-                this.dashboards.push(result.body);
-                this.isDialogOpInProgress = false;
-                this.showMessage({ severity: 'success', summary: 'Fonction creer avec succès' });
-                }
-              });
-            }
+          openModalCreate(): void {
+  this.dialogService.open(CreerModifierDashboardAdministrationComponent, {
+    header: 'Ajouter un dashboard',
+    width: '60%',
+    contentStyle: { overflow: 'auto' },
+    baseZIndex: 10000,
+    maximizable: true,
+    closable: true
+  }).onClose.subscribe((result: IDashboard) => {
+    if (result) {
+      this.dashboards = this.dashboards || [];
+      this.dashboards.push(result); // liste actualisée
+      this.isDialogOpInProgress = false;
+      this.showMessage({ severity: 'success', summary: 'Dashboard créé avec succès' });
+    }
+  });
+}
+
       
             /** Permet d'afficher un modal pour la modification */
             openModalEdit(dashboard: IDashboard): void {
@@ -193,7 +193,7 @@ export class DashboardAdministrationComponent implements OnInit, OnDestroy {
                   if(result){
                     this.isDialogOpInProgress = false;
                     this.loadAll();
-                    this.showMessage({ severity: 'success', summary: 'Fonction modifié avec succès' });
+                    this.showMessage({ severity: 'success', summary: 'Dashboard modifié avec succès' });
                   }
                  
                 });
@@ -233,7 +233,7 @@ export class DashboardAdministrationComponent implements OnInit, OnDestroy {
                 this.totalRecords--;
                 this.showMessage({
                   severity: 'success',
-                  summary: 'Indicateur supprimé avec succès',
+                  summary: 'Dashboard supprimé avec succès',
                 });
               }, (error) => {
                 console.error("commune " + JSON.stringify(error));

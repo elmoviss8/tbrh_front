@@ -101,6 +101,7 @@ export const environment = {
     congeResource: `${baseUrl}/conges`,
 
     objectifResource: `${baseUrl}/objectifs`,
-    dashbordResource: `${baseUrl}/dashboards`
+    dashbordResource: `${baseUrl}/dashboards`,
+    planificationResource: `${baseUrl}/planifications`,
     //recordsPerPage: 10,
 };
