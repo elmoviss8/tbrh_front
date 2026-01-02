@@ -19,7 +19,7 @@ export class MinistereService {
 
     /** Créer un nouveau ministère */
     create(ministere: IMinistere): Observable<EntityResponseType> {
-        return this.http.post<IMinistere>(`${ministereUrl}/new`, ministere, {
+        return this.http.post<IMinistere>(`${ministereUrl}/add`, ministere, {
             observe: 'response',
         });
     }
@@ -33,7 +33,7 @@ export class MinistereService {
 
     /** Récupérer un ministère par ID */
     find(id: number): Observable<EntityResponseType> {
-        return this.http.get<IMinistere>(`${ministereUrl}/${id}`, {
+        return this.http.get<IMinistere>(`${ministereUrl}/view/${id}`, {
             observe: 'response',
         });
     }
@@ -49,7 +49,7 @@ export class MinistereService {
 
     // get All ministere
     findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-        return this.http.get<IMinistere[]>(`${ministereUrl}/list`, {
+        return this.http.get<IMinistere[]>(`${ministereUrl}/view/liste`, {
             observe: 'response',
         });
     }
@@ -57,7 +57,7 @@ export class MinistereService {
     /** Récupérer tous les ministères sans pagination */
     getAll(): Observable<GetAllMinistereInstitutionResponse> {
         return this.http
-            .get(`${ministereUrl}/list`, { observe: 'response' })
+            .get(`${ministereUrl}/view/liste`, { observe: 'response' })
             .pipe(
                 map((response) => {
                     const ministereInstitutionResponse: GetAllMinistereInstitutionResponse =
@@ -71,7 +71,7 @@ export class MinistereService {
 
     /** Supprimer un ministère par ID */
     delete(id: number): Observable<HttpResponse<{}>> {
-        return this.http.delete(`${ministereUrl}/${id}`, {
+        return this.http.delete(`${ministereUrl}/delete/${id}`, {
             observe: 'response',
         });
     }

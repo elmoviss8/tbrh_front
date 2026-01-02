@@ -77,10 +77,10 @@ export class AgentService {
     }
 
  
-listAgentsPagination(req?: any): Observable<EntityArrayResponseType> {
-  console.log('Requête envoyée au backend :', req); // 👀
-  return this.http.get<IAgent[]>(`${AgentUrl}/view/liste-page`, { params: req, observe: 'response' });
-}
+    listAgentsPagination(req?: any): Observable<EntityArrayResponseType> {
+    console.log('Requête envoyée au backend :', req); // 👀
+    return this.http.get<IAgent[]>(`${AgentUrl}/view/liste-page`, { params: req, observe: 'response' });
+    }
 
     delete(id: number): Observable<HttpResponse<{}>> {
         return this.http.delete(`${AgentUrl}/${id}`, { observe: 'response' });

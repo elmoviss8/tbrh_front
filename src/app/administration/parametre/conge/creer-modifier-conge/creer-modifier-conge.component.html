@@ -66,15 +66,24 @@
     <!-- Agent -->
     <div class="field col-12 md:col-6">
       <label for="agent">Agent :</label>
-      <p-dropdown
-        id="agent"
-        name="agent"
-        [options]="agents"
-        [(ngModel)]="conge.agent"
-        placeholder="Sélectionner un agent"
-       [required]="true"
-        class="w-full">
-      </p-dropdown>
+      <div>
+        <p-dropdown
+          autoWidth="false"
+          styleClass="mb-3"
+          [style]="{ width: '100%' }"
+          [options]="agents"
+          [(ngModel)]="conge.agent"
+          optionLabel="libelle"
+          inputId="agent"
+          name="agent"
+          placeholder="Sélectionner un agent"
+          [filter]="true"
+          appendTo="body"
+          [showClear]="true"
+        >
+        </p-dropdown>
+      </div>
+      
     </div>
 
   </div>
