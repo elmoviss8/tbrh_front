@@ -1,0 +1,242 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ConfirmationService, Message } from 'primeng/api';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { Subscription } from 'rxjs';
+import { CURRENT_PAGE, MAX_SIZE_PAGE } from 'src/app/shared/constants/pagination.constants';
+import { Domaine, IDomaine } from 'src/app/shared/model/domaine';
+import { environment } from 'src/environments/environment';
+import { HttpErrorResponse } from '@angular/common/http';
+import { FormationService } from 'src/app/shared/service/formation.service';
+import { DetailsFormationComponent } from './details-formation/details-formation.component';
+import { CreerModifierFormationComponent } from './creer-modifier-formation/creer-modifier-formation.component';
+import { Formation, IFormation } from 'src/app/shared/model/formation';
+
+@Component({
+  selector: 'app-formation',
+  templateUrl: './formation.component.html',
+  styleUrls: ['./formation.component.scss']
+})
+export class FormationComponent implements OnInit, OnDestroy {
+
+  routeData: Subscription | undefined;
+  FonctionListSubscription: Subscription | undefined;
+  formations: IFormation[] = [];
+  formation: IFormation = new Formation();
+  timeoutHandle: any;
+  totalRecords: number = 0;
+  recordsPerPage = environment.recordsPerPage;
+  enableBtnInfo = true;
+  enableBtnEdit = true;
+  enableBtnDelete=true;
+  enableCreate = true;
+  isLoading!: boolean;
+  isOpInProgress!: boolean;
+  isDialogOpInProgress!: boolean;
+  showDialog = false;
+  regionDetail: boolean=false;
+  message: any;
+  dialogErrorMessage: any;
+  page = CURRENT_PAGE;
+  previousPage?: number;
+  maxSize = MAX_SIZE_PAGE;
+  //itemsPerPage = ITEMS_PER_PAGE2;
+  predicate!: string;
+  ascending!: boolean;
+  reverse: any;
+  filtreLibelle: string | undefined;
+
+   ngOnInit(): void { 
+        this.activatedRoute.data.subscribe(
+          () => {
+            this.loadAll();
+          }
+        );
+      }
+
+       constructor(
+          private formationService: FormationService,
+          private activatedRoute: ActivatedRoute,
+          private dialogService: DialogService,
+          private dialogRef: DynamicDialogRef,
+          private router: Router,
+          private confirmationService: ConfirmationService
+          ){}
+
+
+
+
+          ngOnDestroy(): void {
+        if (this.routeData) {
+          this.routeData.unsubscribe();
+          if (this.FonctionListSubscription) {
+            this.FonctionListSubscription.unsubscribe();
+          }
+        }
+      }
+      
+
+       filtrer(): void {
+              this.loadAll();
+            }
+          
+            resetFilter(): void {
+              this.filtreLibelle = undefined;
+              this.filtrer();
+            }
+      
+            loadPage(event:any): void {
+              if(event){
+                this.page = event.first/event.rows + 1; 
+                this.recordsPerPage = event.rows;
+              }
+              this.transition();
+            }
+          
+            transition(): void {
+              this.router.navigate(['./'], {
+                relativeTo: this.activatedRoute.parent,
+                queryParams: {
+                  page: this.page,
+                  sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc'),
+                },
+              });
+              this.loadAll();
+            }
+      
+            loadAll(): void {
+              const req = this.buildReq();
+              this.formationService.query(req).subscribe(result => {
+                if (result && result.body) {
+                  this.totalRecords = Number(result.headers.get('X-Total-Count'));
+                 // this.indicateurs = result.body || [];
+                }
+              });
+            }
+            
+              
+            sortMethod(): string[] {
+              this.predicate = 'id';
+              this.reverse = true;
+              const result = [this.predicate + ',' + (this.reverse ? 'asc' : 'desc')];
+              return result;
+            }
+      
+            buildReq(): any {
+              let req = {
+                page: this.page -1,
+                size: this.recordsPerPage,
+                sort: this.sortMethod(),
+              };
+              let obj : any;
+              if (this.filtreLibelle) {
+                obj = {};
+                obj['libelle.contains'] = this.filtreLibelle;
+                req = Object.assign({}, req, obj);
+              }
+              return req;
+            }
+      
+      
+            /** Permet d'afficher un modal pour l'ajout */
+            openModalCreate(): void {
+              this.dialogService.open(CreerModifierFormationComponent,
+                {
+                  header: 'Ajouter une Formation',
+                  width: '60%',
+                  contentStyle: { overflow: 'auto', },
+                  baseZIndex: 10000,
+                  maximizable: true,
+                  closable: true,
+                }
+              ).onClose.subscribe(result => {
+                if(result) {
+                //this.indicateurs.push(result.body);
+                this.isDialogOpInProgress = false;
+                this.showMessage({ severity: 'success', summary: 'Formation creer avec succès' });
+                }
+              });
+            }
+      
+            /** Permet d'afficher un modal pour la modification */
+            openModalEdit(formation: IFormation): void {
+              this.dialogService.open(CreerModifierFormationComponent,
+                {
+                  header: 'Modifier une Formation',
+                  width: '60%',
+                  contentStyle: { overflow: 'auto' },
+                  baseZIndex: 10000,
+                  maximizable: true,
+                  closable: true,
+                  data: formation
+                }).onClose.subscribe(result => {
+                  if(result){
+                    this.isDialogOpInProgress = false;
+                    this.loadAll();
+                    this.showMessage({ severity: 'success', summary: 'Formation modifié avec succès' });
+                  }
+                 
+                });
+      
+            }
+      
+            /** Permet d'afficher un modal pour voir les détails */
+            openModalDetail(formation: IFormation): void {
+              this.dialogService.open(DetailsFormationComponent,
+                {
+                  header: 'Details  formation',
+                  width: '60%',
+                  contentStyle: { overflow: 'auto' },
+                  baseZIndex: 10000,
+                  maximizable: true,
+                  data: formation
+                });
+            }
+      
+      
+            // Suppression
+            onDelete(formation: IFormation) {
+              this.confirmationService.confirm({
+                message: 'Etes-vous sur de vouloir supprimer cette formation?',
+                accept: () => {
+                  this.delete(formation);
+                }
+              });
+            }
+      
+            delete(selection: any) {
+              this.isOpInProgress = true;
+              this.formationService.delete(selection.id).subscribe(() => {
+                //this.indicateurs = this.indicateurs.filter(domaine => domaine.id !== selection.id);
+                selection = null;
+                this.isOpInProgress = false;
+                this.totalRecords--;
+                this.showMessage({
+                  severity: 'success',
+                  summary: 'Indicateur supprimé avec succès',
+                });
+              }, (error) => {
+                console.error("commune " + JSON.stringify(error));
+                this.isOpInProgress = false;
+                this.showMessage({ severity: 'error', summary: error.error.message });
+              });
+            }
+            // Errors
+            handleError(error: HttpErrorResponse) {
+              console.error(`Processing Error: ${JSON.stringify(error)}`);
+              this.isDialogOpInProgress = false;
+              this.dialogErrorMessage = error.error.title;
+            }
+            // Messages
+      
+            clearDialogMessages() {
+              this.dialogErrorMessage = null;
+            }
+      
+            showMessage(message: Message) {
+              this.message = message;
+              this.timeoutHandle = setTimeout(() => {
+                this.message = null;
+              }, 5000);
+            }
+}

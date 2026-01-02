@@ -1,0 +1,149 @@
+<!-- Confirmation -->
+<app-confirmation></app-confirmation>
+
+<ng-template pTemplate="header" style="background-color:#1e88e0; padding: 10px;">
+  <i class="{{ isEditing() ? 'pi-pencil' : 'pi-plus' }} pi p-mr-1 mr-2"></i>
+  <h3 class="mr-auto">
+    {{ formation.id ? 'Formulaire de modification de' : 'Formulaire d\'ajout de' }} formation
+  </h3>
+</ng-template>
+
+<p-progressBar *ngIf="isDialogOpInProgress" mode="indeterminate" color="#1e88e0"></p-progressBar>
+<p-message *ngIf="message" [severity]="message.severity" [text]="message.summary"></p-message>
+
+<!-- Formulaire -->
+<form (ngSubmit)="saveEntity()" #dtf="ngForm" style="margin-top:20px;">
+  <div class="formgrid grid">
+
+    <!-- Thème -->
+    <div class="field col-12 md:col-6">
+      <label for="theme">Thème</label>
+      <input
+        type="text"
+        id="theme"
+        name="theme"
+        [(ngModel)]="formation.theme"
+        required
+        class="w-full"
+        pInputText
+      />
+    </div>
+
+    <!-- Code -->
+    <div class="field col-12 md:col-6">
+      <label for="code">Code</label>
+      <input
+        type="text"
+        id="code"
+        name="code"
+        [(ngModel)]="formation.code"
+        required
+        class="w-full"
+        pInputText
+      />
+    </div>
+
+    <!-- Budget prévisionnel -->
+    <div class="field col-12 md:col-6">
+      <label for="budgetPrevisionnel">Budget prévisionnel</label>
+      <input
+        type="number"
+        id="budgetPrevisionnel"
+        name="budgetPrevisionnel"
+        [(ngModel)]="formation.budgetPrivisionnel"
+        required
+        class="w-full"
+        pInputText
+      />
+    </div>
+
+    <!-- Budget réel -->
+    <div class="field col-12 md:col-6">
+      <label for="budgetReel">Budget réel</label>
+      <input
+        type="number"
+        id="budgetReel"
+        name="budgetReel"
+        [(ngModel)]="formation.budgetReel"
+        required
+        class="w-full"
+        pInputText
+      />
+    </div>
+
+    <!-- Date début -->
+    <div class="field col-12 md:col-6">
+      <label for="dateDebut">Date de début</label>
+      <p-calendar
+        id="dateDebut"
+        name="dateDebut"
+        [(ngModel)]="formation.dateDebut"
+        dateFormat="dd/mm/yy"
+        [showIcon]="true"
+        [required]="true"
+        class="w-full"
+      ></p-calendar>
+    </div>
+
+    <!-- Date fin -->
+    <div class="field col-12 md:col-6">
+      <label for="dateFin">Date de fin</label>
+      <p-calendar
+        id="dateFin"
+        name="dateFin"
+        [(ngModel)]="formation.dateFin"
+        dateFormat="dd/mm/yy"
+        [showIcon]="true"
+        [required]="true"
+        class="w-full"
+      ></p-calendar>
+    </div>
+
+    <!-- Statut -->
+    <div class="field col-12 md:col-6">
+      <label for="statut">Statut</label>
+      <p-dropdown
+        id="statut"
+        name="statut"
+        [options]="statutOptions"
+        [(ngModel)]="formation.statut"
+        placeholder="Sélectionner"
+        optionLabel="label"
+        optionValue="value"
+        [required]="true"
+        class="w-full"
+      ></p-dropdown>
+    </div>
+
+    <!-- Type de formateur -->
+    <div class="field col-12 md:col-6">
+      <label for="formateur">Formateur</label>
+      <p-dropdown
+        id="formateur"
+        name="formateur"
+        [options]="formateurOptions"
+        [(ngModel)]="formation.formateur"
+        placeholder="Sélectionner"
+        optionLabel="label"
+        optionValue="value"
+        [required]="true"
+        class="w-full"
+      ></p-dropdown>
+    </div>
+
+  </div>
+
+
+  <div class="text-right mt-4">
+    <button type="reset" class="p-button-secondary mr-2" pButton icon="pi pi-trash" label="Effacer"></button>
+    <button type="button" (click)="clear()" class="p-button-danger mr-2" pButton icon="pi pi-times" label="Annuler"></button>
+    <button
+      type="submit"
+      [disabled]="!dtf.form.valid"
+      class="{{ isEditing() ? 'p-button-primary' : 'p-button-success' }}"
+      pButton
+      [icon]="'pi ' + (isEditing() ? 'pi-save' : 'pi-plus')"
+      [label]="isEditing() ? 'Enregistrer' : 'Ajouter'"
+    ></button>
+  </div>
+</form>

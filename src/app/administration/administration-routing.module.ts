@@ -24,7 +24,10 @@ const routes: Routes = [
   { path: 'activation-compte', data: {breadcrumb: 'Gestion  des comptes'}, loadChildren: () => import('../public/activation-compte/activation-compte.module').then(m => m.ActivationCompteModule) },
   { path: 'rapport', data: {breadcrumb: 'Gestion des rapports'}, loadChildren: () => import('./parametre/rapport/rapport.module').then(m => m.RapportModule) },
   { path: 'emploi', data: {breadcrumb: 'Gestion des emplois'}, loadChildren: () => import('./parametre/emploi/emploi.module').then(m => m.EmploiModule) },
-  
+  { path: 'formation', data: {breadcrumb: 'Gestion des formations'}, loadChildren: () => import('./parametre/formation/formation.module').then(m => m.FormationModule) },
+  { path: 'sanction', data: {breadcrumb: 'Gestion des sanctions'}, loadChildren: () => import('./parametre/sanction/sanction.module').then(m => m.SanctionModule) },
+  { path: 'conge', data: {breadcrumb: 'Gestion des congés'}, loadChildren: () => import('./parametre/conge/conge.module').then(m => m.CongeModule) },
+
   { path: 'indicateur', data: {breadcrumb: 'Gestion des indicateurs'}, loadChildren: () => import('./parametre/indicateur/indicateur.module').then(m => m.IndicateurModule) },
   { path: 'domaine', data: {breadcrumb: 'Gestion des domaines'}, loadChildren: () => import('./parametre/domaine/domaine.module').then(m => m.DomaineModule) },
 

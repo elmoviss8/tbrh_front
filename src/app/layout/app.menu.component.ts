@@ -45,7 +45,11 @@ export class AppMenuComponent implements OnInit {
                                 { label: 'Fonction', icon: 'pi pi-fw pi-briefcase', routerLink: ['/admin/fonction'] },
                              
                                 { label: 'Emploi', icon: 'pi pi-fw pi-briefcase', routerLink: ['/admin/emploi'] },
+                                { label: 'Formation', icon: 'pi pi-fw pi-book', routerLink: ['/admin/formation'] },
+                                { label: 'Sanction', icon: 'pi pi-fw pi-exclamation-triangle', routerLink: ['/admin/sanction'] },
+                                { label: 'Congés', icon: 'pi pi-fw pi-calendar', routerLink: ['/admin/conge'] },
 
+                               
                                 { label: 'Catégorie', icon: 'pi pi-fw pi-th-large', routerLink: ['/admin/categorie'] },
                                 { label: 'Profil Agent', icon: 'pi pi-fw pi-id-card', routerLink: ['/admin/profil-agent'] },
                                 { label: 'Critère', icon: 'pi pi-fw pi-sliders-h', routerLink: ['/admin/critere'] },

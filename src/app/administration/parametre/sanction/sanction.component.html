@@ -1,0 +1,89 @@
+<p-card>
+
+  <h6 class="text-bold">Filtre</h6>
+  <hr />
+
+  <form #editFormF="ngForm" novalidate>
+    <div class="row justify-content-center">
+      <div class="form-group col-md-4"></div>
+
+      <div class="form-group col-md-4">
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="filtreLibelle"
+          name="filterText"
+          class="form-control form-control-sm"
+          placeholder="Filtrer par libellé"
+          required />
+      </div>
+
+      <div class="form-group col-md-2">
+        <button
+          pButton
+          label="Filtrer"
+          icon="pi pi-search"
+          class="btn btn-sm btn-info w-100"
+          [disabled]="editFormF.form.invalid"
+          (click)="filtrer()">
+        </button>
+      </div>
+
+      <div class="form-group col-md-2">
+        <button
+          type="button"
+          class="btn btn-sm btn-warning w-100"
+          [disabled]="!filtreLibelle"
+          (click)="resetFilter()">
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <h6>Résultats trouvés : <span class="text-danger">{{ totalRecords }}</span></h6>
+
+  <app-crud-toolbar
+    [enableCreate]="enableCreate"
+    (create)="openModalCreate()">
+  </app-crud-toolbar>
+
+  <p-table
+    [value]="sanctions"
+    [lazy]="true"
+    [paginator]="true"
+    [rows]="recordsPerPage"
+    [totalRecords]="totalRecords"
+    (onPage)="loadPage($event)"
+    [rowsPerPageOptions]="[20,50,100]"
+    styleClass="p-datatable-gridlines">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Code</th>
+        <th>Libellé</th>
+        <th>Type</th>
+        <th class="actionsStyle">Action</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-sanction>
+      <tr>
+        <td>{{ sanction.code }}</td>
+        <td>{{ sanction.libelle }}</td>
+        <td>{{ sanction.type }}</td>
+        <td class="actionsStyle">
+          <app-actions-toolbar-iud
+            (info)="openModalDetail(sanction)"
+            (edit)="openModalEdit(sanction)"
+            (delete)="onDelete(sanction)">
+          </app-actions-toolbar-iud>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+  <app-confirmation></app-confirmation>
+
+</p-card>

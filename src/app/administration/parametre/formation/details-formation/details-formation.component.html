@@ -1,0 +1,33 @@
+<!-- Formulaire d'affichage du détail -->
+<ng-template pTemplate="header">
+  <span class="p-mr-auto"><b>DETAILS Formation</b></span>
+</ng-template>
+
+<hr>
+
+<div class="row">
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Theme :</span> {{ formation.theme }}</span>
+  </div>
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Code :</span> {{ formation.code }}</span>
+  </div>
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Date Début :</span> {{ formation.dateDebut }}</span>
+  </div>
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Date Fin :</span> {{ formation.dateFin }}</span>
+  </div>
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Budget Prévisionnel :</span> {{ formation.budgetPrivisionnel }}</span>
+  </div>
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Budget Réel :</span> {{ formation.budgetReel }}</span>
+  </div>
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Formateur :</span> {{ formation.formateur }}</span>
+  </div>
+  <div class="col-md-12 details-item">
+    <span class="va-m"><span class="font-bold">Statut :</span> {{ formation.statut }}</span>
+  </div>
+ </div>

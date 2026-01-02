@@ -43,6 +43,7 @@ import { CreerModifierObjectifDomaineDashboardComponent } from '../creer-modifie
 import { PanelModule } from 'primeng/panel';
 import { CreerModifierIndicateurObjectifDashboardComponent } from '../creer-modifier-indicateur-objectif-dashboard/creer-modifier-indicateur-objectif-dashboard.component';
 import { CreerModifierDomaineDashboardComponent } from '../creer-modifier-domaine-dashboard/creer-modifier-domaine-dashboard.component';
+import { FormationComponent } from './parametre/formation/formation.component';
 
 
 

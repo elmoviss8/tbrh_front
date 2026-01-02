@@ -57,6 +57,7 @@ export class FonctionnaireComponent {
     ascending!: boolean;
     reverse: any;
     filtreLibelle: string = '';
+    effectifTotal: number = 0;
 
     constructor(
         private fonctionnaireService: FonctionnaireService,
@@ -175,7 +176,9 @@ export class FonctionnaireComponent {
   this.agentService.listAgentsPagination(req).subscribe({
     next: (response) => {
       this.agents = response.body || [];
-      this.totalRecords = Number(response.headers.get('X-Total-Count'));
+      const total = Number(response.headers.get('X-Total-Count'));
+      this.totalRecords = total;
+      this.effectifTotal = total;
       this.isOpInProgress = false;
     },
     error: (err) => {

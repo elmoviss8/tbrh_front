@@ -36,7 +36,7 @@ export class AgentService {
     createFonctionnaire(
         agent: IFonctionnaire
     ): Observable<HttpResponse<IFonctionnaire>> {
-        return this.http.post<IFonctionnaire>(`${AgentUrl}/new`, agent, {
+        return this.http.post<IFonctionnaire>(`${AgentUrl}/add`, agent, {
             observe: 'response',
         });
     }
@@ -79,7 +79,7 @@ export class AgentService {
  
 listAgentsPagination(req?: any): Observable<EntityArrayResponseType> {
   console.log('Requête envoyée au backend :', req); // 👀
-  return this.http.get<IAgent[]>(`${AgentUrl}/list-page`, { params: req, observe: 'response' });
+  return this.http.get<IAgent[]>(`${AgentUrl}/view/liste-page`, { params: req, observe: 'response' });
 }
 
     delete(id: number): Observable<HttpResponse<{}>> {

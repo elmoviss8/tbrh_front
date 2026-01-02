@@ -18,6 +18,10 @@ export interface IFonctionnaire {
     categorie?: string;
     resetKey?: string;
     resetDate?: Date;
+    dateRecrutement?: Date;
+    dateIntegration?: Date;
+    nip?: string;
+    uip?: string;
     ministereInstitution?: Ministere;
     fonction?: IFonction;
     sexe?: string;
@@ -43,11 +47,13 @@ export class Fonctionnaire implements IFonctionnaire {
         public telephone?: string,
         public dateNaissance?: string,
         public lieuNaissance?: string,
-        public dateRecrutement?: string,
+        public dateRecrutement?: Date,
+        public dateIntegration?: Date,
         public adresse?: string,
         public email?: string,
         public noCNIB?: string,
         public nip?: string,
+        public uip?: string,
         public position?: string,
         public echelon?: string,
         public echelle?: string,

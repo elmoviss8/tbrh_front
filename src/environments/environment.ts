@@ -33,7 +33,7 @@ export const environment = {
     resetFinishResource: `${baseUrl}/auth/users/reset-password/confirm`,
     activateAccountResource: `${baseUrl}/activate-account`,
     changePassword: `${baseUrl}/account/change-password`,
-    fonctionnaireResource: `${baseUrl}/fonctionnaires`,
+    fonctionnaireResource: `${baseUrl}/agents`,
     critereResource: `${baseUrl}/criteres`,
     critereProfilResource: `${baseUrl}/criteres/profil`,
     categorieResource: `${baseUrl}/categories`,
@@ -96,6 +96,10 @@ export const environment = {
 
     indicateurResource: `${baseUrl}/indicateurs`,
     domaineResource: `${baseUrl}/domaines`,
+    formationResource: `${baseUrl}/formations`,
+    sanctionResource: `${baseUrl}/sanctions`,
+    congeResource: `${baseUrl}/conges`,
+
     objectifResource: `${baseUrl}/objectifs`,
     dashbordResource: `${baseUrl}/dashboards`
     //recordsPerPage: 10,
