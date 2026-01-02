@@ -112,7 +112,7 @@ export class CreerModifierDomaineDashboardComponent {
     },
     error: err => {
       this.isDialogOpInProgress = false;
-      this.message = { severity: 'error', summary: 'Erreur lors de l’ajout' };
+      this.message = { severity: 'error', summary: 'Ce domaine existe déjà' };
     }
   });
 }
