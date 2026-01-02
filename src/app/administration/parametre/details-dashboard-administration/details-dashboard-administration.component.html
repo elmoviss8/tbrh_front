@@ -1,179 +1,206 @@
 <div class="p-fluid">
 
-  <!-- ================= DASHBOARD INFO ================= -->
-  <p-card header="Informations du dashboard" class="mb-5 p-shadow-2 border-round">
-    <div class="p-grid p-formgrid p-align-center">
-      <div class="p-field p-col-12 p-md-4">
-        <label class="p-text-bold p-mb-2">Référence</label>
-        <div>{{ dashboard.reference || '-' }}</div>
+  <!-- ================= HEADER DASHBOARD ================= -->
+  <p-card class="mb-4 border-round shadow-2">
+    <div class="flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h4 class="m-0">
+          <i class="pi pi-chart-line mr-2 text-primary"></i>
+          Détails du dashboard
+        </h4>
+        <small class="text-500">
+          Référence :
+          <b>{{ dashboard.reference || '-' }}</b>
+        </small>
       </div>
-      <div class="p-field p-col-12 p-md-4">
-        <label class="p-text-bold p-mb-2">Date d’élaboration</label>
-        <div>{{ dashboard.dateElaboration ? (dashboard.dateElaboration | date:'dd/MM/yyyy') : '-' }}</div>
-      </div>
-      <div class="p-field p-col-12 p-md-4">
-        <label class="p-text-bold p-mb-2">Statut</label>
-        <div>
-          <p-tag
-            [value]="dashboard.statut || 'INITIE'"
-            [severity]="dashboard.statut === 'ACTIF' ? 'success'
-                        : dashboard.statut === 'INACTIF' ? 'danger'
-                        : dashboard.statut === 'INITIE' ? 'info'
-                        : 'secondary'">
-          </p-tag>
-        </div>
+
+      <div class="flex align-items-center gap-3">
+        <span>
+          <i class="pi pi-calendar mr-1"></i>
+          {{ dashboard.dateElaboration ? (dashboard.dateElaboration | date:'dd/MM/yyyy') : '-' }}
+        </span>
+
+        <p-tag
+          [value]="dashboard.statut || 'INITIE'"
+          [severity]="dashboard.statut === 'ACTIF' ? 'success'
+                      : dashboard.statut === 'INACTIF' ? 'danger'
+                      : 'info'">
+        </p-tag>
       </div>
     </div>
   </p-card>
 
-  <!-- ================= DOMAINES ================= -->
-  <div class="mb-2">
-    <button
-      pButton
-      icon="pi pi-plus"
-      class="p-button-rounded p-button-success p-button-sm p-shadow-1 float-right"
-      (click)="addDomaine()"
-      title="Ajouter un domaine"
-    ></button>
-  </div>
+  <!-- ================= CONTENU ACCORDION ================= -->
+  <p-accordion [multiple]="true">
 
-  <p-card class="mb-5 p-shadow-2 border-round">
-    <h6 class="p-text-bold p-mb-3">Domaines</h6>
-    <p-table
-      [value]="dashboard.domaines || []"
-      dataKey="id"
-      responsiveLayout="scroll"
-      [rows]="10"
-      [paginator]="true"
-      [scrollable]="true"
-      scrollHeight="300px"
-      class="p-datatable-hoverable p-datatable-striped"
-      size="small"
-    >
+    <!-- ================= DOMAINES ================= -->
+    <p-accordionTab>
       <ng-template pTemplate="header">
-        <tr>
-          <th>Code</th>
-          <th>Libellé</th>
-          <th style="width: 180px">Actions</th>
-        </tr>
+        <div class="flex align-items-center gap-2">
+          <i class="pi pi-sitemap text-primary"></i>
+          <span>Domaines</span>
+<p-badge [value]="'' + (dashboard.domaines?.length || 0)"></p-badge>
+        </div>
       </ng-template>
-      <ng-template pTemplate="body" let-domaine>
-        <tr>
-          <td>{{ domaine.code }}</td>
-          <td>{{ domaine.libelle }}</td>
-          <td class="p-text-center">
-            <button pButton icon="pi pi-plus" class="p-button-success p-button-sm p-shadow-1" (click)="addObjectif(domaine)" title="Ajouter objectif"></button>
-<!--             <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewDomaine(domaine)"></button>
-            <button pButton icon="pi pi-pencil" class="p-button-text p-mr-1" (click)="editDomaine(domaine)"></button>
-            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteDomaine(domaine)"></button> -->
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="3" class="p-text-center">Aucun domaine trouvé</td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </p-card>
 
-  <!-- ================= OBJECTIFS ================= -->
-  <p-card class="mb-5 p-shadow-2 border-round">
-    <h6 class="p-text-bold p-mb-3">Objectifs</h6>
-    <p-table
-      [value]="dashboard.objectifs || []"
-      dataKey="id"
-      responsiveLayout="scroll"
-      [rows]="10"
-      [paginator]="true"
-      [scrollable]="true"
-      scrollHeight="300px"
-      class="p-datatable-hoverable p-datatable-striped"
-      size="small"
-    >
+      <div class="flex justify-content-end mb-2">
+        <button
+          pButton
+          icon="pi pi-plus"
+          label="Ajouter"
+          class="p-button-sm p-button-success"
+          (click)="addDomaine()">
+        </button>
+      </div>
+
+      <p-table
+        [value]="dashboard.domaines || []"
+        responsiveLayout="scroll"
+        class="p-datatable-sm p-datatable-striped p-datatable-hoverable">
+
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Code</th>
+            <th>Libellé</th>
+            <th class="text-center" style="width: 120px">Actions</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-domaine>
+          <tr>
+            <td><b>{{ domaine.code }}</b></td>
+            <td>{{ domaine.libelle }}</td>
+            <td class="text-center">
+              <button
+                pButton
+                icon="pi pi-plus"
+                class="p-button-rounded p-button-success p-button-text"
+                (click)="addObjectif(domaine)"
+                title="Ajouter objectif">
+              </button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="3" class="text-center text-500">
+              Aucun domaine trouvé
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-accordionTab>
+
+    <!-- ================= OBJECTIFS ================= -->
+    <p-accordionTab>
       <ng-template pTemplate="header">
-        <tr>
-          <th>Code</th>
-          <th>Libellé</th>
-          <th style="width: 180px">Actions</th>
-        </tr>
+        <div class="flex align-items-center gap-2">
+          <i class="pi pi-flag text-orange-500"></i>
+          <span>Objectifs</span>
+<p-badge [value]="'' + (dashboard.objectifs?.length || 0)"></p-badge>
+        </div>
       </ng-template>
-      <ng-template pTemplate="body" let-objectif>
-        <tr>
-          <td>{{ objectif.code }}</td>
-          <td>{{ objectif.libelle }}</td>
-          <td class="p-text-center">
-            <button pButton icon="pi pi-plus" class="p-button-success p-button-sm p-shadow-1" (click)="addIndicateur(objectif)" title="Ajouter indicateur"></button>
-<!--             <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewObjectif(objectif)"></button>
-            <button pButton icon="pi pi-pencil" class="p-button-text p-mr-1" (click)="editObjectif(objectif)"></button>
-            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteObjectif(objectif)"></button> -->
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="3" class="p-text-center">Aucun objectif trouvé</td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </p-card>
 
-  <!-- ================= INDICATEURS ================= -->
-  <p-card class="mb-5 p-shadow-2 border-round">
-    <h6 class="p-text-bold p-mb-3">Indicateurs</h6>
-    <p-table
-      [value]="dashboard.indicateurs || []"
-      dataKey="id"
-      responsiveLayout="scroll"
-      [rows]="10"
-      [paginator]="true"
-      [scrollable]="true"
+      <p-table
+        [value]="dashboard.objectifs || []"
+        responsiveLayout="scroll"
+        class="p-datatable-sm p-datatable-striped p-datatable-hoverable">
 
-      scrollHeight="300px"
-      class="p-datatable-hoverable p-datatable-striped"
-      size="small"
-    >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Code</th>
+            <th>Libellé</th>
+            <th class="text-center" style="width: 120px">Actions</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-objectif>
+          <tr>
+            <td><b>{{ objectif.code }}</b></td>
+            <td>{{ objectif.libelle }}</td>
+            <td class="text-center">
+              <button
+                pButton
+                icon="pi pi-plus"
+                class="p-button-rounded p-button-success p-button-text"
+                (click)="addIndicateur(objectif)"
+                title="Ajouter indicateur">
+              </button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="3" class="text-center text-500">
+              Aucun objectif trouvé
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-accordionTab>
+
+    <!-- ================= INDICATEURS ================= -->
+    <p-accordionTab>
       <ng-template pTemplate="header">
-        <tr>
-          <th>Code</th>
-          <th>Libellé</th>
-          <th style="width: 150px">Actions</th>
-        </tr>
+        <div class="flex align-items-center gap-2">
+          <i class="pi pi-chart-bar text-green-500"></i>
+          <span>Indicateurs</span>
+<p-badge [value]="'' + (dashboard.indicateurs?.length || 0)"></p-badge>
+        </div>
       </ng-template>
-      <ng-template pTemplate="body" let-indicateur>
-        <tr>
-          <td>{{ indicateur.indicateur.code }}</td>
-          <td>{{ indicateur.indicateur.libelle }}</td>
-          <td class="p-text-center">
-            <button pButton icon="pi pi-eye" class="p-button-text p-mr-1" (click)="viewIndicateur(indicateur)"></button>
-<!--             <button pButton icon="pi pi-pencil" class="p-button-text p-mr-1" (click)="editIndicateur(indicateur)"></button>
-            <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteIndicateur(indicateur)"></button> -->
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="3" class="p-text-center">Aucun indicateur trouvé</td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </p-card>
+
+      <p-table
+        [value]="dashboard.indicateurs || []"
+        responsiveLayout="scroll"
+        class="p-datatable-sm p-datatable-striped p-datatable-hoverable">
+
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Code</th>
+            <th>Libellé</th>
+            <th class="text-center" style="width: 100px">Actions</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item>
+          <tr>
+            <td><b>{{ item.indicateur.code }}</b></td>
+            <td>{{ item.indicateur.libelle }}</td>
+            <td class="text-center">
+              <button
+                pButton
+                icon="pi pi-eye"
+                class="p-button-rounded p-button-text"
+                (click)="viewIndicateur(item)"
+                title="Voir indicateur">
+              </button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="3" class="text-center text-500">
+              Aucun indicateur trouvé
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-accordionTab>
+
+  </p-accordion>
 
   <!-- ================= ACTIONS ================= -->
-<!-- ================= ACTIONS ================= -->
-<div class="p-d-flex p-jc-end mt-3">
-  <button
-    pButton
-    label="Fermer"
-    icon="pi pi-times"
-    class="p-button-secondary p-button-sm"
-    style="width: auto;"
-    (click)="clear()"
-  ></button>
-</div>
-
-
-
-
+  <div class="flex justify-content-end mt-4">
+    <button
+      pButton
+      label="Fermer"
+      icon="pi pi-times"
+      class="p-button-secondary p-button-sm"
+      (click)="clear()">
+    </button>
+  </div>
 
 </div>

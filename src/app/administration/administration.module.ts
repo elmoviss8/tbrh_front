@@ -43,6 +43,8 @@ import { CreerModifierObjectifDomaineDashboardComponent } from '../creer-modifie
 import { PanelModule } from 'primeng/panel';
 import { CreerModifierIndicateurObjectifDashboardComponent } from '../creer-modifier-indicateur-objectif-dashboard/creer-modifier-indicateur-objectif-dashboard.component';
 import { CreerModifierDomaineDashboardComponent } from '../creer-modifier-domaine-dashboard/creer-modifier-domaine-dashboard.component';
+import { AccordionModule } from 'primeng/accordion';
+import { BadgeModule } from 'primeng/badge';
 
 
 
@@ -97,7 +99,9 @@ import { CreerModifierDomaineDashboardComponent } from '../creer-modifier-domain
         ComonModule,
         ProgressBarModule,
         TagModule ,// ← Ajouter ici
-        PanelModule
+        PanelModule,
+        AccordionModule,
+         BadgeModule
 
         
     ]
