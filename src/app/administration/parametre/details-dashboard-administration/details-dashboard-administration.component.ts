@@ -186,7 +186,7 @@ addIndicateur(objectif: IObjectif) {
 addDomaine() {
   const ref: DynamicDialogRef = this.dialogService.open(CreerModifierDomaineDashboardComponent, {
     header: 'Ajouter un domaine',
-    width: '400px',
+    width: '800px',
     data: { dashboard: this.dashboard }
   });
 
