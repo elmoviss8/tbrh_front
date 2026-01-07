@@ -14,7 +14,7 @@
     </div>
 
     <div class="details-item">
-      <span><span class="font-bold">Prénom :</span> {{ fonctionnaire.prenom }}</span>
+      <span><span class="font-bold">Prénom :</span> {{ fonctionnaire.prenoms }}</span>
     </div>
 
     <div class="details-item">
@@ -22,7 +22,15 @@
     </div>
 
     <div class="details-item">
-      <span><span class="font-bold">UIP :</span> {{ fonctionnaire.uip }}</span>
+      <span><span class="font-bold">IUP :</span> {{ fonctionnaire.iup }}</span>
+    </div>
+
+    <div class="details-item">
+      <span><span class="font-bold">Lieu de Naissance :</span> {{ fonctionnaire.lieuNaissance }}</span>
+    </div>
+
+    <div class="details-item">
+      <span><span class="font-bold">Email :</span> {{ fonctionnaire.mail }}</span>
     </div>
 
     <div class="details-item">
@@ -30,7 +38,7 @@
     </div>
 
     <div class="details-item">
-      <span><span class="font-bold">Adresse :</span> {{ fonctionnaire.adresse }}</span>
+      <span><span class="font-bold">Date de Naissance :</span> {{ fonctionnaire.dateNaissance }}</span>
     </div>
 
     <div class="details-item">
@@ -41,15 +49,18 @@
   <!-- COLONNE DROITE -->
   <div class="col-md-6">
     <div class="details-item">
-      <span><span class="font-bold">Catégorie :</span> {{ fonctionnaire.categorie }}</span>
+      <span><span class="font-bold">Date Integration :</span> {{ fonctionnaire.dateIntegration }}</span>
+    </div>
+    <div class="details-item">
+      <span><span class="font-bold">Date de Recrutement:</span> {{ fonctionnaire.dateRecrutement }}</span>
     </div>
 
     <div class="details-item">
-      <span><span class="font-bold">Classe :</span> {{ fonctionnaire.classe }}</span>
+      <span><span class="font-bold">Numero CNIB:</span> {{ fonctionnaire.numeroCNIB }}</span>
     </div>
 
     <div class="details-item">
-      <span><span class="font-bold">Échelon :</span> {{ fonctionnaire.echelon }}</span>
+      <span><span class="font-bold">Emploi :</span> {{ fonctionnaire.emploi?.libelle }}</span>
     </div>
 
     <div class="details-item">
@@ -65,9 +76,14 @@
     </div>
 
     <div class="details-item">
-      <span><span class="font-bold">Structure :</span> {{ fonctionnaire.uniteAdministrative }}</span>
+      <span><span class="font-bold">Affectations :</span> {{ fonctionnaire.affectations }}</span>
+    </div>
+
+    <div class="details-item">
+      <span><span class="font-bold">Structure :</span> {{ fonctionnaire.structure?.libelle }}</span>
     </div>
   </div>
+  
 
 </div>
 

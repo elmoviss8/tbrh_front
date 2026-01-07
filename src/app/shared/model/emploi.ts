@@ -4,6 +4,7 @@ export interface IEmploi {
     libelle?: string;
     sigle?: string;
     categorie?: string;
+    dateOccupation?: string | null;
 }
 
 export class Emploi implements IEmploi {

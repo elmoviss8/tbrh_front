@@ -1,15 +1,17 @@
-import { Ministere } from './ministere';
+import { IMinistere, Ministere } from './ministere';
 import { IFonction } from './fonction';
 import { IProfilAgent } from './profil-agent';
 import { Note } from './note';
-import { Structure } from './structure';
+import { IStructure } from './structure';
 import { Agent } from './agent';
 import { IEmploi } from './emploi';
+import { IAffectation } from './affectation';
+import { IAgentEmploi } from './agent-emploi';
 
 export interface IFonctionnaire {
     id?: number | null;
     nom?: string;
-    prenom?: string;
+    prenoms?: string;
     telephone?: string;
     adresse?: string;
     echelon?: string;
@@ -21,8 +23,14 @@ export interface IFonctionnaire {
     dateRecrutement?: Date;
     dateIntegration?: Date;
     nip?: string;
-    uip?: string;
-    ministereInstitution?: Ministere;
+    iup?: string;
+    numeroCNIB?: string;
+    lieuNaissance?: string;
+    dateNaissance?: string;
+    nomJeuneFille?: string;
+    structure?: IStructure;
+    superieurHierarchique?: Agent;
+    ministereInstitution?: IMinistere;
     fonction?: IFonction;
     sexe?: string;
     sousPosition?: string;
@@ -32,28 +40,39 @@ export interface IFonctionnaire {
     password?: string;
     profil?: IFonction;
     emploi?: IEmploi;
+    affectation?:IAffectation;
     matricule?: string;
-    emailAddress?: string;
+    mail?: string;
     actif?: boolean;
     profil_agent?: IProfilAgent;
+    affectations?: IAffectation[];
+    fonctions?: IFonction[];
+ 
+   // 🔹 AJOUTS
+   
+    emplois?: IAgentEmploi[];
+    
+
+    
 }
 
 export class Fonctionnaire implements IFonctionnaire {
+
     constructor(
         public id?: number | null,
         public nom?: string,
-        public nomJF?: string,
-        public prenom?: string,
+        public nomJeuneFille?: string,
+        public prenoms?: string,
         public telephone?: string,
         public dateNaissance?: string,
         public lieuNaissance?: string,
         public dateRecrutement?: Date,
         public dateIntegration?: Date,
         public adresse?: string,
-        public email?: string,
-        public noCNIB?: string,
+        public mail?: string,
+        public numeroCNIB?: string,
         public nip?: string,
-        public uip?: string,
+        public iup?: string,
         public position?: string,
         public echelon?: string,
         public echelle?: string,
@@ -63,8 +82,8 @@ export class Fonctionnaire implements IFonctionnaire {
         public resetKey?: string,
         public resetDate?: Date,
         public ministereInstitution?: Ministere,
-        public structure?: Structure,
-        public superieurHierarchique?: Agent,
+        public structure?: IStructure,
+        //public superieurHierarchique?: Agent,
         public fonction?: IFonction,
         public sexe?: string,
         public sousPosition?: string,
@@ -76,7 +95,14 @@ export class Fonctionnaire implements IFonctionnaire {
         public matricule?: string,
         public emailAddress?: string,
         public actif?: boolean,
-        public emploi?: IEmploi
+        public emploi?: IEmploi,
+        public affectation?: IAffectation,
+        // 🔹 AJOUTS
+        public emplois?: IAgentEmploi[],
+        public emploiCourant?: IEmploi,
+        public affectations?: IAffectation[],
+
+        
     ) {}
 }
 

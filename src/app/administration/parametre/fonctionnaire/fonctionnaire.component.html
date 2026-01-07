@@ -104,7 +104,7 @@
     </div>
   <p-table
   #dtf
-  [value]="agents"
+  [value]="fonctionnaires"
   [lazy]="true"
   (onLazyLoad)="loadAll($event)"  
   [paginator]="true"
@@ -120,7 +120,7 @@
         <tr>
             <th pSortableColumn="matricule">Matricule<p-sortIcon field="matricule"></p-sortIcon></th>
             <th pSortableColumn="nom">Nom<p-sortIcon field="nom"></p-sortIcon></th>
-            <th pSortableColumn="prenom">Prénom<p-sortIcon field="prenom"></p-sortIcon></th>
+            <th pSortableColumn="prenom">Prénoms<p-sortIcon field="prenom"></p-sortIcon></th>
             <th pSortableColumn="structure">Structure<p-sortIcon field="structure"></p-sortIcon></th>
             <th pSortableColumn="fonction">Fonction<p-sortIcon field="fonction"></p-sortIcon></th>
             <th class="actionsStyle">Actions</th>
@@ -131,7 +131,7 @@
         <tr>
             <td>{{ fonctionnaire.matricule }}</td>
             <td>{{ fonctionnaire.nom }}</td>
-            <td>{{ fonctionnaire.prenom }}</td>
+            <td>{{ fonctionnaire.prenoms }}</td>
             <td>{{ fonctionnaire.structure?.libelle || '-' }}</td>
             <td>{{ fonctionnaire.fonction?.libelle || '-' }}</td>
             <td class="actionsStyle">

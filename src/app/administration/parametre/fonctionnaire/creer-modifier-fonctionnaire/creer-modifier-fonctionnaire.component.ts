@@ -4,10 +4,8 @@ import { NgForm } from '@angular/forms';
 import { cloneDeep } from 'lodash';
 import { LazyLoadEvent, Message } from 'primeng/api';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { Agent, IAgent } from 'src/app/shared/model/agent';
-import { AgentService } from 'src/app/shared/service/agent.service';
 import { LISTE_SEXES } from 'src/app/shared/constants/liste.constants';
-import { Fonctionnaire } from 'src/app/shared/model/fonctionnaire';
+import { Fonctionnaire, IFonctionnaire } from 'src/app/shared/model/fonctionnaire';
 import { IFonction } from 'src/app/shared/model/fonction';
 import { IMinistere } from 'src/app/shared/model/ministere';
 import { FonctionService } from 'src/app/shared/service/fonction.service';
@@ -17,6 +15,8 @@ import { IEmploi } from 'src/app/shared/model/emploi';
 import { EmploiService } from 'src/app/shared/service/emploi.service';
 import { IStructure } from 'src/app/shared/model/structure';
 import { StructureService } from 'src/app/shared/service/structure.service';
+import { DateUtil } from 'src/app/shared/util/dateUtil';
+import { FonctionnaireService } from 'src/app/shared/service/fonctionnaire.service';
 
 @Component({
     selector: 'app-creer-modifier-agent',
@@ -34,7 +34,7 @@ export class CreerModifierFonctionnaireComponent {
     message: any;
     timeoutHandle: any;
     listeSexes = LISTE_SEXES;
-    agents: IAgent[] = [];
+    fonctionnaires: IFonctionnaire[] = [];
     profils: IFonction[] = [];
     ministeres: IMinistere[] = [];
     structures: IStructure[] = [];
@@ -43,7 +43,7 @@ export class CreerModifierFonctionnaireComponent {
     profils_agent: IProfilAgent[] = [];
 
     constructor(
-        private agentService: AgentService,
+        private fonctionnaireService: FonctionnaireService,
         private fonctionService: FonctionService,
         private emploiService: EmploiService,
         private ministereService: MinistereService,
@@ -57,16 +57,16 @@ export class CreerModifierFonctionnaireComponent {
         this.loadEmploi();
         this.loadMinistere();
         this.loadStructure();
-        this.loadAgents();
+        this.loadFonctionnaires();
         if (this.dynamicDialog.data) {
             this.fonctionnaire = cloneDeep(this.dynamicDialog.data);
         }
-        console.log('Fonctionnaire à modifier :', this.fonctionnaire);
-        console.log('les fonctions :', this.fonctions);
-        console.log('les emplois :', this.emplois);
-        console.log('les ministères :', this.ministeres);
-        console.log('les structures :', this.structures);
-        console.log('les agents :', this.agents);
+        // console.log('Fonctionnaire à modifier :', this.fonctionnaire);
+        // console.log('les fonctions :', this.fonctions);
+        // console.log('les emplois :', this.emplois);
+        // console.log('les ministères :', this.ministeres);
+        // console.log('les structures :', this.structures);
+        // console.log('les agents :', this.fonctionnaires);
     }
 
     loadEmploi(event?: LazyLoadEvent) {
@@ -118,11 +118,11 @@ export class CreerModifierFonctionnaireComponent {
         );
     }
 
-    loadAgents() {
-        this.agentService.listAgents().subscribe(
+    loadFonctionnaires() {
+        this.fonctionnaireService.getAllFonctionnaire().subscribe(
             (response) => {
-                this.agents = response.body!;
-                console.log('Agents chargés:', this.agents);
+                this.fonctionnaires = response.body!;
+                console.log('Fonctionnaires chargés:', this.fonctionnaires);
             },
             (error) => {
                 this.message = { severity: 'error', summary: error.error };
@@ -148,11 +148,12 @@ export class CreerModifierFonctionnaireComponent {
         }, 5000);
     }
 
+
     saveEntity(): void {
         this.isDialogOpInProgress = true;
         if (this.isEditing()) {
-            this.agentService
-                .updateFonctionnaire(this.fonctionnaire)
+            this.fonctionnaireService
+                .update(this.fonctionnaire)
                 .subscribe({
                     next: (response) => {
                         this.dialogRef.close(response);
@@ -173,8 +174,8 @@ export class CreerModifierFonctionnaireComponent {
                     },
                 });
         } else {
-            this.agentService
-                .createFonctionnaire(this.fonctionnaire)
+            this.fonctionnaireService
+                .create(this.fonctionnaire)
                 .subscribe({
                     next: (response) => {
                         this.dialogRef.close(response);

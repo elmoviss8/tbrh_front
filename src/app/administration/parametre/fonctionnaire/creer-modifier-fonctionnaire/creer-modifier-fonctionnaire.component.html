@@ -62,29 +62,29 @@
 
     <!-- Prénom -->
     <div>
-        <label for="prenom">Prénom <span class="text-red-500">*</span></label>
+        <label for="prenoms">Prénom <span class="text-red-500">*</span></label>
         <input
-            id="prenom"
-            name="prenom"
-            [(ngModel)]="fonctionnaire.prenom"
+            id="prenoms"
+            name="prenoms"
+            [(ngModel)]="fonctionnaire.prenoms"
             required
             pInputText
             class="w-full"
         />
         <small
             class="text-red-500"
-            *ngIf="dtf.submitted && !fonctionnaire.prenom"
+            *ngIf="dtf.submitted && !fonctionnaire.prenoms"
             >Prénom requis</small
         >
     </div>
 
     <!-- Nom JF -->
     <div>
-        <label for="nomJF">Nom de jeune fille</label>
+        <label for="nomJeuneFille">Nom de jeune fille</label>
         <input
-            id="nomJF"
-            name="nomJF"
-            [(ngModel)]="fonctionnaire.nomJF"
+            id="nomJeuneFille"
+            name="nomJeuneFille"
+            [(ngModel)]="fonctionnaire.nomJeuneFille"
             pInputText
             class="w-full"
         />
@@ -95,20 +95,17 @@
         <label for="profil">Fonction :</label>
         <div>
             <p-dropdown
-                autoWidth="false"
-                styleClass="mb-3"
-                [style]="{ width: '100%' }"
                 [options]="fonctions"
-                [(ngModel)]="fonctionnaire.fonction"
                 optionLabel="libelle"
-                inputId="fonction"
-                name="fonction"
-                placeholder="Selectionner la fonction..."
+                optionValue="id"
+                [(ngModel)]="fonctionnaire.fonction"
+                name="fonctionId"
+                placeholder="Sélectionner la fonction"
                 [filter]="true"
-                appendTo="body"
                 [showClear]="true"
             >
             </p-dropdown>
+
         </div>
     </div>
     <!-- Emploi -->
@@ -116,40 +113,34 @@
         <label for="profil">Emploi :</label>
         <div>
             <p-dropdown
-                autoWidth="false"
-                styleClass="mb-3"
-                [style]="{ width: '100%' }"
                 [options]="emplois"
-                [(ngModel)]="fonctionnaire.emploi"
                 optionLabel="libelle"
-                inputId="emploi"
-                name="emploi"
-                placeholder="Selectionner l'emploi..."
+                optionValue="id"
+                [(ngModel)]="fonctionnaire.emploi"
+                name="emploiId"
+                placeholder="Sélectionner l’emploi"
                 [filter]="true"
-                appendTo="body"
                 [showClear]="true"
             >
             </p-dropdown>
+
         </div>
     </div>
     <div class="col-4 md:col-4">
         <label for="ministere">Ministere rattaché:</label>
         <div>
             <p-dropdown
-                autoWidth="false"
-                styleClass="mb-3"
-                [style]="{ width: '100%' }"
                 [options]="ministeres"
-                [(ngModel)]="fonctionnaire.structure"
                 optionLabel="libelle"
-                inputId="ministere"
-                name="ministere"
-                placeholder="Selectionner le ministere..."
+                optionValue="id"
+                [(ngModel)]="fonctionnaire.ministereInstitution"
+                name="ministereId"
+                placeholder="Sélectionner le ministère"
                 [filter]="true"
-                appendTo="body"
                 [showClear]="true"
             >
             </p-dropdown>
+
         </div>
     </div>
 
@@ -157,42 +148,34 @@
         <label for="ministere">Structure rattachée :</label>
         <div>
             <p-dropdown
-                autoWidth="false"
-                styleClass="mb-3"
-                [style]="{ width: '100%' }"
                 [options]="structures"
-                [(ngModel)]="fonctionnaire.structure"
                 optionLabel="libelle"
-                inputId="structure"
-                name="structure"
-                placeholder="Selectionner la structure..."
+                optionValue="id"
+                [(ngModel)]="fonctionnaire.structure"
+                name="structureId"
+                placeholder="Sélectionner la structure"
                 [filter]="true"
-                appendTo="body"
                 [showClear]="true"
             >
             </p-dropdown>
+
         </div>
     </div>
-    <div class="col-4 md:col-4">
+    <!--div class="col-4 md:col-4">
         <label for="ministere">Supérieur hiérachique :</label>
         <div>
             <p-dropdown
-                autoWidth="false"
-                styleClass="mb-3"
-                [style]="{ width: '100%' }"
                 [options]="agents"
-                [(ngModel)]="fonctionnaire.superieurHierarchique"
                 optionLabel="nom"
-                inputId="superieurHierarchique"
-                name="superieurHierarchique"
-                placeholder="Selectionner le supérieur hiérachique..."
-                [filter]="true"
-                appendTo="body"
-                [showClear]="true"
+                optionValue="id"
+                [(ngModel)]="fonctionnaire.superieurHierarchiqueId"
+                name="superieurHierarchiqueId"
+                placeholder="Sélectionner le supérieur"
             >
             </p-dropdown>
+
         </div>
-    </div>
+    </div-->
 
     <!-- Email -->
     <div>
@@ -200,7 +183,7 @@
         <input
             id="email"
             name="email"
-            [(ngModel)]="fonctionnaire.email"
+            [(ngModel)]="fonctionnaire.mail"
             required
             email
             pInputText
@@ -208,7 +191,7 @@
         />
         <small
             class="text-red-500"
-            *ngIf="dtf.submitted && !fonctionnaire.email"
+            *ngIf="dtf.submitted && !fonctionnaire.mail"
             >Email requis</small
         >
     </div>
@@ -285,14 +268,26 @@
             class="w-full form-control"
         />
     </div>
+    <!-- Date de d'integration -->
+    <div>
+        <label for="dateIntegration">Date de d'integration</label>
+        <input
+            type="date"
+            id="dateIntegration"
+            name="dateIntegration"
+            [(ngModel)]="fonctionnaire.dateIntegration"
+            dateFormat="dd/mm/yy"
+            class="w-full form-control"
+        />
+    </div>
 
     <!-- CNIB -->
     <div>
-        <label for="noCNIB">Numéro CNIB</label>
+        <label for="numeroCNIB">Numéro CNIB</label>
         <input
-            id="noCNIB"
-            name="noCNIB"
-            [(ngModel)]="fonctionnaire.noCNIB"
+            id="numeroCNIB"
+            name="numeroCNIB"
+            [(ngModel)]="fonctionnaire.numeroCNIB"
             pInputText
             class="w-full"
         />
@@ -311,7 +306,7 @@
     </div>
 
     <!-- Position -->
-    <div>
+    <!-- <div>
         <label for="position">Position</label>
         <input
             id="position"
@@ -321,7 +316,7 @@
             pInputText
             class="w-full"
         />
-    </div>
+    </div> -->
 
     <!-- Boutons -->
     <div class="col-span-2 flex justify-end gap-3 mt-4">

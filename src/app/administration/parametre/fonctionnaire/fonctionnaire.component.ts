@@ -17,7 +17,12 @@ import { environment } from 'src/environments/environment';
 import { CreerModifierFonctionnaireComponent } from './creer-modifier-fonctionnaire/creer-modifier-fonctionnaire.component';
 import { DetailFonctionnaireComponent } from './detail-fonctionnaire/detail-fonctionnaire.component';
 import { IAgent } from 'src/app/shared/model/agent';
-import { AgentService } from 'src/app/shared/service/agent.service';
+import { IStructure } from 'src/app/shared/model/structure';
+import { IEmploi } from 'src/app/shared/model/emploi';
+import { IFonction } from 'src/app/shared/model/fonction';
+import { IAgentFonction } from 'src/app/shared/model/agent-fonction';
+import { IAgentEmploi } from 'src/app/shared/model/agent-emploi';
+import { IAffectation } from 'src/app/shared/model/affectation';
 
 @Component({
     selector: 'app-fonctionnaire',
@@ -25,6 +30,7 @@ import { AgentService } from 'src/app/shared/service/agent.service';
     styleUrls: ['./fonctionnaire.component.scss'],
 })
 export class FonctionnaireComponent {
+f: any;
     onDisable(_t72: any) {
         throw new Error('Method not implemented.');
     }
@@ -32,15 +38,21 @@ export class FonctionnaireComponent {
     routeData: Subscription | undefined;
     fonctionnaireListSubscription: Subscription | undefined;
     fonctionnaires: IFonctionnaire[] = [];
-    agents: IAgent[] = [];
+    structure: IStructure[] = [];
+    emploi: IEmploi[] = [];
+    fonction: IFonction[] = [];
     fonctionnaire: IFonctionnaire = new Fonctionnaire();
+    agentEmplois: IAgentEmploi[] = [];
+    agentFonctions: IAgentFonction[] = [];
+    agentAffectations: IAffectation[] = [];
+
     timeoutHandle: any;
     totalRecords: number = 0;
     recordsPerPage = environment.recordsPerPage;
     enableBtnInfo = true;
     enableBtnEdit = true;
-    enableBtnDelete = false;
-    enableBtnDisable = true;
+    enableBtnDelete = true;
+    enableBtnDisable = false;
     enableCreate = true;
     isLoading!: boolean;
     isOpInProgress!: boolean;
@@ -61,7 +73,6 @@ export class FonctionnaireComponent {
 
     constructor(
         private fonctionnaireService: FonctionnaireService,
-        private agentService: AgentService,
         private activatedRoute: ActivatedRoute,
         private dialogService: DialogService,
         private dialogRef: DynamicDialogRef,
@@ -99,7 +110,7 @@ export class FonctionnaireComponent {
                         );
                         // Remplace les données existantes par le fonctionnaire trouvé
                        // this.fonctionnaires = [fonctionnaire];
-                       this.agents = [fonctionnaire]; // au lieu de this.fonctionnaires
+                       this.fonctionnaires = [fonctionnaire]; 
 
                         this.totalRecords = 1; // Puisqu'il n'y a qu'un résultat
                     },
@@ -173,20 +184,76 @@ export class FonctionnaireComponent {
     req.libelle = this.filtreLibelle;
   }
 
-  this.agentService.listAgentsPagination(req).subscribe({
+  this.fonctionnaireService.listAgentsPagination(req).subscribe({
     next: (response) => {
-      this.agents = response.body || [];
-      const total = Number(response.headers.get('X-Total-Count'));
-      this.totalRecords = total;
-      this.effectifTotal = total;
-      this.isOpInProgress = false;
+        this.fonctionnaires = response.body || [];
+        this.totalRecords = Number(response.headers.get('X-Total-Count'));
+        this.effectifTotal = this.totalRecords;
+
+        // 🔥 charger les relations pour chaque agent
+        this.fonctionnaires.forEach(f => {
+        if (f.id) {
+            this.loadAgentRelations(f.id, f);
+        }
+        });
+
+        this.isOpInProgress = false;
     },
-    error: (err) => {
-      console.error('Erreur de chargement des agents', err);
-      this.isOpInProgress = false;
-    },
+    error: () => this.isOpInProgress = false
+    });
+
+}
+
+
+
+
+
+
+loadAgentRelations(agentId: number, fonctionnaire: IFonctionnaire): void {
+
+  // 🔹 Fonctions
+  this.fonctionnaireService.findFonctionsByAgent(agentId).subscribe(res => {
+    const fonctions = res.body ?? [];
+
+    // garder l’historique si besoin
+    fonctionnaire.fonctions = fonctions;
+
+    // fonction courante = la plus récente
+    fonctionnaire.fonction = fonctions
+      .sort((a, b) =>
+        new Date(b.dateOccupation!).getTime() -
+        new Date(a.dateOccupation!).getTime()
+      )[0]?.fonction;
+  });
+
+  // 🔹 Affectations (structures)
+  this.fonctionnaireService.findAffectationsByAgent(agentId).subscribe(res => {
+    const affectations = res.body ?? [];
+
+    fonctionnaire.affectations = affectations;
+
+    fonctionnaire.structure = affectations
+      .sort((a, b) =>
+        new Date(b.dateOccupation!).getTime() -
+        new Date(a.dateOccupation!).getTime()
+      )[0]?.structure;
+  });
+
+  /* ================= EMPLOIS ================= */
+  this.fonctionnaireService.findEmploisByAgent(agentId).subscribe(res => {
+    const emplois = res.body ?? [];
+    fonctionnaire.emplois = emplois;
+
+    fonctionnaire.emploi = emplois
+      .sort((a, b) =>
+        new Date(b.dateOccupation!).getTime() -
+        new Date(a.dateOccupation!).getTime()
+      )[0]?.emploi;
   });
 }
+
+
+
 
   /*  loadAgents() {
         this.agentService.listAgentsPagination().subscribe(
@@ -285,6 +352,7 @@ export class FonctionnaireComponent {
             data: fonctionnaire,
         });
     }
+   
 
     // Suppression
     onDelete(fonctionnaire: IFonctionnaire) {

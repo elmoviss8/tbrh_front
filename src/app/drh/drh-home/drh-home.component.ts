@@ -156,7 +156,7 @@ export class DrhHomeComponent {
 
   loadAllAgent(): void {
     const req = this.buildReq();
-    this.fonctionnaireService.getAllAgent(req).subscribe(result => {
+    this.fonctionnaireService.getAllFonctionnaire(req).subscribe(result => {
       if (result && result.body) {
         this.totalRecords = Number(result.headers.get('X-Total-Count'));
         this.fonctionnaires = result.body || [];

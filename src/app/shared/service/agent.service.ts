@@ -33,22 +33,30 @@ export class AgentService {
             observe: 'response',
         });
     }
-    createFonctionnaire(
+    // createFonctionnaire(
+    //     agent: IFonctionnaire
+    // ): Observable<HttpResponse<IFonctionnaire>> {
+    //     console.log('Creating fonctionnaire:', agent);
+    //     return this.http.post<IFonctionnaire>(`${AgentUrl}/add`, agent, {
+    //         observe: 'response',
+    //     });
+    // }
+
+    update(Agent: IAgent): Observable<EntityResponseType> {
+        return this.http.put<IAgent>(AgentUrl, Agent, { observe: 'response' });
+    }
+    // // update fonctionnnaire
+    // updateFonctionnaire1(request: IFonctionnaire): Observable<IFonctionnaire> {
+    //     return this.http.put<IFonctionnaire>(`${AgentUrl}/update`, request);
+    // }
+
+    updateFonctionnaire(
         agent: IFonctionnaire
     ): Observable<HttpResponse<IFonctionnaire>> {
         return this.http.post<IFonctionnaire>(`${AgentUrl}/add`, agent, {
             observe: 'response',
         });
     }
-
-    update(Agent: IAgent): Observable<EntityResponseType> {
-        return this.http.put<IAgent>(AgentUrl, Agent, { observe: 'response' });
-    }
-    // update fonctionnnaire
-    updateFonctionnaire(request: IFonctionnaire): Observable<IFonctionnaire> {
-        return this.http.put<IFonctionnaire>(`${AgentUrl}/update`, request);
-    }
-
     updateAcc(request: Agent): Observable<Agent> {
         return this.http.put(AgentUrl, request);
     }
@@ -71,7 +79,7 @@ export class AgentService {
         return this.http.get<IAgent[]>(AgentUrl, { observe: 'response' });
     }
     listAgents(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-        return this.http.get<IAgent[]>(`${AgentUrl}/list`, {
+        return this.http.get<IAgent[]>(`${AgentUrl}/view/liste`, {
             observe: 'response',
         });
     }
