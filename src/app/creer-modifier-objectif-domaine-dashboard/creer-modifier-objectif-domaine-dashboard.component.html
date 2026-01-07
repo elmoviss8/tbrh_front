@@ -1,84 +1,93 @@
-<!-- HEADER DU DIALOG -->
+<!-- ================= HEADER DU DIALOG ================= -->
 <ng-template pTemplate="header">
-  <i class="pi pi-plus mr-2"></i>
-  <span>Ajouter un objectif</span>
+  <div class="flex align-items-center gap-2">
+    <i class="pi pi-plus text-green-500 text-xl"></i>
+    <span class="text-lg font-semibold">Ajouter un objectif</span>
+  </div>
 </ng-template>
 
-<!-- LOADING -->
+<!-- ================= LOADING ================= -->
 <p-progressBar
   *ngIf="isDialogOpInProgress"
   mode="indeterminate"
-  styleClass="mb-3">
+  class="mb-3">
 </p-progressBar>
 
-<!-- MESSAGE (ERREUR / WARNING / SUCCESS) -->
+<!-- ================= MESSAGE ================= -->
 <p-message
   *ngIf="message"
   [severity]="message!.severity!"
-  [text]="message!.summary!">
+  [text]="message!.summary!"
+  class="mb-3">
 </p-message>
 
+<!-- ================= CONTENU ================= -->
+<p-card class="p-shadow-2 border-round">
 
-<!-- FORMULAIRE -->
-<form class="formgrid grid">
+  <form class="p-fluid formgrid grid">
 
-  <!-- Domaine -->
-  <div class="field col-12 md:col-6">
-    <label>Domaine</label>
-    <input
-      type="text"
-      [value]="domaine?.libelle"
-      disabled
-      class="w-full"/>
-  </div>
+    <!-- ===== DOMAINE (lecture seule) ===== -->
+    <div class="field col-12 md:col-6">
+      <label class="font-medium">
+        <i class="pi pi-sitemap mr-1 text-primary"></i>
+        Domaine
+      </label>
+      <input
+        type="text"
+        [value]="domaine?.libelle"
+        disabled
+        class="p-inputtext p-component w-full surface-100 font-semibold"/>
+    </div>
 
-  <!-- Objectif -->
-  <div class="field col-12 md:col-6">
-    <label>Objectif</label>
-    <select
-      [(ngModel)]="selectedObjectifId"
-      name="objectif"
-      required
-      (ngModelChange)="onObjectifChange($event)"
-      class="w-full">
-      <option [ngValue]="null" disabled>
-        -- Sélectionnez un objectif --
-      </option>
-      <option
-        *ngFor="let o of objectifs"
-        [ngValue]="o.id">
-        {{ o.libelle }}
-      </option>
-    </select>
-  </div>
+    <!-- ===== OBJECTIF ===== -->
+    <div class="field col-12 md:col-6">
+      <label class="font-medium">
+        <i class="pi pi-flag mr-1 text-primary"></i>
+        Objectif
+      </label>
 
-  <!-- Indicateur -->
-  <div class="field col-12 md:col-6">
-    <label>Indicateur</label>
-    <select
-      [(ngModel)]="selectedIndicateurId"
-      name="indicateur"
-      required
-      class="w-full">
-      <option [ngValue]="null" disabled>
-        -- Sélectionnez un indicateur --
-      </option>
-      <option
-        *ngFor="let i of indicateurs"
-        [ngValue]="i.id">
-        {{ i.libelle }}
-      </option>
-    </select>
-  </div>
+      <p-dropdown
+        [options]="objectifs"
+        optionLabel="libelle"
+        optionValue="id"
+        [(ngModel)]="selectedObjectifId"
+        name="objectif"
+        placeholder="Sélectionnez un objectif"
+        (onChange)="onObjectifChange($event.value)"
+        class="w-full"
+        appendTo="body">
+      </p-dropdown>
+    </div>
 
-</form>
+    <!-- ===== INDICATEUR ===== -->
+    <div class="field col-12 md:col-6">
+      <label class="font-medium">
+        <i class="pi pi-chart-line mr-1 text-primary"></i>
+        Indicateur
+      </label>
 
-<!-- BOUTONS -->
-<div class="flex justify-content-end mt-4">
+      <p-dropdown
+        [options]="indicateurs"
+        optionLabel="libelle"
+        optionValue="id"
+        [(ngModel)]="selectedIndicateurId"
+        name="indicateur"
+        placeholder="Sélectionnez un indicateur"
+        class="w-full"
+        appendTo="body"
+        [disabled]="!selectedObjectifId">
+      </p-dropdown>
+    </div>
+
+  </form>
+</p-card>
+
+<!-- ================= ACTIONS ================= -->
+<div class="flex justify-content-end mt-4 gap-2">
   <button
     pButton
     type="button"
-    class="p-button-secondary mr-2"
+    class="p-button-secondary"
     icon="pi pi-times"
     label="Annuler"
     (click)="cancel()">
