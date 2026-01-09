@@ -88,7 +88,7 @@
                     type="text"
                     id="nom"
                     name="nom"
-                    [(ngModel)]="agent.nom"
+                    [(ngModel)]="fonctionnaire.nom"
                     disabled
                     class="text-base text-color surface-overlay border-none font-weight-bold w-full"
                   />
@@ -100,7 +100,7 @@
                     type="text"
                     id="prenom"
                     name="prenom"
-                    [(ngModel)]="agent.prenom"
+                    [(ngModel)]="fonctionnaire.prenoms"
                     readonly
                     class="text-base text-color surface-overlay border-none font-weight-bold w-full"
                   />
@@ -112,7 +112,7 @@
                     type="text"
                     id="sexe"
                     name="sexe"
-                    [(ngModel)]="agent.sexe"
+                    [(ngModel)]="fonctionnaire.sexe"
                     readonly
                     class="text-base text-color surface-overlay border-none font-weight-bold w-full"
                   />
@@ -124,15 +124,15 @@
                 <!-- Structure -->
                 <div class="col-12 md:col-6 mt-2">
                   <label for="structure">Structure :</label>
-                  <div *ngIf="agent.structure">
-                    <span class="text-success">{{ agent.structure.libelle }}</span>
+                  <div *ngIf="fonctionnaire.structure">
+                    <span class="text-success">{{ fonctionnaire.structure.libelle }}</span>
                   </div>
                   <p-dropdown
-                    *ngIf="!agent.structure"
+                    *ngIf="!fonctionnaire.structure"
                     id="structure"
                     [options]="structures"
                     optionLabel="libelle"
-                    [(ngModel)]="agent.structure"
+                    [(ngModel)]="fonctionnaire.structure"
                     name="structure"
                     placeholder="Sélectionner une structure"
                     [filter]="true"
@@ -149,7 +149,7 @@
                     id="emploi"
                     [options]="emplois"
                     optionLabel="libelle"
-                    [(ngModel)]="agent.emploi"
+                    [(ngModel)]="fonctionnaire.emploi"
                     name="emploi"
                     placeholder="Sélectionner un emploi"
                     [filter]="true"
@@ -166,7 +166,7 @@
                     id="fonction"
                     [options]="fonctions"
                     optionLabel="libelle"
-                    [(ngModel)]="agent.fonction"
+                    [(ngModel)]="fonctionnaire.fonction"
                     name="fonction"
                     placeholder="Sélectionner une fonction"
                     [filter]="true"
@@ -185,7 +185,7 @@
                     id="telephone"
                     name="telephone"
                     #telephone="ngModel"
-                    [(ngModel)]="agent.telephone"
+                    [(ngModel)]="fonctionnaire.telephone"
                     type="tel"
                     [required]="true"
                     mask="(+226) 99999999"
@@ -201,7 +201,7 @@
                     type="email"
                     name="emailAddress"
                     #emailAddress="ngModel"
-                    [(ngModel)]="agent.email"
+                    [(ngModel)]="fonctionnaire.mail"
                     pInputText
                     required
                     style="margin-right: 0.5rem; color: #f39c12"
@@ -218,7 +218,7 @@
                     id="password"
                     name="password"
                     #password="ngModel"
-                    [(ngModel)]="agent.password"
+                    [(ngModel)]="fonctionnaire.password"
                     [toggleMask]="true"
                     [feedback]="false"
                     [minlength]="8"
@@ -251,7 +251,7 @@
                 </div>
                 <div
                   class="p-error"
-                  *ngIf="(confirmation.dirty || confirmation.touched) && agent.password !== pwdConfirmation"
+                  *ngIf="(confirmation.dirty || confirmation.touched) && fonctionnaire.password !== pwdConfirmation"
                 >
                   <span>Les mots de passe ne sont pas les mêmes</span>
                 </div>
@@ -268,7 +268,7 @@
                   id="bt"
                   type="submit"
                   class="btn-create"
-                  [disabled]="f.form.invalid || agent.password !== pwdConfirmation || !agent.telephone"
+                  [disabled]="f.form.invalid || fonctionnaire.password !== pwdConfirmation || !fonctionnaire.telephone"
                 >
                   <i class="fas fa-user-plus" style="margin-right: 0.5rem"></i>
                   Création

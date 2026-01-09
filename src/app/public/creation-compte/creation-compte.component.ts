@@ -20,6 +20,7 @@ import { IEmploi } from 'src/app/shared/model/emploi';
 import { IFonction } from 'src/app/shared/model/fonction';
 import { EmploiService } from 'src/app/shared/service/emploi.service';
 import { FonctionService } from 'src/app/shared/service/fonction.service';
+import { FonctionnaireService } from 'src/app/shared/service/fonctionnaire.service';
 
 @Component({
     selector: 'app-creation-compte',
@@ -64,6 +65,7 @@ export class CreationCompteComponent {
         private ministereInstitutionService: MinistereService,
         private profilService: ProfilAgentService,
         private agentService: AgentService,
+        private fonctionnaireService: FonctionnaireService,
         private dialogRef: DynamicDialogRef,
         private userService: UserService,
         private structureService: StructureService,

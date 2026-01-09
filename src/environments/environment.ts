@@ -3,7 +3,7 @@
 // The list of file replacements can be found in `angular.json`.
 const commonAppURI: string = 'http://localhost:8080';
 
-const commonAuth: string = 'http://localhost:8080/api/auth';
+const commonAuth: string = 'http://localhost:8080/api';
 
 export const domaineUrl = 'http://localhost:4200';
 // export const domaineUrl="http://localhost:4200";
@@ -18,6 +18,7 @@ export const environment = {
     recordsPerPage: 100,
 
     userUrl: commonAuth + 'utilisateurs',
+   // userUrl: commonAuth + 'utilisateurs',
     profilUrl: commonAuth + 'profiles',
     privilegeUrl: `${baseUrl}/privileges`,
     accountResource: commonAuth + 'utilisateurs/validate',
@@ -28,10 +29,10 @@ export const environment = {
     userAccountResource: `${baseUrl}/user-account`,//user-account à modifier
     agentRessource:commonAuth + 'agents',
     profilAgentResource: `${baseUrl}/type-agents`,
-    authResource: `${baseUrl}/auth`,
+    authResource: `${commonAuth}/auth`,
     resetInitResource: `${baseUrl}/auth/users/reset-password/request`,
     resetFinishResource: `${baseUrl}/auth/users/reset-password/confirm`,
-    activateAccountResource: `${baseUrl}/activate-account`,
+    activateAccountResource: `${commonAuth}/activate-account`,
     changePassword: `${baseUrl}/account/change-password`,
     fonctionnaireResource: `${baseUrl}/agents`,
     critereResource: `${baseUrl}/criteres`,
@@ -80,7 +81,7 @@ export const environment = {
     parametreResource: `${baseUrl}/fp-parameters`,
 
     AgentResource: `${baseUrl}/agents`,
-    AgentResources: `${baseUrl}/agents/matricule`,
+    AgentResources: `${baseUrl}/agents`,
     rejeterAgentResource: `${baseUrl}/agents/rejeter`,
 
     connectedUserUrl: `${commonAuth}/connected-user`,

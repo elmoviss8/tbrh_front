@@ -17,6 +17,8 @@ type ValidationCompteResponseType = HttpResponse<IValidationCompte>;
 
 const resourceUrl = environment.userUrl;
 const utilisateurUrl = environment.utilisateurUrl;
+const AgentResource = environment.AgentResource;
+
 
 @Injectable({
     providedIn: 'root',
@@ -90,7 +92,7 @@ export class UserService {
         request: IChangePasswordDTO
     ): Observable<PasswordResponseType> {
         return this.http.post<IChangePasswordDTO>(
-            resourceUrl + '/reset-connect-password',
+            resourceUrl + '/{userId}/password',
             request,
             { observe: 'response' }
         );
@@ -118,6 +120,6 @@ export class UserService {
     }
 
     getUserByMatricule1(matricule: string): Observable<IUser> {
-        return this.http.get<IUser>(`${utilisateurUrl}/user/${matricule}`);
+        return this.http.get<IUser>(`${AgentResource}/view/by-matricule/${matricule}`);
     }
 }

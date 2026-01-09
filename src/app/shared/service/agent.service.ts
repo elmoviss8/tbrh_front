@@ -170,7 +170,7 @@ export class AgentService {
 
     getAgentByMatricule(matricule: string): Observable<IAgent> {
         return this.http
-            .get<IAgent>(`${AgentUrls}/${matricule}`, { observe: 'response' })
+            .get<IAgent>(`${AgentUrls}/view/by-matricule/${matricule}`, { observe: 'response' })
             .pipe(
                 map((response) => {
                     if (response.body) {
