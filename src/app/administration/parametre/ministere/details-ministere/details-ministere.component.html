@@ -1,36 +1,151 @@
-<!-- formulaire d'affichage du détail -->
+<!-- Formulaire d'affichage du détail -->
 <ng-template pTemplate="header">
-    <span class="p-mr-auto"> <b>DETAILS CATEGORIE</b></span>
-  </ng-template>
-  <!-- <p-divider></p-divider> -->
-  <hr>
-  <div class="row">
-
-    <div class="col-md-12 details-item">
-      <span class="va-m"><span class="font-bold">Libelle:</span> {{ministere.libelle}}</span>
-    </div>
-    <div class="col-md-12 details-item">
-        <span class="va-m"><span class="font-bold">Code:</span> {{ministere.code}}</span>
-      </div>
-      <div class="col-md-12 details-item">
-        <span class="va-m"><span class="font-bold">Sigle:</span> {{ministere.sigle}}</span>
-      </div>
-
-         <div class="col-md-12 details-item">
-        <span class="va-m"><span class="font-bold">Orgainisation:</span> {{ministere.organisation}}</span>
-      </div>
-
-         <div class="col-md-12 details-item">
-        <span class="va-m"><span class="font-bold">Mission:</span> {{ministere.mission}}</span>
-      </div>
-
-         <div class="col-md-12 details-item">
-        <span class="va-m"><span class="font-bold">effectif:</span> {{ministere.effectif}}</span>
-      </div>
-
+  <div class="d-flex justify-content-between align-items-center w-100">
+    <span><b>DÉTAILS DU MINISTÈRE</b></span>
+    <!--button pButton icon="pi pi-print" 
+            class="p-button-rounded p-button-outlined p-button-sm"
+            (click)="printDetails()"
+            tooltip="Imprimer"></button-->
   </div>
-  <!-- <p-divider></p-divider> -->
-  <div class="p-ml-auto text-right">
-    <button description="reset" icon="pi pi-times" label="Fermer" (click)="clear()" class="p-button-filter mr-2"
-      pButton></button>
+</ng-template>
+
+<hr>
+
+<!-- SECTION 1 : INFORMATIONS GÉNÉRALES -->
+<div class="row mb-4">
+  <div class="col-md-4 details-item">
+    <span class="font-bold">Libellé :</span>
+    <div class="mt-1">{{ministere.libelle}}</div>
   </div>
+  <div class="col-md-4 details-item">
+    <span class="font-bold">Code :</span>
+    <div class="mt-1">{{ministere.code || 'Non défini'}}</div>
+  </div>
+  <div class="col-md-4 details-item">
+    <span class="font-bold">Sigle :</span>
+    <div class="mt-1">{{ministere.sigle || 'Non défini'}}</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- SECTION 2 : STRUCTURES AFFILIÉES -->
+<div class="mb-4">
+  <h5 class="mb-3">
+    <i class="pi pi-sitemap mr-2"></i>
+    STRUCTURES AFFILIÉES
+    <span class="badge badge-info ml-2">{{totalStructures}}</span>
+  </h5>
+
+  <!-- Tableau des structures -->
+  <div *ngIf="structures.length > 0">
+    <p-table [value]="structures" 
+             [paginator]="totalStructures > rowsPerPage" 
+             [rows]="rowsPerPage"
+             [rowsPerPageOptions]="[5, 10, 20]"
+             [totalRecords]="totalStructures"
+             [lazy]="false"
+             (onPage)="onPageChange($event)"
+             styleClass="p-datatable-sm p-datatable-striped p-datatable-gridlines"
+             responsiveLayout="scroll">
+      
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 25%">Libellé</th>
+          <th style="width: 15%">Code/Sigle</th>
+          <th style="width: 15%">Niveau</th>
+          <th style="width: 20%">Responsable</th>
+          <th style="width: 25%">Hiérarchie</th>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="body" let-structure>
+        <tr>
+          <td>
+            <strong>{{structure.libelle}}</strong>
+          </td>
+          <td>
+            <div *ngIf="structure.code" class="text-sm">
+              <span class="font-bold">Code:</span> {{structure.code}}
+            </div>
+            <div *ngIf="structure.sigle" class="text-sm">
+              <span class="font-bold">Sigle:</span> {{structure.sigle}}
+            </div>
+            <div *ngIf="!structure.code && !structure.sigle" class="text-muted text-sm">
+              Non défini
+            </div>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getLevelBadgeClass(structure)">
+              {{getStructureLevel(structure)}}
+            </span>
+          </td>
+          <td>
+            <div>{{getResponsableComplet(structure)}}</div>
+            <div *ngIf="structure.matriculeResponsable" class="small text-muted">
+              <span class="font-bold">Matricule:</span> {{structure.matriculeResponsable}}
+            </div>
+          </td>
+          <td>
+            <div class="small text-muted" *ngIf="getParentHierarchy(structure)">
+              {{getParentHierarchy(structure)}}
+            </div>
+            <div class="small text-muted" *ngIf="!getParentHierarchy(structure)">
+              Structure racine
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="text-center p-4">
+            <i class="pi pi-building text-muted" style="font-size: 2rem"></i>
+            <p class="text-muted mt-2">Aucune structure affiliée</p>
+          </td>
+        </tr>
+      </ng-template>
+      
+    </p-table>
+  </div>
+
+  <!-- Message si aucune structure -->
+  <div *ngIf="structures.length === 0" class="text-center p-4">
+    <i class="pi pi-building text-muted" style="font-size: 2rem"></i>
+    <p class="text-muted mt-2">Aucune structure affiliée à ce ministère</p>
+  </div>
+</div>
+
+<hr>
+
+<!-- SECTION 3 : ARBRE HIÉRARCHIQUE -->
+<div class="mb-4" *ngIf="treeData.length > 0">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="mb-0">
+      <i class="pi pi-diagram-3 mr-2"></i>
+      VUE HIÉRARCHIQUE
+    </h6>
+    <!--button pButton icon="pi pi-search" 
+            class="p-button-rounded p-button-outlined p-button-sm"
+            (click)="expandAll()"
+            tooltip="Rechercher dans l'arbre"></button-->
+  </div>
+  
+  <!--div class="p-3 bg-light rounded border">
+    <p-tree [value]="treeData" 
+            class="w-100" 
+            [filter]="true" 
+            filterPlaceholder="Rechercher une structure..."
+            [filterMode]="'strict'">
+    </p-tree>
+  </div-->
+</div>
+
+<!-- BOUTONS D'ACTION -->
+<div class="p-ml-auto text-right mt-4">
+  <button pButton icon="pi pi-times" 
+          label="Fermer" 
+          (click)="clear()" 
+          class="p-button-secondary p-button-sm">
+  </button>
+</div>

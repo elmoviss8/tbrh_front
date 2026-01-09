@@ -2,7 +2,7 @@
 
 // The list of file replacements can be found in `angular.json`.
 const commonAppURI: string = 'http://localhost:8080';
-
+const commonAutht: string = 'http://localhost:8080/api/auth/';
 const commonAuth: string = 'http://localhost:8080/api';
 
 export const domaineUrl = 'http://localhost:4200';

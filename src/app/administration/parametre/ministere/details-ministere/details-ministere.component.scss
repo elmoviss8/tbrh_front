@@ -1,0 +1,27 @@
+/* Style pour les cartes de structures */
+.structure-card {
+    border-left: 4px solid #007ad9;
+    transition: transform 0.2s;
+    height: 100%;
+}
+
+.structure-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Style pour les sections */
+.details-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.details-item:last-child {
+    border-bottom: none;
+}
+
+/* Badges */
+.badge {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+}

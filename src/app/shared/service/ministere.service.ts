@@ -7,6 +7,7 @@ import { LazyLoadEvent } from 'primeng/api';
 import { createRequestOption } from '../util/request-util';
 import { GetAllMinistereInstitutionResponse } from '../model/get-all-ministere-institution-response';
 import { MinistereInstitution } from '../model/ministere-institution';
+import { IStructure } from '../model/structure';
 
 type EntityResponseType = HttpResponse<IMinistere>;
 type EntityArrayResponseType = HttpResponse<IMinistere[]>;
@@ -41,7 +42,7 @@ export class MinistereService {
     /** Récupérer tous les ministères paginés (si nécessaire) */
     query(req?: any): Observable<EntityArrayResponseType> {
         const options = createRequestOption(req);
-        return this.http.get<IMinistere[]>(`${ministereUrl}/list-page`, {
+        return this.http.get<IMinistere[]>(`${ministereUrl}/view/liste-page`, {
             params: options,
             observe: 'response',
         });
@@ -53,6 +54,10 @@ export class MinistereService {
             observe: 'response',
         });
     }
+    // LISTER LES STRUCTURES D'UN MINISTERE
+    getStructuresByMinistere(ministereId: number): Observable<IStructure[]> {
+    return this.http.get<IStructure[]>(`${ministereUrl}/${ministereId}/structures/view/liste-page`);
+    }                       
 
     /** Récupérer tous les ministères sans pagination */
     getAll(): Observable<GetAllMinistereInstitutionResponse> {
