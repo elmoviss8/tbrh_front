@@ -1,338 +1,239 @@
 <p-confirmDialog></p-confirmDialog>
 
+<!-- ================= HEADER ================= -->
 <ng-template pTemplate="header" class="bg-primary p-3 text-white">
     <i class="{{ isEditing() ? 'pi pi-pencil' : 'pi pi-plus' }} mr-2"></i>
     <h3 class="inline">
-        {{ fonctionnaire.id ? "Modifier un agent" : "Ajouter un agent" }}
+        {{ fonctionnaire.id ? 'Modifier le fonctionnaire' : 'Créer un nouveau fonctionnaire' }}
     </h3>
 </ng-template>
 
-<p-progressBar
-    *ngIf="isDialogOpInProgress"
-    mode="indeterminate"
-    color="#1e88e0"
-></p-progressBar>
+<p-progressBar *ngIf="isDialogOpInProgress" mode="indeterminate"></p-progressBar>
 
-<p-message
-    *ngIf="message"
-    [severity]="message.severity"
-    [text]="message.summary"
-></p-message>
+<p-message *ngIf="message" [severity]="message.severity" [text]="message.summary"></p-message>
 
-<form
-    #dtf="ngForm"
-    (ngSubmit)="saveEntity()"
-    class="grid grid-cols-2 gap-4 p-4"
->
-    <!-- Matricule -->
-    <div class="col-span-2 md:col-span-1">
-        <label for="matricule"
-            >Matricule <span class="text-red-500">*</span></label
-        >
-        <input
-            id="matricule"
-            name="matricule"
-            [(ngModel)]="fonctionnaire.matricule"
-            [required]="true"
-            pInputText
-            class="w-full"
-        />
-        <small
-            class="text-red-500"
-            *ngIf="dtf.submitted && !fonctionnaire.matricule"
-            >Matricule requis</small
-        >
-    </div>
+<form #dtf="ngForm" (ngSubmit)="saveEntity()" class="p-fluid p-4">
 
-    <!-- Nom -->
-    <div>
-        <label for="nom">Nom <span class="text-red-500">*</span></label>
-        <input
-            id="nom"
-            name="nom"
-            [(ngModel)]="fonctionnaire.nom"
-            required
-            pInputText
-            class="w-full"
-        />
-        <small class="text-red-500" *ngIf="dtf.submitted && !fonctionnaire.nom"
-            >Nom requis</small
-        >
-    </div>
+    <!-- ================= IDENTITÉ ================= -->
+    <p-fieldset legend="Identité">
+        <div class="grid grid-cols-2 gap-4">
 
-    <!-- Prénom -->
-    <div>
-        <label for="prenoms">Prénom <span class="text-red-500">*</span></label>
-        <input
-            id="prenoms"
-            name="prenoms"
-            [(ngModel)]="fonctionnaire.prenoms"
-            required
-            pInputText
-            class="w-full"
-        />
-        <small
-            class="text-red-500"
-            *ngIf="dtf.submitted && !fonctionnaire.prenoms"
-            >Prénom requis</small
-        >
-    </div>
+            <div>
+                <label>Nom <span class="text-red-500">*</span></label>
+                <input pInputText name="nom" [(ngModel)]="fonctionnaire.nom" required />
+            </div>
 
-    <!-- Nom JF -->
-    <div>
-        <label for="nomJeuneFille">Nom de jeune fille</label>
-        <input
-            id="nomJeuneFille"
-            name="nomJeuneFille"
-            [(ngModel)]="fonctionnaire.nomJeuneFille"
-            pInputText
-            class="w-full"
-        />
-    </div>
+            <div>
+                <label>Prénoms <span class="text-red-500">*</span></label>
+                <input pInputText name="prenoms" [(ngModel)]="fonctionnaire.prenoms" required />
+            </div>
 
-    <!-- Fonction -->
-    <div class="col-4 md:col-4">
-        <label for="profil">Fonction :</label>
-        <div>
-            <p-dropdown
-                [options]="fonctions"
-                optionLabel="libelle"
-                optionValue="id"
-                [(ngModel)]="fonctionnaire.fonction"
-                name="fonctionId"
-                placeholder="Sélectionner la fonction"
-                [filter]="true"
-                [showClear]="true"
-            >
-            </p-dropdown>
+            <div>
+                <label>Sexe</label>
+                <p-dropdown
+                    [options]="listeSexes"
+                    optionLabel="lib"
+                    optionValue="code"
+                    name="sexe"
+                    [(ngModel)]="fonctionnaire.sexe">
+                </p-dropdown>
+            </div>
+
+            <div>
+                <label>Nom de jeune fille</label>
+                <input pInputText name="nomJeuneFille" [(ngModel)]="fonctionnaire.nomJeuneFille" />
+            </div>
+
+            <div>
+                <label>Date de naissance</label>
+                <input type="date" name="dateNaissance" [(ngModel)]="fonctionnaire.dateNaissance" />
+            </div>
+
+            <div>
+                <label>Lieu de naissance</label>
+                <input pInputText name="lieuNaissance" [(ngModel)]="fonctionnaire.lieuNaissance" />
+            </div>
 
         </div>
-    </div>
-    <!-- Emploi -->
-    <div class="col-4 md:col-4">
-        <label for="profil">Emploi :</label>
-        <div>
-            <p-dropdown
-                [options]="emplois"
-                optionLabel="libelle"
-                optionValue="id"
-                [(ngModel)]="fonctionnaire.emploi"
-                name="emploiId"
-                placeholder="Sélectionner l’emploi"
-                [filter]="true"
-                [showClear]="true"
-            >
-            </p-dropdown>
+    </p-fieldset>
+
+    <!-- ================= CONTACT ================= -->
+    <p-fieldset legend="Coordonnées">
+        <div class="grid grid-cols-2 gap-4">
+
+             <div>
+                <label for="telephone"
+                    >Téléphone <span class="text-red-500">*</span></label
+                >
+                <p-inputMask
+                    id="telephone"
+                    name="telephone"
+                    [(ngModel)]="fonctionnaire.telephone"
+                    mask="(+226) 99999999"
+                    [required]="true"
+                    class="w-full"
+                ></p-inputMask>
+                <small
+                    class="text-red-500"
+                    *ngIf="dtf.submitted && !fonctionnaire.telephone"
+                    >Téléphone requis</small
+                >
+            </div>
+
+            <div>
+                <label>Email <span class="text-red-500">*</span></label>
+                <input pInputText type="email" name="mail" [(ngModel)]="fonctionnaire.mail" required />
+            </div>
 
         </div>
-    </div>
-    <div class="col-4 md:col-4">
-        <label for="ministere">Ministere rattaché:</label>
-        <div>
-            <p-dropdown
-                [options]="ministeres"
-                optionLabel="libelle"
-                optionValue="id"
-                [(ngModel)]="fonctionnaire.ministereInstitution"
-                name="ministereId"
-                placeholder="Sélectionner le ministère"
-                [filter]="true"
-                [showClear]="true"
-            >
-            </p-dropdown>
+    </p-fieldset>
+
+    <!-- ================= DOSSIER ADMINISTRATIF ================= -->
+    <p-fieldset legend="Dossier administratif">
+        <div class="grid grid-cols-2 gap-4">
+
+            <div>
+                <label>Matricule <span class="text-red-500">*</span></label>
+                <input pInputText name="matricule" [(ngModel)]="fonctionnaire.matricule" required />
+            </div>
+
+            <div>
+                <label>Date de recrutement</label>
+                <input type="date" name="dateRecrutement" [(ngModel)]="fonctionnaire.dateRecrutement" />
+            </div>
+
+            <div>
+                <label>Date d’intégration</label>
+                <input type="date" name="dateIntegration" [(ngModel)]="fonctionnaire.dateIntegration" />
+            </div>
+
+            <div>
+                <label>IUP(WURI)</label>
+                <input pInputText name="iup" [(ngModel)]="fonctionnaire.iup" />
+            </div>
+
+            <div>
+                <label>NIP(17Chiffres)</label>
+                <input pInputText name="nip" [(ngModel)]="fonctionnaire.nip" />
+            </div>
+
+            <div>
+                <label>Numéro CNIB</label>
+                <input pInputText name="numeroCNIB" [(ngModel)]="fonctionnaire.numeroCNIB" />
+            </div>
 
         </div>
-    </div>
+    </p-fieldset>
 
-    <div class="col-4 md:col-4">
-        <label for="ministere">Structure rattachée :</label>
-        <div>
-            <p-dropdown
-                [options]="structures"
-                optionLabel="libelle"
-                optionValue="id"
-                [(ngModel)]="fonctionnaire.structure"
-                name="structureId"
-                placeholder="Sélectionner la structure"
-                [filter]="true"
-                [showClear]="true"
-            >
-            </p-dropdown>
+    <!-- ================= EMPLOI ================= -->
+    <p-fieldset legend="Emploi actuel">
+        <div class="grid grid-cols-2 gap-4">
 
-        </div>
-    </div>
-    <!--div class="col-4 md:col-4">
-        <label for="ministere">Supérieur hiérachique :</label>
-        <div>
-            <p-dropdown
-                [options]="agents"
-                optionLabel="nom"
-                optionValue="id"
-                [(ngModel)]="fonctionnaire.superieurHierarchiqueId"
-                name="superieurHierarchiqueId"
-                placeholder="Sélectionner le supérieur"
-            >
-            </p-dropdown>
+            <div>
+                <label>Emploi</label>
+                <p-dropdown
+                    [options]="emplois"
+                    optionLabel="libelle"
+                    optionValue="id"
+                    name="emploiId"
+                    [(ngModel)]="formData.emploi.emploi.emploiId">
+                </p-dropdown>
+            </div>
+
+            <div>
+                <label>Date de prise d’emploi <span class="text-red-500">*</span></label>
+                <input
+                    type="date"
+                    name="dateOccupationEmploi"
+                    [(ngModel)]="formData.emploi.dateOccupation"
+                    required />
+            </div>
 
         </div>
-    </div-->
+    </p-fieldset>
 
-    <!-- Email -->
-    <div>
-        <label for="email">Email <span class="text-red-500">*</span></label>
-        <input
-            id="email"
-            name="email"
-            [(ngModel)]="fonctionnaire.mail"
-            required
-            email
-            pInputText
-            class="w-full"
-        />
-        <small
-            class="text-red-500"
-            *ngIf="dtf.submitted && !fonctionnaire.mail"
-            >Email requis</small
-        >
-    </div>
+    <!-- ================= FONCTION ================= -->
+    <p-fieldset legend="Fonction actuelle">
+        <div class="grid grid-cols-2 gap-4">
 
-    <!-- Sexe -->
-    <div>
-        <label for="sexe">Sexe</label>
-        <p-dropdown
-            [options]="listeSexes"
-            [(ngModel)]="fonctionnaire.sexe"
-            name="sexe"
-            optionLabel="lib"
-            optionValue="code"
-            placeholder="Sélectionner le sexe"
-            class="w-full"
-        >
-        </p-dropdown>
-    </div>
+            <div>
+                <label>Fonction</label>
+                <p-dropdown
+                    [options]="fonctions"
+                    optionLabel="libelle"
+                    optionValue="id"
+                    name="fonctionId"
+                    [(ngModel)]="formData.fonction.fonction.fonctionId">
+                </p-dropdown>
+            </div>
 
-    <!-- Date de naissance -->
-    <div>
-        <label for="dateNaissance">Date de naissance</label>
-        <input
-            type="date"
-            id="dateNaissance"
-            name="dateNaissance"
-            [(ngModel)]="fonctionnaire.dateNaissance"
-            dateFormat="dd/mm/yy"
-            class="w-full form-control"
-        />
-    </div>
+            <div>
+                <label>Date de prise de fonction <span class="text-red-500">*</span></label>
+                <input
+                    type="date"
+                    name="dateOccupationFonction"
+                    [(ngModel)]="formData.fonction.dateOccupation"
+                    required />
+            </div>
 
-    <!-- Téléphone -->
-    <div>
-        <label for="telephone"
-            >Téléphone <span class="text-red-500">*</span></label
-        >
-        <p-inputMask
-            id="telephone"
-            name="telephone"
-            [(ngModel)]="fonctionnaire.telephone"
-            mask="(+226) 99999999"
-            [required]="true"
-            class="w-full"
-        ></p-inputMask>
-        <small
-            class="text-red-500"
-            *ngIf="dtf.submitted && !fonctionnaire.telephone"
-            >Téléphone requis</small
-        >
-    </div>
+        </div>
+    </p-fieldset>
 
-    <!-- Lieu de naissance -->
-    <div>
-        <label for="lieuNaissance">Lieu de naissance</label>
-        <input
-            id="lieuNaissance"
-            name="lieuNaissance"
-            [(ngModel)]="fonctionnaire.lieuNaissance"
-            pInputText
-            class="w-full"
-        />
-    </div>
+    <!-- ================= AFFECTATION ================= -->
+    <p-fieldset legend="Affectation actuelle">
+        <div class="grid grid-cols-2 gap-4">
 
-    <!-- Date de recrutement -->
-    <div>
-        <label for="dateRecrutement">Date de recrutement</label>
-        <input
-            type="date"
-            id="dateRecrutement"
-            name="dateRecrutement"
-            [(ngModel)]="fonctionnaire.dateRecrutement"
-            dateFormat="dd/mm/yy"
-            class="w-full form-control"
-        />
-    </div>
-    <!-- Date de d'integration -->
-    <div>
-        <label for="dateIntegration">Date de d'integration</label>
-        <input
-            type="date"
-            id="dateIntegration"
-            name="dateIntegration"
-            [(ngModel)]="fonctionnaire.dateIntegration"
-            dateFormat="dd/mm/yy"
-            class="w-full form-control"
-        />
-    </div>
+            <div>
+                <label>Ministère</label>
+                <p-dropdown
+                    [options]="ministeres"
+                    optionLabel="libelle"
+                    optionValue="id"
+                    name="ministereId"
+                    [(ngModel)]="fonctionnaire.ministereInstitution">
+                </p-dropdown>
+            </div>
 
-    <!-- CNIB -->
-    <div>
-        <label for="numeroCNIB">Numéro CNIB</label>
-        <input
-            id="numeroCNIB"
-            name="numeroCNIB"
-            [(ngModel)]="fonctionnaire.numeroCNIB"
-            pInputText
-            class="w-full"
-        />
-    </div>
+            <div>
+                <label>Structure</label>
+                <p-dropdown
+                    [options]="structures"
+                    optionLabel="libelle"
+                    optionValue="id"
+                    name="structureId"
+                    [(ngModel)]="formData.affectation.structure.structureId">
+                </p-dropdown>
+            </div>
 
-    <!-- NIP -->
-    <div>
-        <label for="nip">NIP</label>
-        <input
-            id="nip"
-            name="nip"
-            [(ngModel)]="fonctionnaire.nip"
-            pInputText
-            class="w-full"
-        />
-    </div>
+            <div>
+                <label>Date d’affectation <span class="text-red-500">*</span></label>
+                <input
+                    type="date"
+                    name="dateOccupationStructure"
+                    [(ngModel)]="formData.affectation.dateOccupation"
+                    required />
+            </div>
 
-    <!-- Position -->
-    <!-- <div>
-        <label for="position">Position</label>
-        <input
-            id="position"
-            type="number"
-            name="position"
-            [(ngModel)]="fonctionnaire.position"
-            pInputText
-            class="w-full"
-        />
-    </div> -->
+        </div>
+    </p-fieldset>
 
-    <!-- Boutons -->
-    <div class="col-span-2 flex justify-end gap-3 mt-4">
+    <!-- ================= ACTIONS ================= -->
+    <div class="flex justify-end gap-3 mt-4">
         <button
+            pButton
             type="button"
             label="Annuler"
             class="p-button-outlined p-button-secondary"
-            pButton
-            (click)="clear()"
-        ></button>
+            (click)="clear()">
+        </button>
+
         <button
+            pButton
             type="submit"
-            [disabled]="!dtf.form.valid"
             label="{{ isEditing() ? 'Enregistrer' : 'Ajouter' }}"
             class="p-button-primary"
-            pButton
-        ></button>
+            [disabled]="!dtf.form.valid">
+        </button>
     </div>
+
 </form>

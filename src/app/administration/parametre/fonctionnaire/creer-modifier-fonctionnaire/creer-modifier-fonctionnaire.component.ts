@@ -52,22 +52,41 @@ export class CreerModifierFonctionnaireComponent {
         private dynamicDialog: DynamicDialogConfig
     ) {}
 
+    // ngOnInit(): void {
+    //     this.loadFonction();
+    //     this.loadEmploi();
+    //     this.loadMinistere();
+    //     this.loadStructure();
+    //     this.loadFonctionnaires();
+    //     if (this.dynamicDialog.data) {
+    //         this.fonctionnaire = cloneDeep(this.dynamicDialog.data);
+    //     }
+    //     console.log('Fonctionnaire à modifier :', this.fonctionnaire);
+    //     console.log('les fonctions :', this.fonctions);
+    //     console.log('les emplois :', this.emplois);
+    //     console.log('les ministères :', this.ministeres);
+    //     console.log('les structures :', this.structures);
+    //     console.log('les agents :', this.fonctionnaires);
+    // }
+    
     ngOnInit(): void {
-        this.loadFonction();
-        this.loadEmploi();
-        this.loadMinistere();
-        this.loadStructure();
-        this.loadFonctionnaires();
-        if (this.dynamicDialog.data) {
-            this.fonctionnaire = cloneDeep(this.dynamicDialog.data);
-        }
-        // console.log('Fonctionnaire à modifier :', this.fonctionnaire);
-        // console.log('les fonctions :', this.fonctions);
-        // console.log('les emplois :', this.emplois);
-        // console.log('les ministères :', this.ministeres);
-        // console.log('les structures :', this.structures);
-        // console.log('les agents :', this.fonctionnaires);
+    this.loadFonction();
+    this.loadEmploi();
+    this.loadMinistere();
+    this.loadStructure();
+    this.loadFonctionnaires();
+
+    if (this.dynamicDialog.data) {
+        this.fonctionnaire = cloneDeep(this.dynamicDialog.data);
+
+        this.formData.agent = this.fonctionnaire;
+
+        this.formData.emploi.emploi.emploiId = this.fonctionnaire.emploi?.id ?? null;
+        this.formData.fonction.fonction.fonctionId = this.fonctionnaire.fonction?.id ?? null;
+        this.formData.affectation.structure.structureId = this.fonctionnaire.affectation?.structure?.id ?? null;
     }
+}
+
 
     loadEmploi(event?: LazyLoadEvent) {
         this.emploiService.findAll().subscribe(
@@ -131,8 +150,30 @@ export class CreerModifierFonctionnaireComponent {
         );
     }
 
+
+    formData = {
+       agent: new Fonctionnaire(),
+
+        emploi: {
+            emploi: { emploiId: null as number | null },
+            dateOccupation: null as Date | null
+        },
+
+        fonction: {
+            fonction: { fonctionId: null as number | null },
+            dateOccupation: null as Date | null
+        },
+
+        affectation: {
+            structure: { structureId: null as number | null },
+            dateOccupation: null as Date | null
+        }
+    };
+
+
+
     isEditing() {
-        return !!this.fonctionnaire.id;
+        return !!this.formData.agent?.id;
     }
 
     clear(): void {
@@ -150,51 +191,125 @@ export class CreerModifierFonctionnaireComponent {
 
 
     saveEntity(): void {
-        this.isDialogOpInProgress = true;
-        if (this.isEditing()) {
-            this.fonctionnaireService
-                .update(this.fonctionnaire)
-                .subscribe({
-                    next: (response) => {
-                        this.dialogRef.close(response);
-                        this.dialogRef.destroy();
-                        this.showMessage({
-                            severity: 'success',
-                            summary: 'Agent modifié avec succès',
-                        });
-                    },
-                    error: (error: HttpErrorResponse) => {
-                        this.isDialogOpInProgress = false;
-                        this.showMessage({
-                            severity: 'error',
-                            summary:
-                                error.error.message ||
-                                'Erreur lors de la modification',
-                        });
-                    },
-                });
-        } else {
-            this.fonctionnaireService
-                .create(this.fonctionnaire)
-                .subscribe({
-                    next: (response) => {
-                        this.dialogRef.close(response);
-                        this.dialogRef.destroy();
-                        this.showMessage({
-                            severity: 'success',
-                            summary: 'Agent créé avec succès',
-                        });
-                    },
-                    error: (error: HttpErrorResponse) => {
-                        this.isDialogOpInProgress = false;
-                        this.showMessage({
-                            severity: 'error',
-                            summary:
-                                error.error.message ||
-                                'Erreur lors de la création',
-                        });
-                    },
-                });
+  this.isDialogOpInProgress = true;
+
+  // 🧠 Construction du payload FINAL
+  const payload: any = {
+    ...this.fonctionnaire,
+
+    emploi: this.formData.emploi.emploi.emploiId
+      ? {
+          dateOccupation: this.formData.emploi.dateOccupation,
+          emploi: {
+            id: this.formData.emploi.emploi.emploiId
+          }
         }
+      : null,
+
+    fonction: this.formData.fonction.fonction.fonctionId
+      ? {
+          dateOccupation: this.formData.fonction.dateOccupation,
+          fonction: {
+            id: this.formData.fonction.fonction.fonctionId
+          }
+        }
+      : null,
+
+    affectation: this.formData.affectation.structure.structureId
+      ? {
+          dateOccupation: this.formData.affectation.dateOccupation,
+          structure: {
+            id: this.formData.affectation.structure.structureId
+          }
+        }
+      : null
+  };
+
+  // 🔎 DEBUG (temporaire mais indispensable)
+  console.log('Payload envoyé au backend :', payload);
+
+  const request$ = this.isEditing()
+    ? this.fonctionnaireService.update(payload)
+    : this.fonctionnaireService.create(payload);
+
+  request$.subscribe({
+    next: (response) => {
+      this.isDialogOpInProgress = false;
+      this.dialogRef.close(response);
+      this.dialogRef.destroy();
+
+      this.showMessage({
+        severity: 'success',
+        summary: this.isEditing()
+          ? 'Agent modifié avec succès'
+          : 'Agent créé avec succès'
+      });
+    },
+    error: (error: HttpErrorResponse) => {
+      this.isDialogOpInProgress = false;
+
+      console.error('Erreur backend :', error);
+
+      this.showMessage({
+        severity: 'error',
+        summary:
+          error.error?.message ||
+          'Erreur lors de l’enregistrement de l’agent'
+      });
     }
+  });
+}
+
+
+
+
+
+    // saveEntity(): void {
+    //     this.isDialogOpInProgress = true;
+    //     if (this.isEditing()) {
+    //         this.fonctionnaireService
+    //             .update(this.fonctionnaire)
+    //             .subscribe({
+    //                 next: (response) => {
+    //                     this.dialogRef.close(response);
+    //                     this.dialogRef.destroy();
+    //                     this.showMessage({
+    //                         severity: 'success',
+    //                         summary: 'Agent modifié avec succès',
+    //                     });
+    //                 },
+    //                 error: (error: HttpErrorResponse) => {
+    //                     this.isDialogOpInProgress = false;
+    //                     this.showMessage({
+    //                         severity: 'error',
+    //                         summary:
+    //                             error.error.message ||
+    //                             'Erreur lors de la modification',
+    //                     });
+    //                 },
+    //             });
+    //     } else {
+    //         this.fonctionnaireService
+    //             .create(this.fonctionnaire)
+    //             .subscribe({
+    //                 next: (response) => {
+    //                     this.dialogRef.close(response);
+    //                     this.dialogRef.destroy();
+    //                     this.showMessage({
+    //                         severity: 'success',
+    //                         summary: 'Agent créé avec succès',
+    //                     });
+    //                 },
+    //                 error: (error: HttpErrorResponse) => {
+    //                     this.isDialogOpInProgress = false;
+    //                     this.showMessage({
+    //                         severity: 'error',
+    //                         summary:
+    //                             error.error.message ||
+    //                             'Erreur lors de la création',
+    //                     });
+    //                 },
+    //             });
+    //     }
+    // }
 }

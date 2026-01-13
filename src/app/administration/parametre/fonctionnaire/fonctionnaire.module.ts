@@ -21,6 +21,8 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { TableModule } from 'primeng/table';
 import { AppCommonModule } from 'src/app/shared/common/app-common.module';
 import { InputMaskModule } from 'primeng/inputmask';
+import { FieldsetModule } from 'primeng/fieldset';
+
 
 
 @NgModule({
@@ -48,7 +50,8 @@ import { InputMaskModule } from 'primeng/inputmask';
     ProgressSpinnerModule,
     PaginatorModule,
     InputMaskModule,
-    FonctionnaireRoutingModule
+    FonctionnaireRoutingModule,
+     FieldsetModule
   ]
 })
 export class FonctionnaireModule { }
