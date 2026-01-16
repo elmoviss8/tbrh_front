@@ -46,12 +46,12 @@ export class LoginComponent implements OnInit, OnDestroy {
     /**
      * Connexion utilisateur
      */
-     /* seConnecter(): void {
-        if (!this.account.matricule || !this.account.password) return;
+   /*   seConnecter(): void {
+        if (!this.account.username || !this.account.password) return;
 
         this.authService.login(this.account).subscribe({
             next: (data) => {
-                if (data?.access_token && data?.matricule) {
+                if (data?.access_token && data?.username) {
                     this.tokenStorage.saveToken(data.access_token);
 
                     this.authService.getConnectedUser().subscribe({
@@ -89,14 +89,14 @@ export class LoginComponent implements OnInit, OnDestroy {
                 );
             },
         });
-    } */ 
-/* 
+    } 
+ 
          seConnecter(): void {
               // Profil par défaut
     localStorage.setItem('profil', 'Administrateur');
     this.router.navigate(['/admin']);
 } 
-
+*/
 
   
 

@@ -21,6 +21,7 @@ import { IFonction } from 'src/app/shared/model/fonction';
 import { EmploiService } from 'src/app/shared/service/emploi.service';
 import { FonctionService } from 'src/app/shared/service/fonction.service';
 import { FonctionnaireService } from 'src/app/shared/service/fonctionnaire.service';
+import { Observable, map, catchError, of, throwError } from 'rxjs';
 
 @Component({
     selector: 'app-creation-compte',
@@ -29,7 +30,7 @@ import { FonctionnaireService } from 'src/app/shared/service/fonctionnaire.servi
 })
 export class CreationCompteComponent {
     fonctionnaire: Fonctionnaire = {};
-    agent: Agent = {};
+    //agent: Agent = {};
     user: User = {};
     pwdConfirmation: String = '';
     ministereInstitutions: IMinistere[] = [];
@@ -116,12 +117,15 @@ export class CreationCompteComponent {
 
   loadEmplois(): void {
     this.emploiService.findAll().subscribe({
-      next: (res) => (this.emplois = res.body ?? []),
+      next: (res) =>{
+        console.log("::::::::::::::::::::::::::la liste des emplois::::::::::::::::::::::::",res)
+        this.emplois = res.body ?? []
+      },
       error: () => (this.emplois = [])
     });
   }
 
-  
+
 
     // vérifier si le matricule a déjà un compte
     checkIfMatriculeHasAccount() {
@@ -129,11 +133,12 @@ export class CreationCompteComponent {
             .getUserByMatricule1(this.matriculeRecherche)
             .subscribe({
                 next: (response) => {
+                    console.log('le matricule recherché  est :' + this.matriculeRecherche);
                     this.countIscreated = true;
                     this.isSuccessful = false;
                     console.log('compte :' + response);
                     if (response == null) {
-                        //this.countIscreated = false;
+                        this.countIscreated = false;
                     } else {
                         console.error(
                             "L'agent est déjà lié au compte :" + response
@@ -154,7 +159,7 @@ export class CreationCompteComponent {
                     this.success = false;
                     this.echec = true;
                     this.infoMessage =
-                        'Une erreur est survenue. Veuillez réessayer plus tard!';
+                        ' Veuillez proceder a la creation du compte!';
                 },
             });
 
@@ -169,20 +174,20 @@ export class CreationCompteComponent {
         this.isDialogOpInProgress = true;
         console.log(
             '================================objet agent à modifier====================',
-            this.agent
+            this.fonctionnaire
         );
 
-        if (this.agent) {
-            if (this.agent.id) {
-                this.agentService.update(this.agent).subscribe({
+        if (this.fonctionnaire) {
+            if (this.fonctionnaire.id) {//modifier agentservice par fonctionnaireservice
+                this.fonctionnaireService.update(this.fonctionnaire).subscribe({
                     next: (response) => {
-                        this.user.matricule = this.agent.matricule;
-                        this.user.nom = this.agent.nom;
-                        this.user.prenom = this.agent.nom;
-                        this.user.nomUtilisateur = this.agent.matricule;
-                        this.user.email = this.agent.email;
-                        this.user.telephone = this.agent.telephone;
-                        this.user.password = this.agent.password;
+                        this.user.matricule = this.fonctionnaire.matricule;
+                        this.user.nom = this.fonctionnaire.nom;
+                        this.user.prenom = this.fonctionnaire.prenoms;
+                        this.user.nomUtilisateur = this.fonctionnaire.matricule;
+                        this.user.email = this.fonctionnaire.mail;
+                        this.user.telephone = this.fonctionnaire.telephone;
+                        this.user.password = this.fonctionnaire.password;
                         this.user.profile = this.profils[0];
                         // this.profilService.getProfilByName('Agent').subscribe(
                         //   {
@@ -208,7 +213,7 @@ export class CreationCompteComponent {
                                 this.success = false;
                                 this.echec = true;
                                 this.infoMessage =
-                                    'Une erreur est survenue. Veuillez réessayer plus tard!';
+                                    'Une erreur est survenue. Veuillez réessayer plus tard!saveEntity';
                             },
                         });
                     },
@@ -217,7 +222,7 @@ export class CreationCompteComponent {
                         this.success = false;
                         this.echec = true;
                         this.infoMessage =
-                            'Une erreur est survenue. Veuillez réessayer plus tard!';
+                            'Une erreur est survenue. Veuillez réessayer plus tard!save';
                     },
                 });
             }
@@ -257,7 +262,7 @@ export class CreationCompteComponent {
                 }
             }
             this.profil = this.profils[0];
-            console.log(this.profils[0]);
+            console.log('ce profils', this.profils[0]);
         });
     }
 
@@ -306,19 +311,19 @@ export class CreationCompteComponent {
     searchAgentByMatricule() {
         console.log('recherche matricule :' + this.matriculeRecherche);
         this.checkIfMatriculeHasAccount();
-        console.log('countIscreated' + this.countIscreated);
+        console.log('le matricule a un compte countIscreated' + this.countIscreated);
         if (!this.countIscreated) {
             this.success = false;
             this.echec = false;
-            this.agentService
-                .getAgentByMatricule(this.matriculeRecherche)
+            this.fonctionnaireService
+                .getFonctionnaireByMatricule(this.matriculeRecherche)//agentsevice remplacer par fonctionnaireservice
                 .subscribe({
                     next: (response) => {
-                        console.log('AGENT::::::::::', response);
+                        console.log('AGENT au matricule::::::::::', response);
                         if (response) {
-                            this.agent = response;
-                            this.agent.structure =
-                                response.structure;
+                            this.fonctionnaire = response;
+                            //this.fonctionnaire.nom = response.nom;
+                            //this.fonctionnaire.structure =response.structure;
                             this.afficherForm = true;
                             /* this.agent.emploi?.libelle =
                       response.emploi?.libelle; */
@@ -348,17 +353,18 @@ export class CreationCompteComponent {
 
     // Enregistrer le compte
     registerCompte() {
-        this.user.matricule = this.agent.matricule;
-        this.user.nom = this.agent.nom;
-        this.user.prenom = this.agent.nom;
-        this.user.nomUtilisateur = this.agent.matricule;
-        this.user.email = this.agent.email;
-        this.user.telephone = this.agent.telephone;
-        this.user.password = this.agent.password;
+        this.user.matricule = this.fonctionnaire.matricule;
+        this.user.nom = this.fonctionnaire.nom;
+        this.user.prenom = this.fonctionnaire.prenoms;
+        this.user.nomUtilisateur = this.fonctionnaire.matricule;
+        this.user.email = this.fonctionnaire.mail;
+        this.user.telephone = this.fonctionnaire.telephone;
+        this.user.password = this.fonctionnaire.password;
+        this.user.username = this.fonctionnaire.matricule;
   // Envoi uniquement des IDs si présents
-  this.user.structureId = this.agent.structure?.id;
-  this.user.emploiId = this.agent.emploi?.id;
-  this.user.fonctionId  = this.agent.fonction?.id;
+  this.user.structureId = this.fonctionnaire.structure?.id;
+  this.user.emploiId = this.fonctionnaire.emploi?.id;
+  this.user.fonctionId  = this.fonctionnaire.fonction?.id;
 
         this.user.profile = this.profils[0];
      console.log("::::::::::::::::::::::::::::::::::::::L'AGENT QUE NOUS SOUHAITONS CREER::::::::::::::::::::::::::",this.user);
@@ -395,22 +401,22 @@ export class CreationCompteComponent {
         this.success = false;
         this.echec = false;
         this.fonctionnaire.matricule = this.matriculeRecherche;
-        console.log(this.matriculeRecherche);
+        console.log('le matricule de l\'agent : ' + this.matriculeRecherche);
         this.userService
             .getUserByMatricule1(this.matriculeRecherche)
             .subscribe({
                 next: (response) => {
-                    console.log('compte :' + response);
+                    console.log('compte de agent:' + response);
                     if (response == null) {
-                        this.agentService
-                            .getAgentByMatricule(this.matriculeRecherche)
+                        this.fonctionnaireService
+                            .getFonctionnaireByMatricule(this.matriculeRecherche)
                             .subscribe({
                                 next: (response) => {
                                     if (response) {
-                                        this.agent = response;
-                                        this.agent.uniteAdministrative =
+                                        this.fonctionnaire = response;
+                                        this.fonctionnaire.uniteAdministrative =
                                             response.structure?.libelle;
-                                        /*  this.agent.lbelleEmploi =
+                                        /*  this.fonctionnaire.lbelleEmploi =
                                         response.emploi?.libelle; */
                                     }
                                 },

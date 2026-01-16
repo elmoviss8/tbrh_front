@@ -41,7 +41,7 @@ export class FonctionService {
 
   /** GET /api/fonctions/list (no pagination) */
   findAll(): Observable<EntityArrayResponseType> {
-    return this.http.get<IFonction[]>(`${baseUrl}/view/liste`, { observe: 'response' });
+    return this.http.get<IFonction[]>(`${baseUrl}/list`, { observe: 'response' });
   }
 
   /** DELETE /api/fonctions/{id} */

@@ -28,7 +28,7 @@ export class ProfilAgentService {
     return this.http.put<IProfilAgent>(`${profilAgentUrl}/edit`, categorie, { observe: 'response' });
   }
   find(id: number): Observable<EntityResponseType> {
-    return this.http.get<IProfilAgent>(`${profilAgentUrl}/view/${id}`, { observe: 'response' });
+    return this.http.get<IProfilAgent>(`${profilAgentUrl}/${id}`, { observe: 'response' });
   }
 
   query(req?: any): Observable<EntityArrayResponseType> {
@@ -37,10 +37,10 @@ export class ProfilAgentService {
   }
 
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-    return this.http.get<IProfilAgent[]>(`${profilAgentUrl}/view/liste`, { observe: 'response' });
+    return this.http.get<IProfilAgent[]>(`${profilAgentUrl}/list`, { observe: 'response' });
   }
 
   delete(id: number): Observable<HttpResponse<{}>> {
-    return this.http.delete(`${profilAgentUrl}/delete/${id}`, { observe: 'response' });
+    return this.http.delete(`${profilAgentUrl}/${id}`, { observe: 'response' });
   }
 }

@@ -8,8 +8,8 @@ import { IStructure } from './structure';
 export interface IUser {
     id?: number;
     nomUtilisateur?: string;
-    /* usermane?: string;
-    dateNaissance?: Date;
+    username?: string;
+    /*dateNaissance?: Date;
     photo?: string;*/
     email?: string;
     nom?: string;
@@ -36,6 +36,7 @@ export class User implements IUser {
         public nomUtilisateur?: string,
         public email?: string,
         public matricule?: string,
+        public username?: string,
         // public photo?: string,
         // public dateNaissance?: Date,
         public nom?: string,

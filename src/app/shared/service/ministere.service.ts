@@ -34,7 +34,7 @@ export class MinistereService {
 
     /** Récupérer un ministère par ID */
     find(id: number): Observable<EntityResponseType> {
-        return this.http.get<IMinistere>(`${ministereUrl}/view/${id}`, {
+        return this.http.get<IMinistere>(`${ministereUrl}/${id}`, {
             observe: 'response',
         });
     }
@@ -42,7 +42,7 @@ export class MinistereService {
     /** Récupérer tous les ministères paginés (si nécessaire) */
     query(req?: any): Observable<EntityArrayResponseType> {
         const options = createRequestOption(req);
-        return this.http.get<IMinistere[]>(`${ministereUrl}/view/liste-page`, {
+        return this.http.get<IMinistere[]>(`${ministereUrl}/list-page`, {
             params: options,
             observe: 'response',
         });
@@ -50,19 +50,19 @@ export class MinistereService {
 
     // get All ministere
     findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-        return this.http.get<IMinistere[]>(`${ministereUrl}/view/liste`, {
+        return this.http.get<IMinistere[]>(`${ministereUrl}/list`, {
             observe: 'response',
         });
     }
     // LISTER LES STRUCTURES D'UN MINISTERE
     getStructuresByMinistere(ministereId: number): Observable<IStructure[]> {
-    return this.http.get<IStructure[]>(`${ministereUrl}/${ministereId}/structures/view/liste-page`);
+    return this.http.get<IStructure[]>(`${ministereUrl}/${ministereId}/structures/list-page`);
     }                       
 
     /** Récupérer tous les ministères sans pagination */
     getAll(): Observable<GetAllMinistereInstitutionResponse> {
         return this.http
-            .get(`${ministereUrl}/view/liste`, { observe: 'response' })
+            .get(`${ministereUrl}/list`, { observe: 'response' })
             .pipe(
                 map((response) => {
                     const ministereInstitutionResponse: GetAllMinistereInstitutionResponse =

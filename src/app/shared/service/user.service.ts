@@ -17,7 +17,7 @@ type ValidationCompteResponseType = HttpResponse<IValidationCompte>;
 
 const resourceUrl = environment.userUrl;
 const utilisateurUrl = environment.utilisateurUrl;
-const AgentResource = environment.AgentResource;
+//const AgentResource = environment.AgentResource;
 
 
 @Injectable({
@@ -29,7 +29,7 @@ export class UserService {
     constructor(protected http: HttpClient) {}
 
     create(user: IUser): Observable<EntityResponseType> {
-        return this.http.post<IUser>(resourceUrl, user, {
+        return this.http.post<IUser>(utilisateurUrl + '/new', user, {
             observe: 'response',
         });
     }
@@ -45,17 +45,17 @@ export class UserService {
     }
 
     update(user: IUser): Observable<EntityResponseType> {
-        return this.http.put<IUser>(resourceUrl, user, { observe: 'response' });
+        return this.http.put<IUser>(resourceUrl + '/update', user, { observe: 'response' });
     }
     updateuser(user: IUser): Observable<EntityResponseType> {
         console.log('I am here now ==================');
-        return this.http.put<IUser>(utilisateurUrl, user, {
+        return this.http.put<IUser>(utilisateurUrl + '/update', user, {
             observe: 'response',
         });
     }
 
     find(id: number): Observable<EntityResponseType> {
-        return this.http.get<IUser>(`${resourceUrl}/${id}`, {
+        return this.http.get<IUser>(`${utilisateurUrl}/${id}`, {
             observe: 'response',
         });
     }
@@ -92,7 +92,7 @@ export class UserService {
         request: IChangePasswordDTO
     ): Observable<PasswordResponseType> {
         return this.http.post<IChangePasswordDTO>(
-            resourceUrl + '/{userId}/password',
+            resourceUrl + '/{id}/change-password',
             request,
             { observe: 'response' }
         );
@@ -107,7 +107,7 @@ export class UserService {
     }
 
     getUserByMatricule(matricule: string): Observable<IUser> {
-        return this.http.get<IUser>(`${utilisateurUrl}/${matricule}`);
+        return this.http.get<IUser>(`${utilisateurUrl}/user/${matricule}`);
     }
     createCompte(user: IUser): Observable<EntityResponseType> {
         return this.http.post<IUser>(
@@ -120,6 +120,6 @@ export class UserService {
     }
 
     getUserByMatricule1(matricule: string): Observable<IUser> {
-        return this.http.get<IUser>(`${AgentResource}/view/by-matricule/${matricule}`);
+        return this.http.get<IUser>(`${utilisateurUrl}/user/${matricule}`);
     }
 }

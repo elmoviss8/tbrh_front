@@ -27,11 +27,11 @@ export class PrivilegeService {
   }
 
   find(id: number): Observable<EntityResponseType> {
-    return this.http.get<IPrivilege>(`${resourceUrl}/view/${id}`, { observe: 'response' });
+    return this.http.get<IPrivilege>(`${resourceUrl}/${id}`, { observe: 'response' });
   }
 
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-    return this.http.get<IPrivilege[]>(`${resourceUrl}/view/liste`, { observe: 'response' });
+    return this.http.get<IPrivilege[]>(`${resourceUrl}/list`, { observe: 'response' });
   }
 
 
@@ -45,6 +45,6 @@ export class PrivilegeService {
   }
 
   findListe(): Observable<EntityArrayResponseType> {
-    return this.http.get<IPrivilege[]>(`${resourceUrl}/view/liste-page`, { observe: 'response' });
+    return this.http.get<IPrivilege[]>(`${resourceUrl}/list-page`, { observe: 'response' });
   }
 }

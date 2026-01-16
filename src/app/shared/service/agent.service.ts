@@ -79,7 +79,7 @@ export class AgentService {
         return this.http.get<IAgent[]>(AgentUrl, { observe: 'response' });
     }
     listAgents(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-        return this.http.get<IAgent[]>(`${AgentUrl}/view/liste`, {
+        return this.http.get<IAgent[]>(`${AgentUrl}/list`, {
             observe: 'response',
         });
     }
@@ -87,7 +87,7 @@ export class AgentService {
  
     listAgentsPagination(req?: any): Observable<EntityArrayResponseType> {
     console.log('Requête envoyée au backend :', req); // 👀
-    return this.http.get<IAgent[]>(`${AgentUrl}/view/liste-page`, { params: req, observe: 'response' });
+    return this.http.get<IAgent[]>(`${AgentUrl}/list-page`, { params: req, observe: 'response' });
     }
 
     delete(id: number): Observable<HttpResponse<{}>> {
@@ -170,7 +170,7 @@ export class AgentService {
 
     getAgentByMatricule(matricule: string): Observable<IAgent> {
         return this.http
-            .get<IAgent>(`${AgentUrls}/view/by-matricule/${matricule}`, { observe: 'response' })
+            .get<IAgent>(`${AgentUrls}/by-matricule/${matricule}`, { observe: 'response' })
             .pipe(
                 map((response) => {
                     if (response.body) {

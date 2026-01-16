@@ -26,7 +26,7 @@ export class ProfilAgentComponent implements OnInit, OnDestroy {
   recordsPerPage = environment.recordsPerPage;
   enableBtnInfo = true;
   enableBtnEdit = true;
-  enableBtnDelete=false;
+  enableBtnDelete=true;
   enableCreate = true;
   isLoading!: boolean;
   isOpInProgress!: boolean;

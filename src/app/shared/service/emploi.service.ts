@@ -36,12 +36,12 @@ export class EmploiService {
   /** GET /api/emplois/list-page (with pagination) */
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
-    return this.http.get<IEmploi[]>(`${baseUrl}/view/liste-page`, { params: options, observe: 'response' });
+    return this.http.get<IEmploi[]>(`${baseUrl}/list-page`, { params: options, observe: 'response' });
   }
 
   /** GET /api/emplois/list (no pagination) */
   findAll(): Observable<EntityArrayResponseType> {
-    return this.http.get<IEmploi[]>(`${baseUrl}/view/liste`, { observe: 'response' });
+    return this.http.get<IEmploi[]>(`${baseUrl}/list`, { observe: 'response' });
   }
 
   /** DELETE /api/emplois/{id} */

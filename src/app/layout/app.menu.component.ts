@@ -58,7 +58,7 @@ export class AppMenuComponent implements OnInit {
                                  { label: 'Indicateur', icon: 'pi pi-fw pi-calendar', routerLink: ['/admin/indicateur'] },
                                  { label: 'Objectif', icon: 'pi pi-fw pi-calendar', routerLink: ['/admin/objectif'] },
                                  { label: 'Domaine', icon: 'pi pi-fw pi-calendar', routerLink: ['/admin/domaine'] },
-                                { label: 'UserAccount', icon: 'pi pi-fw pi-calendar', routerLink: ['/admin/user-account'] }
+                                //{ label: 'UserAccount', icon: 'pi pi-fw pi-calendar', routerLink: ['/admin/user-account'] }
 
 
 

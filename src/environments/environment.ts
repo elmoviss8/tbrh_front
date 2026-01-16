@@ -2,14 +2,14 @@
 
 // The list of file replacements can be found in `angular.json`.
 const commonAppURI: string = 'http://localhost:8080';
-const commonAutht: string = 'http://localhost:8080/api/auth/';
-const commonAuth: string = 'http://localhost:8080/api';
+const commonAuth: string = 'http://localhost:8080/api/auth';
+//const commonAuth: string = 'http://localhost:8080/api';
 
 export const domaineUrl = 'http://localhost:4200';
 // export const domaineUrl="http://localhost:4200";
 //export const baseUrl = 'http://10.65.12.78:8080/api';
 export const baseUrl = 'http://localhost:8080/api/dashboard';
-//export const baseUrl = 'http://localhost:8080/api/emplois/view/liste';
+//export const baseUrl = 'http://localhost:8080/api/emplois/list';
 
 // export const baseUrl="http://localhost:8080/evaluation/api";
 // export const baseUrl="http://192.168.0.102:8080/evaluation/api";
@@ -29,7 +29,7 @@ export const environment = {
     userAccountResource: `${baseUrl}/user-account`,//user-account à modifier
     agentRessource:commonAuth + 'agents',
     profilAgentResource: `${baseUrl}/type-agents`,
-    authResource: `${commonAuth}/auth`,
+    authResource: `${commonAuth}`,
     resetInitResource: `${baseUrl}/auth/users/reset-password/request`,
     resetFinishResource: `${baseUrl}/auth/users/reset-password/confirm`,
     activateAccountResource: `${commonAuth}/activate-account`,

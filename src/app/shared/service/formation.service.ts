@@ -51,7 +51,7 @@ export class FormationService {
 
   find(id: number): Observable<EntityResponseType> {
     return this.http
-      .get<IFormation>(`${formationUrl}/view/${id}`, { observe: 'response' })
+      .get<IFormation>(`${formationUrl}/${id}`, { observe: 'response' })
       .pipe(map(res => this.convertDateFromServer(res)));
   }
 
@@ -60,7 +60,7 @@ export class FormationService {
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http
-      .get<IFormation[]>(`${formationUrl}/view/liste-page`, {
+      .get<IFormation[]>(`${formationUrl}/list-page`, {
         params: options,
         observe: 'response'
       })
@@ -71,7 +71,7 @@ export class FormationService {
 
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
     return this.http
-      .get<IFormation[]>(`${formationUrl}/view/liste`, { observe: 'response' })
+      .get<IFormation[]>(`${formationUrl}/list`, { observe: 'response' })
       .pipe(map(res => this.convertDateArrayFromServer(res)));
   }
 

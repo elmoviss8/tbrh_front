@@ -1,5 +1,5 @@
 export interface ILoginVM {
-    matricule?:string;
+    username?:string;
     password?:string;
     rememberMe?:boolean;
 }
@@ -7,7 +7,7 @@ export interface ILoginVM {
 export class LoginVM implements ILoginVM {
 
     constructor(
-        public matricule?:string, 
+        public username?:string, 
         public password?:string,
         public rememberMe?:boolean,
         ) {}
@@ -18,6 +18,6 @@ export class LoginVM implements ILoginVM {
 
 export interface AuthenticationResponse {
     access_token: string;
-    matricule: string; // À adapter selon ce que le backend retourne exactement
+    username: string; // À adapter selon ce que le backend retourne exactement
   }
   

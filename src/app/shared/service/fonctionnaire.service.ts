@@ -55,16 +55,16 @@ export class FonctionnaireService {
   }
 
   find(id: number): Observable<EntityResponseType> {
-    return this.http.get<IFonctionnaire>(`${fonctionnaireUrl}/view/${id}`, { observe: 'response' });
+    return this.http.get<IFonctionnaire>(`${fonctionnaireUrl}/${id}`, { observe: 'response' });
   }
 
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
-     return this.http.get<IFonctionnaire[]>(`${fonctionnaireUrl}/view`, { params: options, observe: 'response' });
+     return this.http.get<IFonctionnaire[]>(`${fonctionnaireUrl}`, { params: options, observe: 'response' });
   }
 
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
-    return this.http.get<IFonctionnaire[]>(`${fonctionnaireUrl}/view/liste`, { observe: 'response' });
+    return this.http.get<IFonctionnaire[]>(`${fonctionnaireUrl}/list`, { observe: 'response' });
   }
 
   delete(id: number): Observable<HttpResponse<{}>> {
@@ -91,7 +91,7 @@ export class FonctionnaireService {
 
   getAll(event?: LazyLoadEvent): Observable<GetAllFonctionnaireResponse> {
     // const pagination = this.paginationService.extractPage(event);
-    return this.http.get(`${fonctionnaireUrl}/view/liste`,{observe:'response'})  
+    return this.http.get(`${fonctionnaireUrl}/list`,{observe:'response'})  
     .pipe(map(response => {
         let fonctionnaireResponse: GetAllFonctionnaireResponse = {
           fonctionnaires: response.body as Fonctionnaire[],
@@ -117,7 +117,7 @@ export class FonctionnaireService {
 
   getAllFonctionnaire(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
-    return this.http.get<Fonctionnaire[]>(`${fonctionnaireUrl}/view/liste`,{ params: options, observe: 'response' });
+    return this.http.get<Fonctionnaire[]>(`${fonctionnaireUrl}/list`,{ params: options, observe: 'response' });
   }
 
 
@@ -159,7 +159,7 @@ export class FonctionnaireService {
 
 
   getFonctionnaireByMatricule(matricule: string): Observable<IFonctionnaire> {
-    return this.http.get<IFonctionnaire>(`${fonctionnaireUrl}/view/by-matricule/${matricule}`, { observe: 'response' })
+    return this.http.get<IFonctionnaire>(`${fonctionnaireUrl}/by-matricule/${matricule}`, { observe: 'response' })
       .pipe(
         map((response) => {
           if (response.body) {
@@ -172,14 +172,14 @@ export class FonctionnaireService {
   }
   
  getFonctionnaireByMatricules(matricule: string): Observable<IFonctionnaire> {
-  return this.http.get<IFonctionnaire>(`${agentUrl}/view/by-matricule/${matricule}`);
+  return this.http.get<IFonctionnaire>(`${agentUrl}/by-matricule/${matricule}`);
 }
 
 
 
 listAgentsPagination(req?: any): Observable<EntityArrayResponseType> {
   console.log('Requête envoyée au backend :', req); // 👀
-  return this.http.get<IFonctionnaire[]>(`${fonctionnaireUrl}/view/liste-page`, { params: req, observe: 'response' });
+  return this.http.get<IFonctionnaire[]>(`${fonctionnaireUrl}/list-page`, { params: req, observe: 'response' });
 }
 
 
@@ -203,7 +203,7 @@ updateEmploi(emploi: IAgentEmploi): Observable<AgentEmploiResponseType> {
 
 findEmploisByAgent(agentId: number): Observable<AgentEmploiArrayResponseType> {
   return this.http.get<IAgentEmploi[]>(
-    `${fonctionnaireUrl}/${agentId}/emplois/view/liste`,
+    `${fonctionnaireUrl}/${agentId}/emplois/list`,
     { observe: 'response' }
   );
 }
@@ -234,7 +234,7 @@ updateFonction(fonction: IAgentFonction): Observable<AgentFonctionResponseType> 
 
 findFonctionsByAgent(agentId: number): Observable<AgentFonctionArrayResponseType> {
   return this.http.get<IAgentFonction[]>(
-    `${fonctionnaireUrl}/${agentId}/fonctions/view/liste`,
+    `${fonctionnaireUrl}/${agentId}/fonctions/list`,
     { observe: 'response' }
   );
 }
@@ -265,7 +265,7 @@ updateAffectation(affectation: IAffectation): Observable<AffectationResponseType
 
 findAffectationsByAgent(agentId: number): Observable<AffectationArrayResponseType> {
   return this.http.get<IAffectation[]>(
-    `${fonctionnaireUrl}/${agentId}/affectations/view/liste`,
+    `${fonctionnaireUrl}/${agentId}/affectations/list`,
     { observe: 'response' }
   );
 }

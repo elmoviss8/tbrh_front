@@ -39,7 +39,7 @@ export class CongeService {
   /** Consultation */
   find(id: number): Observable<EntityResponseType> {
     return this.http.get<IConge>(
-      `${congeUrl}/view/${id}`,
+      `${congeUrl}/${id}`,
       { observe: 'response' }
     );
   }
@@ -48,7 +48,7 @@ export class CongeService {
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http.get<IConge[]>(
-      `${congeUrl}/view/liste-page`,
+      `${congeUrl}/list-page`,
       { params: options, observe: 'response' }
     );
   }
@@ -56,7 +56,7 @@ export class CongeService {
   /** Liste simple */
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
     return this.http.get<IConge[]>(
-      `${congeUrl}/view/liste`,
+      `${congeUrl}/list`,
       { observe: 'response' }
     );
   }

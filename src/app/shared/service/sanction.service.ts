@@ -43,7 +43,7 @@ export class SanctionService {
 
   find(id: number): Observable<EntityResponseType> {
     return this.http.get<ISanction>(
-      `${sanctionUrl}/view/${id}`,
+      `${sanctionUrl}/${id}`,
       { observe: 'response' }
     );
   }
@@ -53,7 +53,7 @@ export class SanctionService {
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http.get<ISanction[]>(
-      `${sanctionUrl}/view/liste-page`,
+      `${sanctionUrl}/list-page`,
       { params: options, observe: 'response' }
     );
   }
@@ -62,7 +62,7 @@ export class SanctionService {
 
   findAll(event?: LazyLoadEvent): Observable<EntityArrayResponseType> {
     return this.http.get<ISanction[]>(
-      `${sanctionUrl}/view/liste`,
+      `${sanctionUrl}/list`,
       { observe: 'response' }
     );
   }
